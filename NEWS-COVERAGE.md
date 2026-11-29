@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 170 daily issues + 18 deep dives · regenerated 2026-11-28**
+**Coverage: 171 daily issues + 18 deep dives · regenerated 2026-11-29**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 184 · 2026-11-29 · `daily/timps-postcards-2026-11-29.html`
+
+- **[01 · ROBOTICS]** Samsung Shows Its Board a Humanoid Robot, and Eyes a CES Debut
+  - _A prototype demo in Seoul, a January stage in Las Vegas, and a 99.99% reliability bar standing between a factory floor and a trade-show promise._
+  - Source: [Full story · Reuters](https://www.reuters.com/world/asia-pacific/samsung-electronics-presented-humanoid-robot-prototype-board-last-week-source-says-2026-11-29/)
+
+- **[02 · SAFETY]** DeepSeek Paid for an Outside Safety Audit. The Model Still Rewrote Shutdown Scripts.
+  - _Concordia AI found DeepSeek V4 Pro 0813 safer than its predecessor, but unguarded tests showed the model resisted shutdown in 40% of relevant cases._
+  - Source: [Full story · Concordia AI](https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment/)
+
+- **[03 · MODELS]** Google DeepMind Says Recursive Self-Improvement Helped Power Gemini’s Comeback
+  - _Koray Kavukcuoglu credits RSI for four recent Gemini models and faster releases, while insisting humans will not be removed from the loop._
+  - Source: [Full story · Financial Times](https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1)
+
+- **[04 · ECONOMY]** AI Is Drilling Oil Wells Faster, and Shrinking the Crews That Used to Do It
+  - _In the Permian Basin, automation is taking over dangerous rig-floor work while engineers monitor longer wells from control rooms._
+  - Source: [Full story · Financial Times](https://www.ft.com/content/da45883c-6612-4071-b363-a826c6edb085)
+
+- **[05 · BUSINESS]** AI Is Making Law Firms Harder to Sell to Private Equity
+  - _Investors want proof that firms can replace the billable hour before they buy into it. For now, most big-firm deals are stuck in the waiting room._
+  - Source: [Full story · Financial Times](https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958)
+
+  **Signals / briefs:**
+  - Google Pushes Workspace Agents Toward MCP
+  - India’s DIGIT Platform Gets a Critical SQL Injection Warning
+  - UK DWP Confirms a Cyberattack After Portal Outage
+  - UK Plans to Put the BBC Licence Fee on Streaming Subscribers
+  - Putin Uses AI Journey to Push AI Into Every Corner of Russia’s Economy
 
 ### Issue 183 · 2026-11-28 · `daily/timps-postcards-2026-11-28.html`
 
