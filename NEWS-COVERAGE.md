@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 171 daily issues + 18 deep dives · regenerated 2026-11-29**
+**Coverage: 172 daily issues + 18 deep dives · regenerated 2026-11-30**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 185 · 2026-11-30 · `daily/timps-postcards-2026-11-30.html`
+
+- **[01 · PRIVACY]** Belfort’s Encrypted AI Proves the Math Works. The Debut Is Painfully Slow.
+  - _A research preview runs Llama 3.1 on encrypted data without decrypting the prompt. It also crawls at about two tokens a second and still uses a shared key._
+  - Source: [Full story · WIRED](https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/)
+
+- **[02 · AGENTS]** AWS Puts the Agent Inside the Document, Spreadsheet and Slide
+  - _Quick Docs, Sheets and Slides are built so people and AI agents edit the same file, with tracked changes, source links and a visible agent cursor._
+  - Source: [Full story · GeekWire](https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/)
+
+- **[03 · REGULATION]** Meta Cuts the Reporting Maze to Two Clicks to Avoid an EU Fine
+  - _Binding Digital Services Act commitments replace 11–20 clicks with two and let EU users explain appeals with supporting files._
+  - Source: [Full story · Reuters](https://www.reuters.com/business/meta-makes-it-easier-report-illegal-content-avoids-eu-tech-fine-2026-11-30/)
+
+- **[04 · QUANTUM]** Riverlane Raises $140M to Sell the Error-Correction Layer for Quantum Computers
+  - _Nvidia, AMD and Rigetti join a Series D that values the Cambridge startup above $1.2 billion._
+  - Source: [Full story · SiliconANGLE](https://siliconangle.com/2026/11/30/riverlane-joins-the-quantum-unicorn-club-with-140m-in-funding-at-a-1-2b-valuation/)
+
+- **[05 · DEALS]** SpaceX and Tesla Edge Toward a $3.4 Trillion Merger — and a Regulatory Wall
+  - _The Wall Street Journal reports an all-stock deal could come by year-end, with the exchange ratio, a shareholder vote and approvals in Beijing and Brussels still open._
+  - Source: [Full story · Wall Street Journal](https://www.wsj.com/business/deals/spacex-and-tesla-close-in-on-merger-to-consolidate-musks-empire-3c294f3e)
+
+  **Signals / briefs:**
+  - Google Expands SMS Verification After a Viral Suspension
+  - Japan Passes the US in Cyberattacks per Capita
+  - AI Firms Take Over 8% of New Manhattan Leases
+  - Democrats Target the GRAT Tax Loophole
+  - Texas’ AI Data-Center Boom Eats the Local Labour Pool
 
 ### Issue 184 · 2026-11-29 · `daily/timps-postcards-2026-11-29.html`
 

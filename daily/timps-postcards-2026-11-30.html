@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS PostCards — Issue 185</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --cream:  #EEECE2;
+    --forest: #3D3929;
+    --terra:  #DA7756;
+    --terra-d:#BD5D3A;
+    --black:  #111111;
+    --card-bg:#F0ECE0;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', 'Playfair Display', Georgia, serif;
+  }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(61,57,41,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: rgba(238,236,226,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(61,57,41,.12);
+    background-image:
+      linear-gradient(rgba(61,57,41,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: .65;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    background: var(--terra);
+    border: 2.5px solid #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--terra-d); transform: translateY(-1px); }
+
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .cover-card { background: var(--card-bg); border-radius: 20px 20px 4px 4px; padding: 56px 48px 48px; text-align: center; position: relative; overflow: hidden; border: 1.5px solid rgba(61,57,41,.12); margin-bottom: 3px; }
+  .cover-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--terra) 0%, var(--terra-d) 60%, #E0A88A 100%); }
+  .cover-eyebrow { font-family: var(--mono); font-size:10px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover-eyebrow::before,.cover-eyebrow::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .15; max-width:60px; }
+  .cover-title { font-family: var(--serif); font-size:58px; font-weight:900; line-height:1; letter-spacing:-1px; color: var(--forest); margin-bottom:8px; }
+  .cover-sub { font-family: var(--serif); font-size:13px; font-style:italic; color: var(--forest); opacity: .55; margin-bottom:28px; }
+  .cover-divider { width:48px; height:2px; background: var(--terra); margin:0 auto 24px; border-radius:2px; }
+  .cover-meta { display:flex; justify-content:center; gap:32px; font-family: var(--mono); font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .45; }
+  .cover-badge { display:inline-flex; align-items:center; gap:6px; background: var(--terra); color: #fff; border-radius:20px; padding:6px 18px; font-family: var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:28px; }
+  .top5-pill { display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap; }
+  .pill { background: var(--forest); color: var(--cream); border-radius:100px; padding:4px 14px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .pill.light { background:transparent; color: var(--forest); border:1px solid rgba(61,57,41,.2); }
+
+  .section-label { display:flex; align-items:center; gap:12px; padding:10px 0 8px; font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .35; }
+  .section-label::before,.section-label::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .1; }
+
+  .story-card { border-radius:4px; border:1.5px solid rgba(61,57,41,.10); padding:36px 40px; margin-bottom:3px; position:relative; overflow:hidden; }
+  .story-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+
+  .card-sky      { background:#D6E8F0; } .card-sky::before      { background: #7AAFC0; }
+  .card-cream    { background: var(--card-bg); } .card-cream::before    { background: var(--terra); }
+  .card-blush    { background:#F5DDD0; } .card-blush::before    { background: #E0A88A; }
+  .card-lavender { background:#EAE6F5; } .card-lavender::before { background: #C8BEE8; }
+  .card-sage     { background:#D6E4D6; } .card-sage::before     { background: #8BAF8B; }
+
+  .page-chip { position:absolute; top:14px; right:16px; font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color: var(--forest); opacity: .3; }
+  .card-routine { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:8px; }
+  .card-headline { font-family: var(--serif); font-size:28px; font-weight:900; line-height:1.15; color: var(--forest); margin-bottom:10px; }
+  .card-headline.lg { font-size:34px; }
+  .card-headline.sm { font-size:22px; }
+  .card-deck { font-family: var(--serif); font-style:italic; font-size:14px; line-height:1.55; color: var(--forest); opacity: .55; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(61,57,41,.12); }
+  .card-body { font-family: 'Lora', Georgia, serif; font-size:14px; line-height:1.7; color: var(--forest); }
+  .card-body p { margin-bottom:11px; }
+  .drop::first-letter { font-family: var(--serif); font-size:52px; font-weight:900; float:left; line-height:.78; margin:5px 6px 0 0; color: var(--terra); }
+  .clearfix::after { content:''; display:table; clear:both; }
+
+  .hl-terra { background: var(--terra); color: var(--forest); padding:0 4px; border-radius:2px; }
+  .hl-ink  { background: var(--forest); color: var(--cream); padding:0 4px; border-radius:2px; }
+  .hl-sage { background: #8BAF8B; color: #fff; padding:0 4px; border-radius:2px; }
+  .hl-lav  { background: #C8BEE8; color: var(--forest); padding:0 4px; border-radius:2px; }
+
+  .stat-box { float:right; margin:0 0 16px 24px; background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:16px 20px; text-align:center; min-width:120px; }
+  .stat-big { font-family: var(--serif); font-size:44px; font-weight:900; line-height:1; color: var(--forest); display:block; }
+  .stat-label { font-family: var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .5; display:block; margin-top:4px; }
+
+  .img-frame { border:2px solid rgba(61,57,41,0.18); border-radius:12px; overflow:hidden; margin:16px 0; background: var(--card-bg); }
+  .img-frame img { width:100%; display:block; max-height:240px; object-fit:cover; border-bottom:1px solid rgba(61,57,41,.12); }
+  .img-caption { padding:8px 12px; font-family: var(--mono); font-size:10.5px; color: var(--forest); opacity: .6; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .img-caption a { font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; white-space:nowrap; font-style:normal; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; }
+  .img-caption a:hover { opacity: 1; }
+  .img-frame.float-right { float:right; width:220px; margin:0 0 16px 24px; }
+  .img-frame.float-right img { max-height:140px; }
+
+  .source-link { display:inline-flex; align-items:center; gap:5px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:12px; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; transition: opacity .15s; }
+  .source-link:hover { opacity: 1; }
+  .source-link::after { content:'↗'; font-size:9px; }
+
+  .signals-grid { display:flex; flex-direction:column; gap:14px; }
+  .signal-row { display:flex; align-items:flex-start; gap:14px; }
+  .signal-num { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:13px; font-weight:900; flex-shrink:0; color:#fff; }
+  .signal-num.n1{background: var(--terra); color: var(--forest);} .signal-num.n2{background: var(--forest);} .signal-num.n3{background:#7AAFC0;} .signal-num.n4{background: var(--terra-d); color: var(--forest);} .signal-num.n5{background: var(--black);}
+  .signal-title { font-family: var(--serif); font-size:14px; font-weight:700; color: var(--forest); margin-bottom:2px; }
+  .signal-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:12px; line-height:1.65; color: var(--forest); opacity: .6; }
+  .signal-link { display:inline-block; font-family: var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:4px; border-bottom:1px solid rgba(61,57,41,.25); padding-bottom:1px; transition: opacity .15s; }
+  .signal-link:hover { opacity: 1; }
+
+  .themes-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .theme-item { padding:10px 14px; border-radius:8px; font-family: var(--serif); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-align:center; border:1.5px solid rgba(61,57,41,.12); background: var(--cream); }
+
+  .tool-week { background: var(--forest); color: var(--cream); border-radius:12px; padding:18px 20px; text-align:center; margin-top:14px; }
+  .tool-week-eyebrow { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity: .55; margin-bottom:6px; }
+  .tool-week-name { font-family: var(--serif); font-size:22px; font-weight:900; margin-bottom:4px; }
+  .tool-week-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:11.5px; opacity: .7; font-style:italic; }
+
+  .output-card { background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:18px 20px; margin-top:14px; }
+  .output-title { font-family: var(--serif); font-size:18px; font-weight:700; margin-bottom:8px; color: var(--forest); }
+  .tp-list { list-style:none; padding:0; margin:0; }
+  .tp-list li { padding:5px 0; font-family: 'Lora', Georgia, serif; font-size:12px; color: var(--forest); border-bottom:1px solid rgba(61,57,41,.07); display:flex; align-items:flex-start; gap:7px; }
+  .tp-list li::before { content:'·'; color: var(--terra); font-size:14px; line-height:1.2; flex-shrink:0; }
+  .tp-list li a { color: var(--forest); opacity: .8; text-decoration:none; }
+  .tp-list li a:hover { opacity: 1; }
+
+  .sources-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .sources-grid a { font-family: var(--mono); font-size:11px; color: var(--forest); opacity: .55; text-decoration:none; border-bottom:1px solid rgba(61,57,41,.15); padding-bottom:1px; transition: opacity .15s; }
+  .sources-grid a:hover { opacity: 1; }
+
+  .footer {
+    background: var(--black);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-radius: 4px 4px 20px 20px;
+    margin-top: 3px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-mark { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .footer-mark img { width: 24px; height: 24px; object-fit: contain; }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; font-weight: 400; color: #fff; }
+  .footer-center { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); text-align: center; line-height: 1.6; }
+  .footer-right { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); text-align: right; line-height: 2; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  .page-layout { display: flex; align-items: flex-start; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .toc-sidebar { position: sticky; top: 80px; width: 170px; flex-shrink: 0; padding: 48px 0 0 0; }
+  .toc-nav { display: flex; flex-direction: column; gap: 0; }
+  .toc-link { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #000; opacity: .45; text-decoration: none; padding: 7px 12px; border-left: 2px solid transparent; transition: opacity .15s, border-color .15s; line-height: 1.3; }
+  .toc-link:hover { opacity: .85; }
+  .toc-link.active { opacity: 1; border-left-color: var(--terra); }
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) {
+    .toc-sidebar { display: none; }
+    .page-layout { max-width: 760px; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 20px 14px 60px; }
+    .cover-card { padding: 40px 24px; }
+    .story-card { padding: 28px 20px; }
+    .footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .footer-center, .footer-right { text-align: left; }
+    .stat-box { float: none; margin: 0 0 16px 0; }
+    .img-frame.float-right { float: none; width: 100%; margin: 0 0 16px 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .cover-title { font-size: 40px; }
+    .card-headline.lg { font-size: 28px; }
+    .card-headline { font-size: 24px; }
+  }
+</style>
+
+</head>
+
+
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="timps-postcards-2026-11-30.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+<div class="page-layout">
+  <aside class="toc-sidebar">
+    <nav class="toc-nav">
+      <a href="#lead" class="toc-link">The Encrypted Answer</a>
+      <a href="#models" class="toc-link">The Agent in the File</a>
+      <a href="#chips" class="toc-link">The Two-Click Fix</a>
+      <a href="#tax" class="toc-link">The Quantum Ledger</a>
+      <a href="#infra" class="toc-link">The $3.4T Question</a>
+      <a href="#signals" class="toc-link">Signals</a>
+      <a href="#themes" class="toc-link">Themes</a>
+      <a href="#tool" class="toc-link">Watch</a>
+      <a href="#sources" class="toc-link">Sources</a>
+    </nav>
+  </aside>
+
+  <div class="wrapper">
+
+  <div id="intro" class="cover-card section-anchor">
+    <div class="cover-eyebrow">Est. 2026 &middot; Hyderabad</div>
+    <div class="cover-title">TIMPS<br>PostCards</div>
+    <div class="cover-sub">AI Intelligence Digest &middot; Your Daily Signal from the Machine Frontier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Issue 185</span>
+      <span>November 30, 2026</span>
+      <span>No. 212</span>
+    </div>
+    <div class="cover-badge">&#11041; 185 Issues &mdash; Built with the TIMPS Ecosystem</div>
+    <div class="top5-pill">
+      <span class="pill">5 Top Signals</span>
+      <span class="pill light">The Encrypted Answer</span>
+      <span class="pill light">The Agent in the File</span>
+      <span class="pill light">The Two-Click Fix</span>
+      <span class="pill light">The Quantum Ledger</span>
+      <span class="pill light">The $3.4T Question</span>
+    </div>
+  </div>
+
+  <div id="lead" class="story-card card-sky section-anchor">
+    <div class="page-chip">01 &middot; PRIVACY</div>
+    <div class="card-routine">Cryptography &middot; The Encrypted Answer</div>
+    <h2 class="card-headline lg">Belfort&rsquo;s Encrypted AI Proves the Math Works. The Debut Is Painfully Slow.</h2>
+    <div class="card-deck">A research preview runs Llama 3.1 on encrypted data without decrypting the prompt. It also crawls at about two tokens a second and still uses a shared key.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">2/s</span>
+        <span class="stat-label">tokens per second from Belfort&rsquo;s encrypted Llama 3.1 8B &mdash; roughly 70 times slower than the same model without encryption</span>
+      </div>
+      <p class="drop"><b>Belfort Labs launched Bel-0 on Monday</b>, a research preview it describes as the first large language model built around fully homomorphic encryption. The startup, spun out of KU Leuven&rsquo;s Computer Security and Industrial Cryptography group in Belgium, says the model can take an encrypted prompt, compute an encrypted answer and return it for the user to decrypt, without the server ever reading either side of the exchange. The demo was made available online for three days.</p>
+      <p>Fully homomorphic encryption, first proven possible at IBM in 2009, lets computers work on data while it remains scrambled. Belfort runs an encrypted version of <b>Llama 3.1 8B</b> across eight Nvidia B200 GPUs at 128-bit security. It says the first token arrives in under five seconds and generation then runs at about <b>two tokens per second</b>, more than 20 times faster than the best academic prototypes. Wired puts that at roughly 70 times slower than an unencrypted equivalent and more than <b>600 times the running cost</b>.</p>
+      <p>The caveats are not footnotes; they are the story. Bel-0 has about 8 billion parameters against the hundreds of billions used by frontier models, keeps no conversation history, and is suited to overnight jobs like classifying or summarising documents rather than chat. Its public preview also uses <b>one shared key stored on Belfort&rsquo;s server</b>, because generating a key takes about an hour, so users should send test data only. Johns Hopkins cryptographer Matthew Green called the work &ldquo;orders of magnitude&rdquo; better than the state of the art and a real technical achievement, while stressing that it is not yet practical.</p>
+      <p><span class="hl-terra">This is a real cryptographic milestone and a bad chatbot. Belfort has shown encrypted inference is not a thought experiment; the next fight is cost per useful answer. If custom chips and model surgery can close even part of the 70&times; gap, confidential enterprise AI stops being a policy slide and starts being a procurement decision.</span></p>
+      <p>Caveats. Belfort&rsquo;s speed, security and cost figures come from the company and Wired&rsquo;s hands-on testing; independent benchmarks are not yet available. The public preview is deliberately limited and does not deliver the privacy model Belfort describes for a production deployment. The company&rsquo;s goal of beating local inference on total cost by 2029 is a target, not a result.</p>
+    </div>
+    <a class="source-link" href="https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/" target="_blank">Full story &middot; WIRED</a>
+  </div>
+
+  <div id="models" class="story-card card-cream section-anchor">
+    <div class="page-chip">02 &middot; AGENTS</div>
+    <div class="card-routine">Work software &middot; The Agent in the File</div>
+    <h2 class="card-headline">AWS Puts the Agent Inside the Document, Spreadsheet and Slide</h2>
+    <div class="card-deck">Quick Docs, Sheets and Slides are built so people and AI agents edit the same file, with tracked changes, source links and a visible agent cursor.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">150K</span>
+        <span class="stat-label">Amazon employees using the technology behind Quick Docs each month, according to AWS</span>
+      </div>
+      <p class="drop"><b>Amazon Web Services is moving its Quick assistant from the sidebar into the file itself.</b> Ahead of re:Invent, it unveiled Quick Docs, Quick Sheets and Quick Slides: AI-native documents, spreadsheets and presentations built for people and agents to work together. Quick Docs enters preview in December; Sheets and Slides follow in January 2027. The apps sit inside existing Quick subscriptions &mdash; $20 per user per month for Professional and $40 for Enterprise &mdash; and can import and export Word, Excel and PowerPoint files.</p>
+      <p>AWS vice president of agentic AI Swami Sivasubramanian said customers kept exporting Quick&rsquo;s output into Microsoft or Google files, then importing edits back. The new apps keep the work in one place: agents leave comments, respond to comments and make tracked changes that record whether a person or an agent made them. Quick gets its own cursor so humans can see where it is working. Quick Sheets supports more than <b>500 spreadsheet functions</b> and pivot tables on a calculation engine written in Rust, whose core AWS says AI agents wrote.</p>
+      <p>AWS says its own finance team cut the time to set targets for major customers from <b>six hours to about 10 minutes</b>, and that GoDaddy has saved roughly <b>35,000 hours a year</b>. An internal version of the docs app spread to tens of thousands of Amazon employees within weeks. Sivasubramanian also said Amazon employees have always been able to choose their tools, declining to say whether the company will move off Microsoft 365, which it rolled out in 2025.</p>
+      <p><span class="hl-ink">The office suite is becoming an agent runtime. AWS is not trying to win on a better text box; it is trying to own the file where context, data connections and an audit trail of human-versus-agent edits all live. That is a harder product to replace than a chatbot, and a more direct threat to the productivity bundles built around seats.</span></p>
+      <p>Caveats. Preview timing and customer savings come from AWS and its executives, not independent audits. Quick has a mixed workplace record: WorkDocs shut in 2025, Chime is being wound down this year and WorkMail ends in 2027. Gartner analysts say large firms are unlikely to replace Microsoft 365 or Google Workspace with Quick soon, given governance and management needs.</p>
+    </div>
+    <a class="source-link" href="https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/" target="_blank">Full story &middot; GeekWire</a>
+  </div>
+
+  <div id="chips" class="story-card card-lavender section-anchor">
+    <div class="page-chip">03 &middot; REGULATION</div>
+    <div class="card-routine">Platforms &middot; The Two-Click Fix</div>
+    <h2 class="card-headline">Meta Cuts the Reporting Maze to Two Clicks to Avoid an EU Fine</h2>
+    <div class="card-deck">Binding Digital Services Act commitments replace 11&ndash;20 clicks with two and let EU users explain appeals with supporting files.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">2</span>
+        <span class="stat-label">clicks to report illegal content on Facebook and Instagram in the EU, down from the 11&ndash;20 previously required</span>
+      </div>
+      <p class="drop"><b>The European Commission has accepted binding commitments from Meta</b> that will make it easier for Facebook and Instagram users in the EU to report illegal content and challenge moderation decisions. The changes close two strands of a Digital Services Act investigation that began in April 2024 and could have exposed Meta to a fine of up to <b>6% of global annual turnover</b>. Meta has four months to implement them.</p>
+      <p>Reporting will take <b>two clicks</b> instead of 11 to 20. Users will be able to choose common categories such as fraud, scams and illegal goods without supplying a legal justification, and prompts telling them to consult a lawyer will be removed. The Commission also objected to &ldquo;emotionally manipulative language&rdquo; in the flow. For appeals, Meta will add a free-text box and allow up to <b>three attachments</b> so users can explain why a removed post complied with the rules.</p>
+      <p>EU technology chief Henna Virkkunen said the commitments make the processes &ldquo;simpler, faster and clearer&rdquo; for users across the bloc. Meta said it had long offered these tools and reached the changes through constructive dialogue with the Commission. The settlement does not end other DSA proceedings against Meta, including inquiries into deceptive ads, disinformation, political content visibility and addictive design. X was fined &euro;120 million last year over transparency requirements.</p>
+      <p><span class="hl-lav">Brussels did not ask Meta to moderate more; it asked Meta to stop making moderation complaints hard to file. That turns interface design into an enforceable legal commitment, and it gives every other platform a clear signal: a reporting maze is now a fineable product decision, not a UX quibble.</span></p>
+      <p>Caveats. The commitments cover reporting and appeals only; they do not settle the broader DSA cases. A two-click report is easier to file but also easier to misuse, and the Commission will be monitoring compliance after implementation. The 6% figure is the DSA&rsquo;s maximum fine ceiling, not a penalty Meta has been assessed.</p>
+    </div>
+    <a class="source-link" href="https://www.reuters.com/business/meta-makes-it-easier-report-illegal-content-avoids-eu-tech-fine-2026-11-30/" target="_blank">Full story &middot; Reuters</a>
+  </div>
+
+  <div id="tax" class="story-card card-sage section-anchor">
+    <div class="page-chip">04 &middot; QUANTUM</div>
+    <div class="card-routine">Infrastructure &middot; The Quantum Ledger</div>
+    <h2 class="card-headline">Riverlane Raises $140M to Sell the Error-Correction Layer for Quantum Computers</h2>
+    <div class="card-deck">Nvidia, AMD and Rigetti join a Series D that values the Cambridge startup above $1.2 billion.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">$140M</span>
+        <span class="stat-label">Series D led by Planet First Partners, valuing Riverlane above $1.2 billion</span>
+      </div>
+      <p class="drop"><b>Quantum computing&rsquo;s unglamorous control layer just got a unicorn-sized cheque.</b> UK startup Riverlane raised <b>$140 million</b> in a Series D led by Planet First Partners, with participation from Nvidia, AMD, Rigetti Computing, Fidelity International, Ten Eleven Ventures, Railpen, Liberty Global and Future Planet Capital. The round brings total funding to more than <b>$250 million</b> and values the company at over <b>$1.2 billion</b>, according to SiliconANGLE.</p>
+      <p>Riverlane&rsquo;s pitch is that quantum machines will stay fragile no matter how many physical qubits they add. Its hardware-agnostic technology, sold as <b>Deltaflow</b>, combines specialised error-correction chips, high-speed decoders and a compiler that turns noisy physical qubits into reliable logical qubits. The company says decoding takes less than a microsecond per round with latency under 20 microseconds, which founder Steve Brierley says supports 10,000 times more error-free operations on existing hardware. A second product, Deltakit, is aimed at developers testing error-correction codes.</p>
+      <p>The investor list is the tell. Chipmakers and quantum hardware vendors are betting that error correction becomes a shared layer across superconducting, trapped-ion and neutral-atom machines rather than a bespoke problem for each lab. Brierley says the goal is utility-scale quantum computing by the end of the decade, to be pursued with quantum, semiconductor, AI and high-performance-computing partners.</p>
+      <p><span class="hl-sage">Quantum funding is moving from &ldquo;more qubits&rdquo; to &ldquo;more useful qubits&rdquo;. If Riverlane&rsquo;s control layer becomes the common standard, it owns a tollbooth across hardware approaches. That only pays off if utility-scale machines actually arrive this decade &mdash; and if the decoders keep pace with the qubits.</span></p>
+      <p>Caveats. The $1.2 billion-plus valuation and performance claims come from the funding report and the company; there is no independent benchmark of Deltaflow in production systems. Riverlane&rsquo;s end-of-decade timeline is an aspiration. Quantum error correction remains a research-heavy field, and a large round does not prove a commercial market has formed.</p>
+    </div>
+    <a class="source-link" href="https://siliconangle.com/2026/11/30/riverlane-joins-the-quantum-unicorn-club-with-140m-in-funding-at-a-1-2b-valuation/" target="_blank">Full story &middot; SiliconANGLE</a>
+  </div>
+
+  <div id="infra" class="story-card card-blush section-anchor">
+    <div class="page-chip">05 &middot; DEALS</div>
+    <div class="card-routine">Governance &middot; The $3.4T Question</div>
+    <h2 class="card-headline">SpaceX and Tesla Edge Toward a $3.4 Trillion Merger &mdash; and a Regulatory Wall</h2>
+    <div class="card-deck">The Wall Street Journal reports an all-stock deal could come by year-end, with the exchange ratio, a shareholder vote and approvals in Beijing and Brussels still open.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">$3.4T</span>
+        <span class="stat-label">combined market capitalisation cited for SpaceX and Tesla, which would make an all-stock merger the largest corporate deal ever</span>
+      </div>
+      <p class="drop"><b>SpaceX and Tesla are discussing an all-stock merger</b> that could be agreed before the end of the year or shortly afterwards, the Wall Street Journal reported, citing people familiar with the matter. Formal talks began in October, and Musk confirmed on SpaceX&rsquo;s third-quarter earnings call that both boards had formed special committees. The main unresolved term is the exchange ratio: how many SpaceX shares Tesla holders would receive for each Tesla share.</p>
+      <p>Reports put SpaceX&rsquo;s market capitalisation at about <b>$1.8 trillion</b> and Tesla&rsquo;s at roughly <b>$1.6 trillion</b>, giving a combined value near <b>$3.4 trillion</b>. That would dwarf previous corporate deals. Musk has also set a high internal bar: Tesla would need the support of <b>50% of all shares</b>, not just a majority of those voting. He has previously said a merger is a good idea but not certain.</p>
+      <p>The harder obstacle may be regulators. The Journal said a deal would likely face scrutiny in the EU and China, where Tesla sells heavily and where SpaceX&rsquo;s role as a US military contractor could raise national-security concerns. SpaceX depends on NASA and Pentagon contracts, while Tesla&rsquo;s China business gives Beijing leverage. A combined company would sit across cars, rockets, satellites, energy and defence connectivity &mdash; an unusual concentration for antitrust and political review at the same time.</p>
+      <p><span class="hl-terra">The merger math is easy; the approval math is not. A handshake between two Musk companies would create a strategic infrastructure group, not just a bigger carmaker. The exchange ratio decides who owns it; Brussels and Beijing may decide whether it can exist in its current shape.</span></p>
+      <p>Caveats. No deal has been announced, and the Wall Street Journal report is paywalled and based on anonymous sources. Valuations, the exchange-ratio issue and Musk&rsquo;s vote comment come from secondary recaps of that reporting. Timelines can slip, and regulatory review could force structural changes or block the transaction outright.</p>
+    </div>
+    <a class="source-link" href="https://www.wsj.com/business/deals/spacex-and-tesla-close-in-on-merger-to-consolidate-musks-empire-3c294f3e" target="_blank">Full story &middot; Wall Street Journal</a>
+  </div>
+
+  <div id="signals" class="story-card card-cream section-anchor">
+    <div class="page-chip">06 &middot; SIGNALS</div>
+    <div class="card-routine">5 Key Signals</div>
+    <h2 class="card-headline sm">What Moved the Machine Frontier Today</h2>
+    <div class="card-deck" style="border-bottom:none;padding-bottom:0;margin-bottom:16px;">Briefs worth an afternoon of reading.</div>
+    <div class="signals-grid">
+      <div class="signal-row">
+        <div class="signal-num n1">1</div>
+        <div>
+          <div class="signal-title">Google Expands SMS Verification After a Viral Suspension</div>
+          <div class="signal-desc">Google says it will &ldquo;significantly expand&rdquo; SMS verification from <b>1 December</b> so users can resolve automated account suspensions directly, after a viral case pushed the issue into public view.</div>
+          <a class="signal-link" href="https://9to5google.com/2026/11/29/google-account-suspensions-sms/" target="_blank">9to5Google &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n2">2</div>
+        <div>
+          <div class="signal-title">Japan Passes the US in Cyberattacks per Capita</div>
+          <div class="signal-desc">The Financial Times reports AI-assisted attacks have pushed Japan past the US on a per-person basis, with <b>600 million-plus personal records</b> potentially breached this year.</div>
+          <a class="signal-link" href="https://www.ft.com/content/5928d2f1-b351-420e-a871-ec6f178ed084" target="_blank">Financial Times &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n3">3</div>
+        <div>
+          <div class="signal-title">AI Firms Take Over 8% of New Manhattan Leases</div>
+          <div class="signal-desc">Savills and CompStak data cited by the New York Times shows AI companies accounted for more than <b>8% of new Manhattan office leasing</b> in H1 2026, helping the market toward its best year since 2000.</div>
+          <a class="signal-link" href="https://www.nytimes.com/2026/11/28/business/ai-offices-nyc-perplexity.html?unlocked_article_code=1" target="_blank">The New York Times &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n4">4</div>
+        <div>
+          <div class="signal-title">Democrats Target the GRAT Tax Loophole</div>
+          <div class="signal-desc">A Financial Times analysis says politicians plan to go after grantor retained annuity trusts, after Elon Musk, Jensen Huang, Satya Nadella and Lisa Su put a combined <b>$20 billion</b> of shares into them.</div>
+          <a class="signal-link" href="https://www.ft.com/content/725ecfa0-e894-449c-816d-180cb0e1b408" target="_blank">Financial Times &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n5">5</div>
+        <div>
+          <div class="signal-title">Texas&rsquo; AI Data-Center Boom Eats the Local Labour Pool</div>
+          <div class="signal-desc">CNBC reports thousands of construction workers have arrived in Abilene for data centres, leaving homebuilders and contractors struggling to keep skilled labour as the AI buildout competes with the local economy.</div>
+          <a class="signal-link" href="https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html" target="_blank">CNBC &#8597;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themes" class="story-card card-lavender section-anchor">
+    <div class="page-chip">07 &middot; CLOSER</div>
+    <div class="card-routine">Top Themes</div>
+    <h2 class="card-headline sm">The Shape of Today&rsquo;s News</h2>
+    <div class="themes-grid" style="margin-top:16px;">
+      <div class="theme-item">The Encrypted Answer</div>
+      <div class="theme-item">The Agent in the File</div>
+      <div class="theme-item">The Two-Click Fix</div>
+      <div class="theme-item">The Quantum Ledger</div>
+      <div class="theme-item">The $3.4T Question</div>
+    </div>
+
+    <div id="tool" class="tool-week section-anchor">
+      <div class="tool-week-eyebrow">Company Watch of the Day</div>
+      <div class="tool-week-name">Belfort Labs</div>
+      <div class="tool-week-desc">Bel-0 is a genuine cryptographic demonstration wrapped in a deliberately rough preview: encrypted inference works, but it is slow, limited and currently uses a shared key. Watch whether Belfort moves to per-user keys, ships custom chips and turns a research curiosity into a service hospitals, banks and law firms can actually buy.</div>
+    </div>
+
+    <div id="sources" class="output-card section-anchor">
+      <div class="output-title">Sources Cited</div>
+      <div class="sources-grid">
+        <a href="https://www.wired.com/story/bel-zero-end-to-end-encrypted-llm-research-preview/" target="_blank">WIRED &mdash; Bel-0 research preview and cryptographer reaction</a>
+        <a href="https://belfortlabs.com/blog/bel-0" target="_blank">Belfort Labs &mdash; Bel-0 launch post</a>
+        <a href="https://bel.belfortlabs.com/about/introduction" target="_blank">Belfort Labs &mdash; technical limits and preview key details</a>
+        <a href="https://www.geekwire.com/2026/amazon-takes-on-microsoft-365-and-google-docs-with-its-own-ai-native-docs-spreadsheets-and-slides/" target="_blank">GeekWire &mdash; AWS Quick Docs, Sheets and Slides</a>
+        <a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" target="_blank">Amazon &mdash; AI-native docs, sheets and slides</a>
+        <a href="https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html" target="_blank">CNBC &mdash; Amazon workplace app launch</a>
+        <a href="https://www.reuters.com/business/meta-makes-it-easier-report-illegal-content-avoids-eu-tech-fine-2026-11-30/" target="_blank">Reuters &mdash; Meta DSA reporting and appeals commitments</a>
+        <a href="https://www.politico.eu/article/meta-to-let-users-report-illegal-content-in-two-clicks-in-agreement-with-eu/" target="_blank">POLITICO &mdash; two-click reporting and four-month deadline</a>
+        <a href="https://siliconangle.com/2026/11/30/riverlane-joins-the-quantum-unicorn-club-with-140m-in-funding-at-a-1-2b-valuation/" target="_blank">SiliconANGLE &mdash; Riverlane Series D and Deltaflow</a>
+        <a href="https://www.wsj.com/business/deals/spacex-and-tesla-close-in-on-merger-to-consolidate-musks-empire-3c294f3e" target="_blank">Wall Street Journal &mdash; SpaceX-Tesla merger talks</a>
+        <a href="https://economictimes.indiatimes.com/tech/startups/spacex-and-tesla-near-merger-deal-wsj/articleshow/136290725.cms" target="_blank">Economic Times &mdash; valuations, vote hurdle and regulatory risk</a>
+        <a href="https://www.tradingview.com/news/cointelegraph:ca2252568094b:0-spacex-tesla-merger-could-come-as-early-as-year-end-wsj/" target="_blank">Cointelegraph / TradingView &mdash; deal terms recap</a>
+        <a href="https://9to5google.com/2026/11/29/google-account-suspensions-sms/" target="_blank">9to5Google &mdash; expanded SMS account verification</a>
+        <a href="https://www.ft.com/content/5928d2f1-b351-420e-a871-ec6f178ed084" target="_blank">Financial Times &mdash; Japan cyberattack surge</a>
+        <a href="https://www.nytimes.com/2026/11/28/business/ai-offices-nyc-perplexity.html?unlocked_article_code=1" target="_blank">The New York Times &mdash; AI office leasing in Manhattan</a>
+        <a href="https://www.ft.com/content/725ecfa0-e894-449c-816d-180cb0e1b408" target="_blank">Financial Times &mdash; GRAT loophole analysis</a>
+        <a href="https://www.cnbc.com/2026/11/28/ai-data-center-construction-worker-shortage-texas.html" target="_blank">CNBC &mdash; Abilene data-centre labour squeeze</a>
+        <a href="https://www.techmeme.com/261130/p13" target="_blank">Techmeme &mdash; November 30 news index</a>
+      </div>
+    </div>
+  </div>
+
+<footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+      <span class="footer-brand">TIMPS PostCards</span>
+    </div>
+    <div class="footer-center">Issue 185 &middot; November 30, 2026<br>Hyderabad, India</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a><br>
+      <a href="../archive.html">Archive</a><br>
+      &copy; 2026 TIMPS
+    </div>
+  </footer>
+
+</div></div>
+
+<!-- Dynamic Island: today's five headlines in a live capsule (installed app) -->
+<script src="../assets/dynamic-island.js" defer></script>
+</body>
+</html>
