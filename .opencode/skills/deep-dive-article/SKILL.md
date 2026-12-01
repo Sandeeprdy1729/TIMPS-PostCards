@@ -92,8 +92,16 @@ Run this after EVERY published issue or article (a deep dive via this skill, or 
 5. Confirm hub + homepage both reference the new article and the homepage shows exactly one article card.
 6. Do a final web-search spot check that the headline doesn't restate a user-supplied literal news phrase and facts match sources.
 
-## Step 8 — Git
+## Step 8 — Prepare Substack copy (manual publishing)
+
+Substack publishing is manual (no official post-write API). After the article is ready:
+
+1. Run `python3 scripts/prepare_for_substack.py articles/article-<slug>.html` (or `--all` to regenerate everything).
+2. Output is written to `substack-ready/` (gitignored) with a clean, copy-paste-ready HTML file per article and `substack-ready/index.html`.
+3. The prepared file uses absolute image/URL paths and removes site nav/endcard. Open it in a browser, copy the article content, and paste into the Substack editor at `https://sandeepthummala.substack.com/publish/post`. Review formatting/captions after paste.
+
+## Step 9 — Git
 
 - Commit + push ONLY when the user explicitly asks ("push", "commit and push").
-- Never commit `.vscode/settings.json` (a live-server port file with export complaints — it must stay out) or unrelated `samples/` output.
+- Never commit `.vscode/settings.json` (a live-server port file with export complaints — it must stay out), `substack-ready/` output, or unrelated `samples/` output.
 - Stage exactly the intended files, commit with a concise Conventional-Commit style message (e.g. `Add Deep Dive № 004: <topic>`), and push to `origin main`.

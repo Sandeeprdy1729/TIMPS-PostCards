@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <title>TIMPS PostCards — AI Intelligence Digest</title>
-<!-- config.js is gitignored; generate it with: source .env && echo "window.BEEHIIV_PUB_ID='pub_${BEEHIVE_ID}';" > config.js -->
+<!-- config.js is gitignored; generated during deploy by vercel-build.sh (analytics/push config). -->
 <script src="config.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
@@ -1722,19 +1722,12 @@
   <p class="subscribe-sub">
     Sign up with your email address to receive<br>TIMPS PostCards every day morning.
   </p>
-  <!--
-    BEEHIIV SETUP:
-    1. Sign up at https://app.beehiiv.com (free)
-    2. Create a publication called "TIMPS PostCards"
-    3. Go to Settings > API > copy your Publication ID (pub_xxxxxxxx...)
-    4. Replace  pub_REPLACE_WITH_YOUR_ID  in the <script> at the bottom of this file
-    Beehiiv will handle all confirmation emails + Friday sends from your dashboard.
-  -->
+  <!-- Substack subscription: redirects to TIMPS AI on Substack with email prefilled. -->
   <form class="subscribe-form" id="subForm" onsubmit="handleSub(event)">
     <input type="email" id="subEmail" placeholder="Email Address" autocomplete="email" required>
     <button type="submit" id="subBtn">Sign Up</button>
   </form>
-  <p class="subscribe-note" id="subNote">We respect your privacy.</p>
+  <p class="subscribe-note" id="subNote">You&rsquo;ll be redirected to Substack to confirm your subscription.</p>
   <button type="button" class="notif-btn" id="notifBtn" onclick="enablePush()">Get notified of new issues</button>
 </section>
 
@@ -1776,68 +1769,29 @@
 </footer>
 
 <script>
-  // ─── Beehiiv subscription ─────────────────────────────────────────────
-  // Publication ID is loaded from config.js (gitignored, generated from .env).
-  // See config.example.js for setup instructions.
-  const BEEHIIV_PUB_ID = (window.BEEHIIV_PUB_ID || '').trim();
+  // ─── Substack subscription ────────────────────────────────────────────
+  const SUBSTACK_SUBSCRIBE_URL = ((window.SUBSTACK_PUBLICATION_URL || 'https://sandeepthummala.substack.com').replace(/\/$/, '')) + '/subscribe';
 
-  async function handleSub(e) {
+  function handleSub(e) {
     e.preventDefault();
     const input = document.getElementById('subEmail');
     const btn   = document.getElementById('subBtn');
     const note  = document.getElementById('subNote');
     const email = input.value.trim();
+    if (!email) return;
 
-    btn.textContent = 'Subscribing...';
+    const url = SUBSTACK_SUBSCRIBE_URL + '?email=' + encodeURIComponent(email) + '&utm_source=timps-postcards-website&utm_medium=organic&utm_campaign=landing-page';
+    btn.textContent = 'Redirecting...';
     btn.disabled = input.disabled = true;
-    note.style.color = '';
+    note.textContent = 'Opening Substack to confirm your subscription...';
+    note.style.color = '#1C2E22';
+    window.open(url, '_blank', 'noopener,noreferrer');
 
-    // Guard: newsletter not yet connected — show friendly message to visitors
-    if (!BEEHIIV_PUB_ID || BEEHIIV_PUB_ID === 'pub_YOUR_ID_HERE') {
-      btn.textContent = 'Coming Soon!';
-      note.textContent = 'Our newsletter is launching soon — check back shortly!';
-      note.style.color = '#1C2E22';
-      setTimeout(() => {
-        btn.textContent = 'Sign Up';
-        btn.disabled = input.disabled = false;
-        note.textContent = '';
-      }, 4000);
-      return;
-    }
-
-    try {
-      const body = new URLSearchParams({
-        email,
-        publication_id:   BEEHIIV_PUB_ID,
-        utm_source:       'timps-postcards-website',
-        utm_medium:       'organic',
-        utm_campaign:     'landing-page'
-      });
-      const res = await fetch('https://embeds.beehiiv.com/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString()
-      });
-
-      if (res.ok || res.status === 201 || res.status === 200) {
-        btn.textContent = "You're in! \u2713";
-        btn.style.background = '#1C2E22';
-        input.value = '';
-        input.placeholder = 'Welcome aboard.';
-        note.textContent = 'Check your inbox for a confirmation email.';
-      } else if (res.status === 404) {
-        throw new Error('Publication not found. Please check your Beehiiv publication ID in config.js.');
-      } else {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.message || 'Subscription failed (status ' + res.status + ').');
-      }
-    } catch (err) {
-      btn.textContent = 'Try Again';
-      btn.style.background = '';
+    setTimeout(() => {
+      btn.textContent = 'Sign Up';
       btn.disabled = input.disabled = false;
-      note.textContent = err.message;
-      note.style.color = '#c0392b';
-    }
+      note.textContent = 'You\u2019ll be redirected to Substack to confirm your subscription.';
+    }, 1500);
   }
 
   function filterPosts(q) {

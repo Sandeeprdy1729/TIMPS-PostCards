@@ -28,5 +28,8 @@ new-style/package*.json
 new-style/*.md
 new-style/*.png
 
+# Generated Substack-ready copy/paste files (regenerate with scripts/prepare_for_substack.py)
+substack-ready/
+
 /.claude
 .vercel

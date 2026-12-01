@@ -1,0 +1,123 @@
+name: Publish articles to Beehiiv
+
+# Publishes new/updated deep-dive articles to Beehiiv when pushed to main.
+# Also supports manual backfill via workflow_dispatch.
+#
+# Required repo secrets:
+#   BEEHIVE_ID        Beehiiv publication ID (with or without pub_ prefix)
+#   BEEHIIV_API_KEY   Beehiiv API key
+#
+# Optional repo secrets:
+#   SITE_URL          Public site base URL (defaults to GitHub Pages URL)
+#   BEEHIIV_PUBLISH   "true" to send immediately, anything else creates drafts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "articles/article-*.html"
+  workflow_dispatch:
+    inputs:
+      publish_all:
+        description: "Publish all articles/article-*.html"
+        type: boolean
+        default: false
+      publish:
+        description: "Send immediately (audience=all). If false, creates drafts."
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-beehiiv
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Find changed articles
+        id: find
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUBLISH_ALL: ${{ inputs.publish_all }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$PUBLISH_ALL" = "true" ]; then
+            files=$(ls articles/article-*.html 2>/dev/null | sort || true)
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            git fetch --unshallow --quiet || true
+            last=$(git log -1 --format=%H -- 'articles/article-*.html' || true)
+            [ -z "$last" ] && last=HEAD
+            files=$(git show --name-only --pretty=format: --diff-filter=ACMR "$last" -- 'articles/article-*.html' || true)
+          else
+            files=$(git diff --name-only --diff-filter=ACMR HEAD^ HEAD -- 'articles/article-*.html' || true)
+          fi
+          files=$(printf '%s\n' "$files" | grep '^articles/article-.*\.html$' | sort -u || true)
+          if [ -z "$files" ]; then
+            echo "No changed articles; nothing to publish."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf 'files<<EOF\n%s\nEOF\n' "$files" >> "$GITHUB_OUTPUT"
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "Changed articles:"
+          printf '%s\n' "$files"
+
+      - name: Publish to Beehiiv
+        if: steps.find.outputs.skip == 'false'
+        env:
+          BEEHIVE_ID: ${{ secrets.BEEHIVE_ID }}
+          BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          BEEHIIV_PUBLISH: ${{ secrets.BEEHIIV_PUBLISH }}
+          INPUT_PUBLISH: ${{ inputs.publish }}
+          EVENT_NAME: ${{ github.event_name }}
+          FILES: ${{ steps.find.outputs.files }}
+        run: |
+          if [ -z "$BEEHIVE_ID" ] || [ -z "$BEEHIIV_API_KEY" ]; then
+            echo "Beehiiv not configured (BEEHIVE_ID / BEEHIIV_API_KEY missing); skipping."
+            exit 0
+          fi
+
+          publish_flag="--publish"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ "$INPUT_PUBLISH" != "true" ]; then
+              publish_flag="--draft"
+            fi
+          else
+            if [ "$BEEHIIV_PUBLISH" = "false" ] || [ "$BEEHIIV_PUBLISH" = "draft" ]; then
+              publish_flag="--draft"
+            fi
+          fi
+
+          export SITE_URL="${SITE_URL:-https://sandeeprdy1729.github.io/TIMPS-PostCards}"
+          echo "Publishing with $publish_flag to $SITE_URL"
+
+          # shellcheck disable=SC2086
+          python3 scripts/publish_to_beehiiv.py $publish_flag $FILES
+
+      - name: Commit Beehiiv mapping
+        if: steps.find.outputs.skip == 'false'
+        run: |
+          if git diff --quiet -- data/beehiiv-posts.json; then
+            echo "No mapping changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/beehiiv-posts.json
+          git commit -m "Update Beehiiv post mapping [skip ci]"
+          git push
