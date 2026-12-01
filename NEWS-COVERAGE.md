@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 172 daily issues + 18 deep dives · regenerated 2026-11-30**
+**Coverage: 173 daily issues + 18 deep dives · regenerated 2026-12-01**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 186 · 2026-12-01 · `daily/timps-postcards-2026-12-01.html`
+
+- **[01 · FRONTIER]** Nvidia Puts a Data Center in Orbit. SpaceX Will Carry It.
+  - _Kyber Galaxy packs 72 Rubin GPUs and 36 Vera CPUs into a box a third the size of a ground rack, with a SpaceX launch planned for next year._
+  - Source: [Full story · CNBC](https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html)
+
+- **[02 · EXPORT CONTROLS]** The $13.3 Billion Paper Trail Behind the Nvidia Chip Probe
+  - _Reuters reviewed 110 Megaspeed contract approvals; an Alibaba unit put down $2.12 billion. Malaysia now wants Washington to name the importers._
+  - Source: [Full story · Reuters](https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/)
+
+- **[03 · CAPITAL]** General Catalyst Hands $500 Million to a Rollup That Rewrites Software With AI
+  - _Aries Global buys established B2B software companies and says it will keep them permanently, using engineers and an AriesOne platform to make their products agentic._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-01/general-catalyst-invests-500-million-in-software-rollup-aries-global)
+
+- **[04 · SECURITY]** Canada Takes a Government Service Offline After an AI-Assisted Breach
+  - _An export-permit system was shut on November 25 and restored on Saturday. Ottawa warns other public services may go dark while patches are installed._
+  - Source: [Full story · AP News](https://apnews.com/article/canada-ai-cyberattack-6414f4539cba0da4da2fa724f6e36a37)
+
+- **[05 · QUANTUM]** Quandela Raises €130M to Build Quantum Computers That Run on Light
+  - _The Paris-area startup uses photons instead of superconducting circuits or trapped ions, and says five of its processors are already in operation._
+  - Source: [Full story · Reuters](https://www.reuters.com/world/asia-pacific/quandela-raises-130-million-expand-quantum-chip-production-europe-2026-12-01/)
+
+  **Signals / briefs:**
+  - South Korea’s November Exports Doubled on AI Chips
+  - Miners Lost Half a Trillion Dollars as the AI Trade Faded
+  - Reonic Raised €40M to Take the Paperwork Out of Solar Installs
+  - Singapore Took 40+ AI Offices This Year
+  - SpaceX Plans 4.3GW of Fuel Cells for a Texas Super-Compute Site
 
 ### Issue 185 · 2026-11-30 · `daily/timps-postcards-2026-11-30.html`
 

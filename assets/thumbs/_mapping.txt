@@ -170,3 +170,4 @@
 2026-11-28	183	thumb-2026-11-28.jpg	OpenAI Countersues Apple. The Hardware Feud Goes Both Ways.	devices
 2026-11-29	184	thumb-2026-11-29.jpg	Samsung Shows Its Board a Humanoid Robot, and Eyes a CES Debut	devices
 2026-11-30	185	thumb-2026-11-30.jpg	Belfort's Encrypted AI Proves the Math Works. The Debut Is Painfully Slow.	chip
+2026-12-01	186	thumb-2026-12-01.jpg	Nvidia Puts a Data Center in Orbit. SpaceX Will Carry It.	chip

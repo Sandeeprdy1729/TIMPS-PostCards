@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS PostCards — Issue 186</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --cream:  #EEECE2;
+    --forest: #3D3929;
+    --terra:  #DA7756;
+    --terra-d:#BD5D3A;
+    --black:  #111111;
+    --card-bg:#F0ECE0;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', 'Playfair Display', Georgia, serif;
+  }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(61,57,41,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: rgba(238,236,226,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(61,57,41,.12);
+    background-image:
+      linear-gradient(rgba(61,57,41,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: .65;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    background: var(--terra);
+    border: 2.5px solid #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--terra-d); transform: translateY(-1px); }
+
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .cover-card { background: var(--card-bg); border-radius: 20px 20px 4px 4px; padding: 56px 48px 48px; text-align: center; position: relative; overflow: hidden; border: 1.5px solid rgba(61,57,41,.12); margin-bottom: 3px; }
+  .cover-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--terra) 0%, var(--terra-d) 60%, #E0A88A 100%); }
+  .cover-eyebrow { font-family: var(--mono); font-size:10px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover-eyebrow::before,.cover-eyebrow::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .15; max-width:60px; }
+  .cover-title { font-family: var(--serif); font-size:58px; font-weight:900; line-height:1; letter-spacing:-1px; color: var(--forest); margin-bottom:8px; }
+  .cover-sub { font-family: var(--serif); font-size:13px; font-style:italic; color: var(--forest); opacity: .55; margin-bottom:28px; }
+  .cover-divider { width:48px; height:2px; background: var(--terra); margin:0 auto 24px; border-radius:2px; }
+  .cover-meta { display:flex; justify-content:center; gap:32px; font-family: var(--mono); font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .45; }
+  .cover-badge { display:inline-flex; align-items:center; gap:6px; background: var(--terra); color: #fff; border-radius:20px; padding:6px 18px; font-family: var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:28px; }
+  .top5-pill { display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap; }
+  .pill { background: var(--forest); color: var(--cream); border-radius:100px; padding:4px 14px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .pill.light { background:transparent; color: var(--forest); border:1px solid rgba(61,57,41,.2); }
+
+  .section-label { display:flex; align-items:center; gap:12px; padding:10px 0 8px; font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .35; }
+  .section-label::before,.section-label::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .1; }
+
+  .story-card { border-radius:4px; border:1.5px solid rgba(61,57,41,.10); padding:36px 40px; margin-bottom:3px; position:relative; overflow:hidden; }
+  .story-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+
+  .card-sky      { background:#D6E8F0; } .card-sky::before      { background: #7AAFC0; }
+  .card-cream    { background: var(--card-bg); } .card-cream::before    { background: var(--terra); }
+  .card-blush    { background:#F5DDD0; } .card-blush::before    { background: #E0A88A; }
+  .card-lavender { background:#EAE6F5; } .card-lavender::before { background: #C8BEE8; }
+  .card-sage     { background:#D6E4D6; } .card-sage::before     { background: #8BAF8B; }
+
+  .page-chip { position:absolute; top:14px; right:16px; font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color: var(--forest); opacity: .3; }
+  .card-routine { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:8px; }
+  .card-headline { font-family: var(--serif); font-size:28px; font-weight:900; line-height:1.15; color: var(--forest); margin-bottom:10px; }
+  .card-headline.lg { font-size:34px; }
+  .card-headline.sm { font-size:22px; }
+  .card-deck { font-family: var(--serif); font-style:italic; font-size:14px; line-height:1.55; color: var(--forest); opacity: .55; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(61,57,41,.12); }
+  .card-body { font-family: 'Lora', Georgia, serif; font-size:14px; line-height:1.7; color: var(--forest); }
+  .card-body p { margin-bottom:11px; }
+  .drop::first-letter { font-family: var(--serif); font-size:52px; font-weight:900; float:left; line-height:.78; margin:5px 6px 0 0; color: var(--terra); }
+  .clearfix::after { content:''; display:table; clear:both; }
+
+  .hl-terra { background: var(--terra); color: var(--forest); padding:0 4px; border-radius:2px; }
+  .hl-ink  { background: var(--forest); color: var(--cream); padding:0 4px; border-radius:2px; }
+  .hl-sage { background: #8BAF8B; color: #fff; padding:0 4px; border-radius:2px; }
+  .hl-lav  { background: #C8BEE8; color: var(--forest); padding:0 4px; border-radius:2px; }
+
+  .stat-box { float:right; margin:0 0 16px 24px; background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:16px 20px; text-align:center; min-width:120px; }
+  .stat-big { font-family: var(--serif); font-size:44px; font-weight:900; line-height:1; color: var(--forest); display:block; }
+  .stat-label { font-family: var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .5; display:block; margin-top:4px; }
+
+  .img-frame { border:2px solid rgba(61,57,41,0.18); border-radius:12px; overflow:hidden; margin:16px 0; background: var(--card-bg); }
+  .img-frame img { width:100%; display:block; max-height:240px; object-fit:cover; border-bottom:1px solid rgba(61,57,41,.12); }
+  .img-caption { padding:8px 12px; font-family: var(--mono); font-size:10.5px; color: var(--forest); opacity: .6; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .img-caption a { font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; white-space:nowrap; font-style:normal; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; }
+  .img-caption a:hover { opacity: 1; }
+  .img-frame.float-right { float:right; width:220px; margin:0 0 16px 24px; }
+  .img-frame.float-right img { max-height:140px; }
+
+  .source-link { display:inline-flex; align-items:center; gap:5px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:12px; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; transition: opacity .15s; }
+  .source-link:hover { opacity: 1; }
+  .source-link::after { content:'↗'; font-size:9px; }
+
+  .signals-grid { display:flex; flex-direction:column; gap:14px; }
+  .signal-row { display:flex; align-items:flex-start; gap:14px; }
+  .signal-num { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:13px; font-weight:900; flex-shrink:0; color:#fff; }
+  .signal-num.n1{background: var(--terra); color: var(--forest);} .signal-num.n2{background: var(--forest);} .signal-num.n3{background:#7AAFC0;} .signal-num.n4{background: var(--terra-d); color: var(--forest);} .signal-num.n5{background: var(--black);}
+  .signal-title { font-family: var(--serif); font-size:14px; font-weight:700; color: var(--forest); margin-bottom:2px; }
+  .signal-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:12px; line-height:1.65; color: var(--forest); opacity: .6; }
+  .signal-link { display:inline-block; font-family: var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:4px; border-bottom:1px solid rgba(61,57,41,.25); padding-bottom:1px; transition: opacity .15s; }
+  .signal-link:hover { opacity: 1; }
+
+  .themes-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .theme-item { padding:10px 14px; border-radius:8px; font-family: var(--serif); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-align:center; border:1.5px solid rgba(61,57,41,.12); background: var(--cream); }
+
+  .tool-week { background: var(--forest); color: var(--cream); border-radius:12px; padding:18px 20px; text-align:center; margin-top:14px; }
+  .tool-week-eyebrow { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity: .55; margin-bottom:6px; }
+  .tool-week-name { font-family: var(--serif); font-size:22px; font-weight:900; margin-bottom:4px; }
+  .tool-week-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:11.5px; opacity: .7; font-style:italic; }
+
+  .output-card { background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:18px 20px; margin-top:14px; }
+  .output-title { font-family: var(--serif); font-size:18px; font-weight:700; margin-bottom:8px; color: var(--forest); }
+  .tp-list { list-style:none; padding:0; margin:0; }
+  .tp-list li { padding:5px 0; font-family: 'Lora', Georgia, serif; font-size:12px; color: var(--forest); border-bottom:1px solid rgba(61,57,41,.07); display:flex; align-items:flex-start; gap:7px; }
+  .tp-list li::before { content:'·'; color: var(--terra); font-size:14px; line-height:1.2; flex-shrink:0; }
+  .tp-list li a { color: var(--forest); opacity: .8; text-decoration:none; }
+  .tp-list li a:hover { opacity: 1; }
+
+  .sources-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .sources-grid a { font-family: var(--mono); font-size:11px; color: var(--forest); opacity: .55; text-decoration:none; border-bottom:1px solid rgba(61,57,41,.15); padding-bottom:1px; transition: opacity .15s; }
+  .sources-grid a:hover { opacity: 1; }
+
+  .footer {
+    background: var(--black);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-radius: 4px 4px 20px 20px;
+    margin-top: 3px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-mark { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .footer-mark img { width: 24px; height: 24px; object-fit: contain; }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; font-weight: 400; color: #fff; }
+  .footer-center { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); text-align: center; line-height: 1.6; }
+  .footer-right { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); text-align: right; line-height: 2; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  .page-layout { display: flex; align-items: flex-start; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .toc-sidebar { position: sticky; top: 80px; width: 170px; flex-shrink: 0; padding: 48px 0 0 0; }
+  .toc-nav { display: flex; flex-direction: column; gap: 0; }
+  .toc-link { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #000; opacity: .45; text-decoration: none; padding: 7px 12px; border-left: 2px solid transparent; transition: opacity .15s, border-color .15s; line-height: 1.3; }
+  .toc-link:hover { opacity: .85; }
+  .toc-link.active { opacity: 1; border-left-color: var(--terra); }
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) {
+    .toc-sidebar { display: none; }
+    .page-layout { max-width: 760px; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 20px 14px 60px; }
+    .cover-card { padding: 40px 24px; }
+    .story-card { padding: 28px 20px; }
+    .footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .footer-center, .footer-right { text-align: left; }
+    .stat-box { float: none; margin: 0 0 16px 0; }
+    .img-frame.float-right { float: none; width: 100%; margin: 0 0 16px 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .cover-title { font-size: 40px; }
+    .card-headline.lg { font-size: 28px; }
+    .card-headline { font-size: 24px; }
+  }
+</style>
+
+</head>
+
+
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="timps-postcards-2026-12-01.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+<div class="page-layout">
+  <aside class="toc-sidebar">
+    <nav class="toc-nav">
+      <a href="#lead" class="toc-link">The Orbit Bet</a>
+      <a href="#models" class="toc-link">The Paper Trail</a>
+      <a href="#chips" class="toc-link">The AI Rollup</a>
+      <a href="#tax" class="toc-link">The Patch Window</a>
+      <a href="#infra" class="toc-link">Light vs Qubits</a>
+      <a href="#signals" class="toc-link">Signals</a>
+      <a href="#themes" class="toc-link">Themes</a>
+      <a href="#tool" class="toc-link">Watch</a>
+      <a href="#sources" class="toc-link">Sources</a>
+    </nav>
+  </aside>
+
+  <div class="wrapper">
+
+  <div id="intro" class="cover-card section-anchor">
+    <div class="cover-eyebrow">Est. 2026 &middot; Hyderabad</div>
+    <div class="cover-title">TIMPS<br>PostCards</div>
+    <div class="cover-sub">AI Intelligence Digest &middot; Your Daily Signal from the Machine Frontier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Issue 186</span>
+      <span>December 1, 2026</span>
+      <span>No. 213</span>
+    </div>
+    <div class="cover-badge">&#11041; 186 Issues &mdash; Built with the TIMPS Ecosystem</div>
+    <div class="top5-pill">
+      <span class="pill">5 Top Signals</span>
+      <span class="pill light">The Orbit Bet</span>
+      <span class="pill light">The Paper Trail</span>
+      <span class="pill light">The AI Rollup</span>
+      <span class="pill light">The Patch Window</span>
+      <span class="pill light">Light vs Qubits</span>
+    </div>
+  </div>
+
+  <div id="lead" class="story-card card-sky section-anchor">
+    <div class="page-chip">01 &middot; FRONTIER</div>
+    <div class="card-routine">Space compute &middot; The Orbit Bet</div>
+    <h2 class="card-headline lg">Nvidia Puts a Data Center in Orbit. SpaceX Will Carry It.</h2>
+    <div class="card-deck">Kyber Galaxy packs 72 Rubin GPUs and 36 Vera CPUs into a box a third the size of a ground rack, with a SpaceX launch planned for next year.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">1/3</span>
+        <span class="stat-label">the size of an equivalent land-based Kyber rack, according to Nvidia</span>
+      </div>
+      <p class="drop"><b>Nvidia announced a space-qualified version of its flagship AI server</b> at GTC in Washington on Tuesday, built in partnership with SpaceX and intended for orbital data centers. Named Kyber Galaxy, it brings Nvidia&rsquo;s Vera Rubin NVL72 design &mdash; <b>72 Rubin GPUs and 36 Vera CPUs</b> tied together with NVLink &mdash; into a compact, cableless box that Nvidia says delivers the same compute density as its terrestrial counterpart in one-third the volume.</p>
+      <p>The engineering changes are unglamorous and essential: radiation tolerance, recovery from single-event upsets, low-outgassing materials, redesigned thermal and electrical systems. Nvidia says the systems will sit on SpaceX satellites that are <b>100% solar powered</b> in low Earth orbit, shedding heat through liquid-cooling loops and deployable radiators. Ian Buck, Nvidia&rsquo;s vice president of hyperscale and high-performance computing, said orbital data centers can add inference capacity for demand on Earth and process satellite data near where it is collected. Musk said full reuse with Starship would make it possible to deliver Starmind satellites with super-compute &ldquo;at a scale that was once unimaginable.&rdquo;</p>
+      <p>This is also a relationship story. SpaceX is a large Nvidia customer; Musk has said its compute is built &ldquo;exclusively on Nvidia,&rdquo; and Nvidia invested in the company when it was still xAI. In October Musk said SpaceX had signed a <b>$40 billion debt deal for GPUs</b> expected to close in the first half of next year. The Financial Times reported last month that lenders were seeking protections against sending GPU collateral into orbit. Nvidia has separately backed a startup that put an H100 chip on a satellite last year.</p>
+      <p><span class="hl-terra">Nvidia is trying to make orbit a deployment option rather than a demo. If it works, the constraint on AI compute shifts from power and cooling on Earth to launch cadence and radiation design in space. That is a very different supply chain &mdash; and one where SpaceX, not a utility, sets the schedule.</span></p>
+      <p>Caveats. Nvidia&rsquo;s release says 36 Vera CPUs; CNBC&rsquo;s report says 32. Nvidia notes many described products remain &ldquo;when-and-if-available&rdquo; and makes no delivery commitment. Neither company has published a launch date, a power budget or an orbital GPU count. The $40 billion financing and the lender protections are reported figures, not disclosed terms.</p>
+    </div>
+    <a class="source-link" href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html" target="_blank">Full story &middot; CNBC</a>
+  </div>
+
+  <div id="models" class="story-card card-cream section-anchor">
+    <div class="page-chip">02 &middot; EXPORT CONTROLS</div>
+    <div class="card-routine">Chips &middot; The Paper Trail</div>
+    <h2 class="card-headline">The $13.3 Billion Paper Trail Behind the Nvidia Chip Probe</h2>
+    <div class="card-deck">Reuters reviewed 110 Megaspeed contract approvals; an Alibaba unit put down $2.12 billion. Malaysia now wants Washington to name the importers.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">$13.3B</span>
+        <span class="stat-label">in contracts and agreements across 110 Megaspeed approvals in 2024 and 2025</span>
+      </div>
+      <p class="drop"><b>Internal documents reviewed by Reuters show how large the grey market for restricted Nvidia hardware became.</b> The records cover <b>110 contract approvals</b> in 2024 and 2025, amounting to about <b>$13.3 billion</b> in equipment orders, customer deposits, data-centre agreements and loans. The numbers overlap and are not the same as completed revenue. They detail a business linking Southeast Asian suppliers of advanced US AI chips with Chinese companies seeking computing power for frontier models.</p>
+      <p>Some of the largest entries involve <b>Apex Enterprise Solutions</b>, an Alibaba subsidiary in Singapore: a refundable deposit of <b>$2.12 billion for 615 computing systems</b> and a <b>$1.52 billion order for 440 Blackwell-powered systems</b>, both amendments to an existing supply agreement running to March 2028. Reuters previously reported roughly <b>$4.2 billion</b> in Apex advance payments to Megaspeed and others. Other records show purchases from a California supplier with ownership links to blacklisted server maker Inspur, plus data-centre projects in Malaysia, Thailand and Indonesia. Washington blacklisted Apex and Megaspeed on November 23.</p>
+      <p>In Kuala Lumpur on Tuesday, trade minister Johari Abdul Ghani asked the US for the names of companies importing the affected chips. &ldquo;We do not even know who is importing these chips,&rdquo; he told parliament. &ldquo;That is why I have proposed that they provide us with a list.&rdquo; New US rules require licences for the most advanced chips in Malaysia, Singapore, Indonesia, Thailand and Brazil. Prime Minister Anwar Ibrahim said Malaysia would not accept conditions blocking Chinese investment in local chip production.</p>
+      <p><span class="hl-ink">The enforcement gap is now visible on paper. Washington decides who may buy the chips, suppliers hold the customer records, and governments in the middle are expected to stop the hardware moving on. Without a shared list, the country with the customs offices is asked to police a trade it cannot see.</span></p>
+      <p>Caveats. The documents do not show hardware reaching China, identify end users or prove remote access. Reuters could not independently verify alleged links between former Megaspeed executive Alice Huang and Chinese intelligence; China calls the accusations groundless. Megaspeed denies wrongdoing. Nvidia says it is cooperating with congressional investigations and complies with export controls.</p>
+    </div>
+    <a class="source-link" href="https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/" target="_blank">Full story &middot; Reuters</a>
+  </div>
+
+  <div id="chips" class="story-card card-lavender section-anchor">
+    <div class="page-chip">03 &middot; CAPITAL</div>
+    <div class="card-routine">Software &middot; The AI Rollup</div>
+    <h2 class="card-headline">General Catalyst Hands $500 Million to a Rollup That Rewrites Software With AI</h2>
+    <div class="card-deck">Aries Global buys established B2B software companies and says it will keep them permanently, using engineers and an AriesOne platform to make their products agentic.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">$500M</span>
+        <span class="stat-label">growth financing led by General Catalyst&rsquo;s Customer Value Fund</span>
+      </div>
+      <p class="drop"><b>London-based Aries Global has raised $500 million</b> in growth financing led by General Catalyst&rsquo;s Customer Value Fund, the companies said on Tuesday. The money will fund more acquisitions and faster AI deployment across a portfolio spanning healthcare, financial services and the public sector, chief executive Michael Mitterlehner told Bloomberg.</p>
+      <p>Founded in 2024 by Mitterlehner, who spent a decade investing and building at Goldman Sachs and Lazada, and Thibaut Ceyrolle, who built Snowflake&rsquo;s EMEA business from zero across 21 countries through its IPO, Aries buys &ldquo;mission-critical&rdquo; B2B technology businesses with entrenched customer relationships. Its <b>AriesOne</b> platform automates work across sales, customer success and product, while a deployed engineering team turns the products themselves into agentic software. The company says it intends to own acquisitions permanently rather than flip them, and to compete on customer growth instead of short-term cost cuts.</p>
+      <p>&ldquo;We see a generational opportunity to be the preferred AI-native partner to and builder of growing, mission-critical businesses, closing the gap between what AI can do and the value companies actually capture from it,&rdquo; Mitterlehner said. General Catalyst partner Harry Elliott said the fund was built for &ldquo;predictable growth&rdquo; and would give Aries a repeatable source of capital.</p>
+      <p><span class="hl-lav">The private-equity playbook used to be buy software, cut costs, sell. Aries is pitching a different machine: buy software, embed engineers, make the product agentic, then hold it. If that works, AI becomes an operating model for unglamorous businesses, not a feature you bolt onto a demo.</span></p>
+      <p>Caveats. The funding figure and all performance claims come from the companies. Aries did not disclose revenue, a valuation or a list of acquisitions. Buying established software and rewiring it with agents is slow, integration-heavy work, and permanent ownership removes the usual exit discipline.</p>
+    </div>
+    <a class="source-link" href="https://www.bloomberg.com/news/articles/2026-12-01/general-catalyst-invests-500-million-in-software-rollup-aries-global" target="_blank">Full story &middot; Bloomberg</a>
+  </div>
+
+  <div id="tax" class="story-card card-sage section-anchor">
+    <div class="page-chip">04 &middot; SECURITY</div>
+    <div class="card-routine">Public sector &middot; The Patch Window</div>
+    <h2 class="card-headline">Canada Takes a Government Service Offline After an AI-Assisted Breach</h2>
+    <div class="card-deck">An export-permit system was shut on November 25 and restored on Saturday. Ottawa warns other public services may go dark while patches are installed.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">Nov 25</span>
+        <span class="stat-label">date of the breach in Canada&rsquo;s online export-permit system</span>
+      </div>
+      <p class="drop"><b>The Canadian government says it detected unauthorised activity in its networks</b> over several weeks that appears to involve artificial intelligence tools, and that some public websites and services may be temporarily taken offline while security patches are installed. Foreign Affairs Minister Anita Anand said the department discovered a breach on <b>November 25</b> in an online system used to issue export permits. It was shut down and restored on Saturday, and affected users are being contacted.</p>
+      <p>The Office of the Chief Information Officer described any shutdowns as precautionary. The government has not identified the attackers, nor said whether information was accessed or stolen. &ldquo;Where the government determines that individuals&rsquo; or organizations&rsquo; information has been affected, the responsible department will notify them as quickly as possible,&rdquo; the office said. Canada&rsquo;s cyber security centre said attackers are increasingly using automated, AI-enabled tools to connect and repeat stages of an attack across many targets: &ldquo;AI helps threat actors find and use them more quickly, giving organizations less time to respond.&rdquo;</p>
+      <p>The disclosure sits alongside similar warnings elsewhere. UK Prime Minister Andy Burnham said AI tools enabled an attack that disrupted his government&rsquo;s welfare and pensions department last week, and put AI at the top of Britain&rsquo;s G20 agenda. The European Commission said an AI-assisted attack first detected on <b>October 22</b> forced several applications offline, most of which were restored by November 19. Canada said its activity was not linked to those incidents.</p>
+      <p><span class="hl-sage">AI is not inventing new intrusions here; it is compressing the time between scanning, exploiting and repeating. That changes defence from a wall into a schedule: planned outages, patch windows and public notice become part of running a government service.</span></p>
+      <p>Caveats. The government uses &ldquo;apparently&rdquo; and &ldquo;appears to be&rdquo; for the AI link; no actor has been named and no data theft confirmed. Canada explicitly did not tie its breach to the European or British attacks. The affected permit system has been restored.</p>
+    </div>
+    <a class="source-link" href="https://apnews.com/article/canada-ai-cyberattack-6414f4539cba0da4da2fa724f6e36a37" target="_blank">Full story &middot; AP News</a>
+  </div>
+
+  <div id="infra" class="story-card card-blush section-anchor">
+    <div class="page-chip">05 &middot; QUANTUM</div>
+    <div class="card-routine">Hardware &middot; Light vs Qubits</div>
+    <h2 class="card-headline">Quandela Raises &euro;130M to Build Quantum Computers That Run on Light</h2>
+    <div class="card-deck">The Paris-area startup uses photons instead of superconducting circuits or trapped ions, and says five of its processors are already in operation.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">&euro;130M</span>
+        <span class="stat-label">new funding, bringing Quandela&rsquo;s total raised to about &euro;200 million</span>
+      </div>
+      <p class="drop"><b>French startup Quandela has raised &euro;130 million</b> to expand production of quantum machines that encode information in particles of light. The round was led by new investors ALC Capital, Firgun Ventures, Equans, Habert Dassault Finance, King William Street and 574 Invest, alongside existing backers. The company, founded in 2017 as a spinout from the C2N laboratory near Paris, has raised about <b>&euro;200 million</b> in total and did not disclose its valuation.</p>
+      <p>Quandela is a <b>photonic</b> quantum computing company: where rivals use superconducting circuits or trapped ions, it uses light to encode and process qubits. It sells machines and software to businesses, research teams and data-centre operators, and offers processor access through the cloud. The company says <b>five processors</b> are in operation, including in customers&rsquo; own environments, and that the new money goes to manufacturing capacity, international operations and commercial deployment in chemistry, cyber security, energy and finance.</p>
+      <p>It is also in two government-backed programmes: France&rsquo;s <b>PROQCIMA</b> initiative, led by the Ministry of the Armed Forces, and the US <b>DARPA Quantum Benchmarking Initiative</b>. Co-founder and chief executive Niccolo Somaschi says the route to fault tolerance is connecting semiconductor chips by light in a multi-core architecture &ldquo;that scales like modern processors do,&rdquo; with commercial viability built in from day one.</p>
+      <p><span class="hl-terra">Yesterday&rsquo;s funding story was about the error-correction layer. This one is a bet that the hardware itself should piggyback on semiconductor manufacturing. Photonic computing has long promised scale; five delivered machines is a more interesting claim than a roadmap slide.</span></p>
+      <p>Caveats. The valuation was not disclosed, and the figures come from the company and its investors. Fault-tolerant photonic machines remain a research goal, not a product. Government programme participation signals interest, not a validated commercial market.</p>
+    </div>
+    <a class="source-link" href="https://www.reuters.com/world/asia-pacific/quandela-raises-130-million-expand-quantum-chip-production-europe-2026-12-01/" target="_blank">Full story &middot; Reuters</a>
+  </div>
+
+  <div id="signals" class="story-card card-cream section-anchor">
+    <div class="page-chip">06 &middot; SIGNALS</div>
+    <div class="card-routine">5 Key Signals</div>
+    <h2 class="card-headline sm">What Moved the Machine Frontier Today</h2>
+    <div class="card-deck" style="border-bottom:none;padding-bottom:0;margin-bottom:16px;">Briefs worth an afternoon of reading.</div>
+    <div class="signals-grid">
+      <div class="signal-row">
+        <div class="signal-num n1">1</div>
+        <div>
+          <div class="signal-title">South Korea&rsquo;s November Exports Doubled on AI Chips</div>
+          <div class="signal-desc">Exports hit <b>$121.6 billion</b> year on year, with chips making up <b>51.8%</b>. The year-to-date total is $1.05 trillion against a $1.17 trillion forecast for 2026.</div>
+          <a class="signal-link" href="https://www.ft.com/content/bf82d588-e242-433a-a6cd-bad504bd8eb8" target="_blank">Financial Times &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n2">2</div>
+        <div>
+          <div class="signal-title">Miners Lost Half a Trillion Dollars as the AI Trade Faded</div>
+          <div class="signal-desc">The FT reports the MSCI metals and mining index is down about <b>25% from its August peak</b>, shedding roughly <b>$500 billion</b> as investors question data-centre demand.</div>
+          <a class="signal-link" href="https://www.ft.com/content/88753f9b-75e1-4c0f-8950-257f9863c194" target="_blank">Financial Times &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n3">3</div>
+        <div>
+          <div class="signal-title">Reonic Raised &euro;40M to Take the Paperwork Out of Solar Installs</div>
+          <div class="signal-desc">The Berlin startup&rsquo;s Series B was led by Lazard Elaia. Its AI agents handle quotes, surveys and compliance for more than <b>4,500 renewable-energy installers</b>.</div>
+          <a class="signal-link" href="https://tech.eu/2026/12/01/ai-operating-system-for-installers-reonic-raises-40m/" target="_blank">Tech.eu &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n4">4</div>
+        <div>
+          <div class="signal-title">Singapore Took 40+ AI Offices This Year</div>
+          <div class="signal-desc">Bloomberg counts more than <b>40 AI companies</b> opening or announcing offices in 2026 &mdash; about half from the US and a fifth from Europe &mdash; with most US firms choosing it as their first Asian base.</div>
+          <a class="signal-link" href="https://www.bloomberg.com/news/features/2026-11-30/singapore-draws-dozens-of-ai-firms-in-asia-hub-push" target="_blank">Bloomberg &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n5">5</div>
+        <div>
+          <div class="signal-title">SpaceX Plans 4.3GW of Fuel Cells for a Texas Super-Compute Site</div>
+          <div class="signal-desc">A filing shows Bloom Energy natural-gas fuel cells powering a <b>$24 billion</b> facility at Starbase &mdash; a reminder that the off-world compute story starts with very terrestrial power.</div>
+          <a class="signal-link" href="https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center" target="_blank">Bloomberg &#8597;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themes" class="story-card card-lavender section-anchor">
+    <div class="page-chip">07 &middot; CLOSER</div>
+    <div class="card-routine">Top Themes</div>
+    <h2 class="card-headline sm">The Shape of Today&rsquo;s News</h2>
+    <div class="themes-grid" style="margin-top:16px;">
+      <div class="theme-item">The Orbit Bet</div>
+      <div class="theme-item">The Paper Trail</div>
+      <div class="theme-item">The AI Rollup</div>
+      <div class="theme-item">The Patch Window</div>
+      <div class="theme-item">Light vs Qubits</div>
+    </div>
+
+    <div id="tool" class="tool-week section-anchor">
+      <div class="tool-week-eyebrow">Company Watch of the Day</div>
+      <div class="tool-week-name">Nvidia</div>
+      <div class="tool-week-desc">It sells the chips, designs the orbital system, invests in the customer and faces Congress over exports. Watch whether Kyber Galaxy gets a launch date and power budget &mdash; and whether the Megaspeed documents turn into enforcement rather than another hearing.</div>
+    </div>
+
+    <div id="sources" class="output-card section-anchor">
+      <div class="output-title">Sources Cited</div>
+      <div class="sources-grid">
+        <a href="https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html" target="_blank">CNBC &mdash; Kyber Galaxy and the SpaceX launch plan</a>
+        <a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex" target="_blank">Nvidia &mdash; Space Computing announcement and full specifications</a>
+        <a href="https://www.bloomberg.com/news/articles/2026-12-01/nvidia-to-tout-space-computers-us-production-at-washington-expo" target="_blank">Bloomberg &mdash; GTC Washington and Foxconn production in Houston</a>
+        <a href="https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/" target="_blank">Reuters &mdash; Megaspeed internal records and Alibaba unit transactions</a>
+        <a href="https://www.scmp.com/news/asia/southeast-asia/article/3376426/malaysia-asks-us-list-nvidia-chip-importers-enforce-export-controls" target="_blank">South China Morning Post / Reuters &mdash; Malaysia&rsquo;s request for an importer list</a>
+        <a href="https://theedgemalaysia.com/node/828028" target="_blank">The Edge Malaysia &mdash; Johari Abdul Ghani&rsquo;s parliamentary statement</a>
+        <a href="https://www.bloomberg.com/news/articles/2026-12-01/general-catalyst-invests-500-million-in-software-rollup-aries-global" target="_blank">Bloomberg &mdash; General Catalyst invests in Aries Global</a>
+        <a href="https://tech.eu/2026/12/01/aries-global-secures-500m-to-accelerate-ai-transformation-across-b2b-technology-businesses/" target="_blank">Tech.eu &mdash; AriesOne platform and company founders</a>
+        <a href="https://apnews.com/article/canada-ai-cyberattack-6414f4539cba0da4da2fa724f6e36a37" target="_blank">AP News &mdash; Canada detects AI-assisted cyberattack</a>
+        <a href="https://www.reuters.com/world/canada-detects-unauthorized-network-activity-linked-ai-enabled-actors-2026-12-01/" target="_blank">Reuters &mdash; Canada&rsquo;s unauthorized network activity</a>
+        <a href="https://www.reuters.com/world/asia-pacific/quandela-raises-130-million-expand-quantum-chip-production-europe-2026-12-01/" target="_blank">Reuters &mdash; Quandela raises &euro;130 million</a>
+        <a href="https://tech.eu/2026/12/01/french-quantum-computing-company-quandela-raises-eur130m/" target="_blank">Tech.eu &mdash; photonic architecture, investors and programmes</a>
+        <a href="https://www.ft.com/content/bf82d588-e242-433a-a6cd-bad504bd8eb8" target="_blank">Financial Times &mdash; South Korea&rsquo;s November exports</a>
+        <a href="https://www.ft.com/content/88753f9b-75e1-4c0f-8950-257f9863c194" target="_blank">Financial Times &mdash; miners lose $500bn as AI boom fades</a>
+        <a href="https://tech.eu/2026/12/01/ai-operating-system-for-installers-reonic-raises-40m/" target="_blank">Tech.eu &mdash; Reonic Series B</a>
+        <a href="https://www.bloomberg.com/news/features/2026-11-30/singapore-draws-dozens-of-ai-firms-in-asia-hub-push" target="_blank">Bloomberg &mdash; AI firms opening Singapore offices</a>
+        <a href="https://www.bloomberg.com/news/articles/2026-11-30/spacex-to-use-bloom-energy-systems-at-massive-texas-data-center" target="_blank">Bloomberg &mdash; Bloom Energy fuel cells at Starbase</a>
+        <a href="https://www.techmeme.com/261201/p10" target="_blank">Techmeme &mdash; December 1 news index</a>
+      </div>
+    </div>
+  </div>
+
+<footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+      <span class="footer-brand">TIMPS PostCards</span>
+    </div>
+    <div class="footer-center">Issue 186 &middot; December 1, 2026<br>Hyderabad, India</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a><br>
+      <a href="../archive.html">Archive</a><br>
+      &copy; 2026 TIMPS
+    </div>
+  </footer>
+
+</div></div>
+
+<!-- Dynamic Island: today's five headlines in a live capsule (installed app) -->
+<script src="../assets/dynamic-island.js" defer></script>
+</body>
+</html>
