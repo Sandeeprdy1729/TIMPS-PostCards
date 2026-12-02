@@ -27,7 +27,7 @@ Important: if the user gives a bare news phrase as their topic (e.g. "Apple Visi
 - You need at minimum the primary source (announcement) + 4–8 corroborating/context sources. Keep every URL verbatim for the Sources list.
 - If a key fact can't be verified, say so in the article ("as reported") rather than inventing it.
 
-## Step 3 — Get the image (REAL image from the web, never SVG)
+## Step 3 — Get the images (REAL images from the web, never SVG)
 
 Site rule: article heroes are real photographs/imagery downloaded from the web. Do NOT draw an SVG, and do NOT ship inline SVG art.
 
@@ -38,6 +38,7 @@ Site rule: article heroes are real photographs/imagery downloaded from the web. 
    `assets/thumbs/article-<kebab-slug>-hero.jpg`
    - Slug = the article filename stem, e.g. `visionpro-surgery`. Use PIL (`pip`-safe: `from PIL import Image`); fall back to `sips` if PIL is unavailable.
 4. Credit it honestly in the figure caption ("Image via <publisher>"). If the only available image is low-res or you cannot find one, tell the user and ask how to proceed — do not silently ship a broken/placeholder image.
+5. Add 1–3 supporting figures wherever the story has a process, experiment, chart or result worth seeing — not just a hero. Prefer the official figures from the paper or announcement. For a PDF, extract the figure region with PyMuPDF (`page.get_pixmap(clip=Rect(...), dpi=300)`), using the caption position to set the bottom edge. Save as `assets/thumbs/article-<slug>-fig2.png` (then `-fig3`), number them `Fig. 02`, `Fig. 03` in reading order, and caption each with what it shows, its takeaway, and "Image via <source>" plus a link. Skip decorative images that carry no information.
 
 ## Step 4 — Build the article page
 
@@ -54,15 +55,16 @@ Create `articles/article-<kebab-slug>.html` by copying the newest existing deep-
 3. Masthead: `masthead-kicker` = `TIMPS Deep Dive · № 00X` (next number in sequence: read the highest № in the hub, add 1). `masthead-h` = original headline (with `<em>` on the money phrase). `masthead-dek` = 2–3 sentence summary. `masthead-meta` = `<b>Sandeep Thummala</b> · <Month D, YYYY> · <N> min read`.
 4. Hero `<figure>`: `Fig. 01` tag, real image, descriptive alt, caption crediting source + publisher.
 5. Lede paragraph `<p class="lede">` — kicker `<b>Good morning.</b>`, strong hook, ends setting up the stakes.
-6. One-card summary `<div class="callout">` with `<b>What:</b>`, `<b>When:</b>`, `<b>Why it matters:</b>`.
-7. Sections — the LAST one is always the TIMPS verdict. Typical arc for 8 sections: 01 What happened / 02 Background or "what the docs actually say" / 03 How it works / 04 The evidence (pair with `.bench` bars when there are numbers) / 05 Context or adjacent developments / 06 The counter-reading or caveats / 07 What to watch next (bulleted) / 08 The TIMPS verdict (callout with "Our read"). Use `.section-h` + `.section-no` chips. Use `<ul class="para">` for lists. Add `.spec` sheet and/or `.bench` card where numbers justify them; `.pullquote` for the best quote with attribution.
+6. Skip the one-card What/When/Why summary. Do not add an "In plain terms" box either unless it carries information the body does not. The lede should do that job.
+7. Sections — 3–5 numbered sections, not 8. Use plain-language headings a non-specialist can follow, and do not force a TIMPS verdict. End on the strongest concrete takeaway or the limits, whichever the story earns. Typical arc: 01 what happened / what the model is, 02 the evidence, 03 the experiment or how it works, 04 limits if needed. Reference: `articles/article-cellgemma.html`. Use `.section-h` + `.section-no` chips. Do not add bold "The problem / The screen" labels unless they genuinely help; prefer a plain topic sentence. Never repeat the same point in a box and again in the body. Use `<ul class="para">` for lists. Add `.spec` sheet and/or `.bench` card where numbers justify them; `.pullquote` for the best quote with attribution.
 8. Disclaimer `<p class="para" style="opacity:.6;...">` — "Facts in this piece were compiled from …" listing your sources and ending "this is news analysis by an independent publication — not medical advice, not investment advice, and not AI advice." (Adapt the disclaimer to the topic type.)
 9. `.sources` block: `<h3>Sources</h3>` + `<ol>` of every source with full URLs, `target="_blank" rel="noopener"`. At least 5.
 10. `.endcard`: title `One story a day,<br>explained properly.`, the free-forever sub, `Subscribe free` btn, prev-link to the previously published article (`&larr; Prev: <Previous title>`), and a `Browse all deep dives →` link to `articles.html`.
 11. Footer (copy verbatim from template).
 
 ### Writing rules
-- Read time: standard density ≈ words/130, rounded to nearest minute (previous pieces: 10–14 min).
+- Read time: standard density ≈ words/130, rounded to nearest minute (previous pieces: 10–18 min).
+- Plain language first: paragraphs of 2–4 sentences. Link the first mention of each technical term (Wikipedia or a glossary) and explain every abbreviation once. If a term is not needed to follow the point, cut it.
 - Byline always `Sandeep Thummala`. Publish date = today (today is Sep 2026; use the real current date).
 - Tone: sharp news analysis for an independent publication. Bold the load-bearing nouns/numbers with `<b>`; italicize cautionary phrases with `<i>`.
 - Facts match Step 2 exactly; note uncertainty honestly.
@@ -91,6 +93,7 @@ Run this after EVERY published issue or article (a deep dive via this skill, or 
 4. Confirm `assets/thumbs/article-<slug>-hero.jpg` opens as a valid image.
 5. Confirm hub + homepage both reference the new article and the homepage shows exactly one article card.
 6. Do a final web-search spot check that the headline doesn't restate a user-supplied literal news phrase and facts match sources.
+7. Confirm every supporting figure exists in `assets/thumbs/`, has descriptive alt text, a sequential `fig-tag`, and a caption crediting the source.
 
 ## Step 8 — Prepare Substack copy (manual publishing)
 
@@ -98,7 +101,8 @@ Substack publishing is manual (no official post-write API). After the article is
 
 1. Run `python3 scripts/prepare_for_substack.py articles/article-<slug>.html` (or `--all` to regenerate everything).
 2. Output is written to `substack-ready/` (gitignored) with a clean, copy-paste-ready HTML file per article and `substack-ready/index.html`.
-3. The prepared file uses absolute image/URL paths and removes site nav/endcard. Open it in a browser, copy the article content, and paste into the Substack editor at `https://sandeepthummala.substack.com/publish/post`. Review formatting/captions after paste.
+3. Each prepared file reuses the real article page, so the preview matches the site exactly: same nav, masthead, fonts, colours, figures, tables, spec/bench cards and endcard. It only adds a dark "Substack-ready copy" banner and makes image/URL paths absolute (with a local fallback so previews still render before deploy). Open it in a browser, copy from the headline down, and paste into the Substack editor.
+4. Substack sanitises pasted HTML and does not accept the site's custom CSS or font files. Use the preview as the visual reference; to match the publication, apply the settings in `SUBSTACK-THEME.md` (`#EDE8DA` background, `#1C2E22` text, `#DCF07A` lime accent, `#E8B4E8` pink accent, Classic theme) and upload the images directly if they are not yet deployed.
 
 ## Step 9 — Git
 

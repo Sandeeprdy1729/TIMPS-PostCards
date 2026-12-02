@@ -6,7 +6,7 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 173 daily issues + 18 deep dives · regenerated 2026-12-01**
+**Coverage: 173 daily issues + 19 deep dives · regenerated 2026-12-02**
 
 ---
 
@@ -5026,6 +5026,11 @@
 ---
 
 ## Deep Dive Articles — already covered
+
+- **№ 19 — Google DeepMind designed a new model that predicts how human cells react to medicine. They ran cancer experiments and found a therapy for a resistant tumour.** (`articles/article-cellgemma.html`)
+  - Deep Dive № 019 · Google DeepMind · Biology
+  - _CellGemma is an open 4.5B model trained on 564 million single-cell profiles that predicts how cells respond to drugs, CRISPR edits, cytokines and clinical treatments. It beat the population-mean baseline on all 32 held-out splits, then helped find compounds that raised GPNMB on thyroid cancer cells until CAR T therapy could clear them. Here is how it works, and where the hype should stop._
+  - Sandeep Thummala · 15 min read · Dec 2, 2026
 
 - **№ 18 — I let a coding agent take my TV apart over Wi-Fi. It asked permission 22 times — and the TV still tried to undo its work.** (`articles/article-tv-debloat.html`)
   - Deep Dive № 018 · TIMPS · Hands-on
