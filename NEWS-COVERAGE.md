@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 173 daily issues + 19 deep dives · regenerated 2026-12-02**
+**Coverage: 174 daily issues + 19 deep dives · regenerated 2026-12-03**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 187 · 2026-12-03 · `daily/timps-postcards-2026-12-03.html`
+
+- **[01 · CRYPTOGRAPHY]** The NSA Warned of an AI Discovery. Bitcoin Lost 11% Before Anyone Named the Cipher.
+  - _Cloudflare pulls its post-quantum deadline two years forward, eight tech giants back the government’s call, and roughly $190 billion disappears from crypto while cryptographers read the same few sentences very differently._
+  - Source: [Full story · NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+
+- **[02 · GOVERNANCE]** DeepSeek Writes Rules for When a Model Is Too Dangerous to Download
+  - _A twelve-page policy gives the open-weight lab four red-line domains, three risk tiers and a seven-member ethics committee — and a way to keep its strongest models in-house._
+  - Source: [Full story · Reuters](https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03/)
+
+- **[03 · CAPITAL]** Baseten Raises $3 Billion. Inference Now Has a $30 Billion Price Tag.
+  - _Two tranches value the company at $26 billion and $30 billion, double its June mark, with 400% net dollar retention and Nvidia among the investors._
+  - Source: [Full story · Baseten](https://www.baseten.co/blog/announcing-our-series-g/)
+
+- **[04 · MODELS]** MiniMax Builds a 2.74 Trillion-Parameter Model That Runs on Chinese Chips
+  - _A new sparse-attention design cuts memory use fourfold and offloads the rest to SSDs, letting a Huawei accelerator beat a smaller model on an Nvidia GB300 — on MiniMax’s own numbers._
+  - Source: [Full story · MiniMax](https://www.minimax.io/blog/m4)
+
+- **[05 · ACCOUNTABILITY]** “Cases Died Inside Commerce.” Investigators Took Nvidia Smuggling to the FBI.
+  - _Four insiders tell CBS that 50 to 60 chip probes slowed to a halt under Lutnick and Kessler. One became a case alleging $2.5 billion in smuggled GPUs._
+  - Source: [Full story · CBS News](https://www.cbsnews.com/news/lutnick-commerce-nvidia-chip-smuggling-cases-fbi/)
+
+  **Signals / briefs:**
+  - Aikido Becomes Europe’s Most Valuable Cyber Startup
+  - UK Will Ban Public Bodies From Paying Ransomware
+  - Amazon Books 120 More Blue Origin Launches
+  - LinkedIn Is Losing the AI-Slop Fight
+  - Mistral Trains a Physics Model on Car Crashes
 
 ### Issue 186 · 2026-12-01 · `daily/timps-postcards-2026-12-01.html`
 
@@ -5029,8 +5058,8 @@
 
 - **№ 19 — Google DeepMind designed a new model that predicts how human cells react to medicine. They ran cancer experiments and found a therapy for a resistant tumour.** (`articles/article-cellgemma.html`)
   - Deep Dive № 019 · Google DeepMind · Biology
-  - _CellGemma is an open 4.5B model trained on 564 million single-cell profiles that predicts how cells respond to drugs, CRISPR edits, cytokines and clinical treatments. It beat the population-mean baseline on all 32 held-out splits, then helped find compounds that raised GPNMB on thyroid cancer cells until CAR T therapy could clear them. Here is how it works, and where the hype should stop._
-  - Sandeep Thummala · 15 min read · Dec 2, 2026
+  - _CellGemma is an open 4.5B model trained on 564 million single-cell profiles that predicts how cells respond to drugs, CRISPR edits, cytokines and clinical treatments. It beat the population-mean baseline on all 32 held-out splits, then helped find compounds that made some thyroid cancer cells killable by CAR T therapy. Here is how it works, and where the hype should stop._
+  - Sandeep Thummala · 18 min read · Dec 2, 2026
 
 - **№ 18 — I let a coding agent take my TV apart over Wi-Fi. It asked permission 22 times — and the TV still tried to undo its work.** (`articles/article-tv-debloat.html`)
   - Deep Dive № 018 · TIMPS · Hands-on

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS PostCards — Issue 187</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --cream:  #EEECE2;
+    --forest: #3D3929;
+    --terra:  #DA7756;
+    --terra-d:#BD5D3A;
+    --black:  #111111;
+    --card-bg:#F0ECE0;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', 'Playfair Display', Georgia, serif;
+  }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(61,57,41,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: rgba(238,236,226,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(61,57,41,.12);
+    background-image:
+      linear-gradient(rgba(61,57,41,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: .65;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    background: var(--terra);
+    border: 2.5px solid #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--terra-d); transform: translateY(-1px); }
+
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .cover-card { background: var(--card-bg); border-radius: 20px 20px 4px 4px; padding: 56px 48px 48px; text-align: center; position: relative; overflow: hidden; border: 1.5px solid rgba(61,57,41,.12); margin-bottom: 3px; }
+  .cover-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--terra) 0%, var(--terra-d) 60%, #E0A88A 100%); }
+  .cover-eyebrow { font-family: var(--mono); font-size:10px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover-eyebrow::before,.cover-eyebrow::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .15; max-width:60px; }
+  .cover-title { font-family: var(--serif); font-size:58px; font-weight:900; line-height:1; letter-spacing:-1px; color: var(--forest); margin-bottom:8px; }
+  .cover-sub { font-family: var(--serif); font-size:13px; font-style:italic; color: var(--forest); opacity: .55; margin-bottom:28px; }
+  .cover-divider { width:48px; height:2px; background: var(--terra); margin:0 auto 24px; border-radius:2px; }
+  .cover-meta { display:flex; justify-content:center; gap:32px; font-family: var(--mono); font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .45; }
+  .cover-badge { display:inline-flex; align-items:center; gap:6px; background: var(--terra); color: #fff; border-radius:20px; padding:6px 18px; font-family: var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:28px; }
+  .top5-pill { display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap; }
+  .pill { background: var(--forest); color: var(--cream); border-radius:100px; padding:4px 14px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .pill.light { background:transparent; color: var(--forest); border:1px solid rgba(61,57,41,.2); }
+
+  .section-label { display:flex; align-items:center; gap:12px; padding:10px 0 8px; font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .35; }
+  .section-label::before,.section-label::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .1; }
+
+  .story-card { border-radius:4px; border:1.5px solid rgba(61,57,41,.10); padding:36px 40px; margin-bottom:3px; position:relative; overflow:hidden; }
+  .story-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+
+  .card-sky      { background:#D6E8F0; } .card-sky::before      { background: #7AAFC0; }
+  .card-cream    { background: var(--card-bg); } .card-cream::before    { background: var(--terra); }
+  .card-blush    { background:#F5DDD0; } .card-blush::before    { background: #E0A88A; }
+  .card-lavender { background:#EAE6F5; } .card-lavender::before { background: #C8BEE8; }
+  .card-sage     { background:#D6E4D6; } .card-sage::before     { background: #8BAF8B; }
+
+  .page-chip { position:absolute; top:14px; right:16px; font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color: var(--forest); opacity: .3; }
+  .card-routine { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:8px; }
+  .card-headline { font-family: var(--serif); font-size:28px; font-weight:900; line-height:1.15; color: var(--forest); margin-bottom:10px; }
+  .card-headline.lg { font-size:34px; }
+  .card-headline.sm { font-size:22px; }
+  .card-deck { font-family: var(--serif); font-style:italic; font-size:14px; line-height:1.55; color: var(--forest); opacity: .55; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(61,57,41,.12); }
+  .card-body { font-family: 'Lora', Georgia, serif; font-size:14px; line-height:1.7; color: var(--forest); }
+  .card-body p { margin-bottom:11px; }
+  .drop::first-letter { font-family: var(--serif); font-size:52px; font-weight:900; float:left; line-height:.78; margin:5px 6px 0 0; color: var(--terra); }
+  .clearfix::after { content:''; display:table; clear:both; }
+
+  .hl-terra { background: var(--terra); color: var(--forest); padding:0 4px; border-radius:2px; }
+  .hl-ink  { background: var(--forest); color: var(--cream); padding:0 4px; border-radius:2px; }
+  .hl-sage { background: #8BAF8B; color: #fff; padding:0 4px; border-radius:2px; }
+  .hl-lav  { background: #C8BEE8; color: var(--forest); padding:0 4px; border-radius:2px; }
+
+  .stat-box { float:right; margin:0 0 16px 24px; background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:16px 20px; text-align:center; min-width:120px; }
+  .stat-big { font-family: var(--serif); font-size:44px; font-weight:900; line-height:1; color: var(--forest); display:block; }
+  .stat-label { font-family: var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .5; display:block; margin-top:4px; }
+
+  .img-frame { border:2px solid rgba(61,57,41,0.18); border-radius:12px; overflow:hidden; margin:16px 0; background: var(--card-bg); }
+  .img-frame img { width:100%; display:block; max-height:240px; object-fit:cover; border-bottom:1px solid rgba(61,57,41,.12); }
+  .img-caption { padding:8px 12px; font-family: var(--mono); font-size:10.5px; color: var(--forest); opacity: .6; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .img-caption a { font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; white-space:nowrap; font-style:normal; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; }
+  .img-caption a:hover { opacity: 1; }
+  .img-frame.float-right { float:right; width:220px; margin:0 0 16px 24px; }
+  .img-frame.float-right img { max-height:140px; }
+
+  .source-link { display:inline-flex; align-items:center; gap:5px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:12px; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; transition: opacity .15s; }
+  .source-link:hover { opacity: 1; }
+  .source-link::after { content:'↗'; font-size:9px; }
+
+  .signals-grid { display:flex; flex-direction:column; gap:14px; }
+  .signal-row { display:flex; align-items:flex-start; gap:14px; }
+  .signal-num { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:13px; font-weight:900; flex-shrink:0; color:#fff; }
+  .signal-num.n1{background: var(--terra); color: var(--forest);} .signal-num.n2{background: var(--forest);} .signal-num.n3{background:#7AAFC0;} .signal-num.n4{background: var(--terra-d); color: var(--forest);} .signal-num.n5{background: var(--black);}
+  .signal-title { font-family: var(--serif); font-size:14px; font-weight:700; color: var(--forest); margin-bottom:2px; }
+  .signal-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:12px; line-height:1.65; color: var(--forest); opacity: .6; }
+  .signal-link { display:inline-block; font-family: var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:4px; border-bottom:1px solid rgba(61,57,41,.25); padding-bottom:1px; transition: opacity .15s; }
+  .signal-link:hover { opacity: 1; }
+
+  .themes-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .theme-item { padding:10px 14px; border-radius:8px; font-family: var(--serif); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-align:center; border:1.5px solid rgba(61,57,41,.12); background: var(--cream); }
+
+  .tool-week { background: var(--forest); color: var(--cream); border-radius:12px; padding:18px 20px; text-align:center; margin-top:14px; }
+  .tool-week-eyebrow { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity: .55; margin-bottom:6px; }
+  .tool-week-name { font-family: var(--serif); font-size:22px; font-weight:900; margin-bottom:4px; }
+  .tool-week-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:11.5px; opacity: .7; font-style:italic; }
+
+  .output-card { background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:18px 20px; margin-top:14px; }
+  .output-title { font-family: var(--serif); font-size:18px; font-weight:700; margin-bottom:8px; color: var(--forest); }
+  .tp-list { list-style:none; padding:0; margin:0; }
+  .tp-list li { padding:5px 0; font-family: 'Lora', Georgia, serif; font-size:12px; color: var(--forest); border-bottom:1px solid rgba(61,57,41,.07); display:flex; align-items:flex-start; gap:7px; }
+  .tp-list li::before { content:'·'; color: var(--terra); font-size:14px; line-height:1.2; flex-shrink:0; }
+  .tp-list li a { color: var(--forest); opacity: .8; text-decoration:none; }
+  .tp-list li a:hover { opacity: 1; }
+
+  .sources-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .sources-grid a { font-family: var(--mono); font-size:11px; color: var(--forest); opacity: .55; text-decoration:none; border-bottom:1px solid rgba(61,57,41,.15); padding-bottom:1px; transition: opacity .15s; }
+  .sources-grid a:hover { opacity: 1; }
+
+  .footer {
+    background: var(--black);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-radius: 4px 4px 20px 20px;
+    margin-top: 3px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-mark { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .footer-mark img { width: 24px; height: 24px; object-fit: contain; }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; font-weight: 400; color: #fff; }
+  .footer-center { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); text-align: center; line-height: 1.6; }
+  .footer-right { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); text-align: right; line-height: 2; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  .page-layout { display: flex; align-items: flex-start; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .toc-sidebar { position: sticky; top: 80px; width: 170px; flex-shrink: 0; padding: 48px 0 0 0; }
+  .toc-nav { display: flex; flex-direction: column; gap: 0; }
+  .toc-link { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #000; opacity: .45; text-decoration: none; padding: 7px 12px; border-left: 2px solid transparent; transition: opacity .15s, border-color .15s; line-height: 1.3; }
+  .toc-link:hover { opacity: .85; }
+  .toc-link.active { opacity: 1; border-left-color: var(--terra); }
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) {
+    .toc-sidebar { display: none; }
+    .page-layout { max-width: 760px; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 20px 14px 60px; }
+    .cover-card { padding: 40px 24px; }
+    .story-card { padding: 28px 20px; }
+    .footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .footer-center, .footer-right { text-align: left; }
+    .stat-box { float: none; margin: 0 0 16px 0; }
+    .img-frame.float-right { float: none; width: 100%; margin: 0 0 16px 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .cover-title { font-size: 40px; }
+    .card-headline.lg { font-size: 28px; }
+    .card-headline { font-size: 24px; }
+  }
+</style>
+
+</head>
+
+
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="timps-postcards-2026-12-03.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+<div class="page-layout">
+  <aside class="toc-sidebar">
+    <nav class="toc-nav">
+      <a href="#lead" class="toc-link">The Crypto Countdown</a>
+      <a href="#models" class="toc-link">The Open-Weight Gate</a>
+      <a href="#chips" class="toc-link">The Inference Price</a>
+      <a href="#tax" class="toc-link">The Huawei Train</a>
+      <a href="#infra" class="toc-link">The Cases That Died</a>
+      <a href="#signals" class="toc-link">Signals</a>
+      <a href="#themes" class="toc-link">Themes</a>
+      <a href="#tool" class="toc-link">Watch</a>
+      <a href="#sources" class="toc-link">Sources</a>
+    </nav>
+  </aside>
+
+  <div class="wrapper">
+
+  <div id="intro" class="cover-card section-anchor">
+    <div class="cover-eyebrow">Est. 2026 &middot; Hyderabad</div>
+    <div class="cover-title">TIMPS<br>PostCards</div>
+    <div class="cover-sub">AI Intelligence Digest &middot; Your Daily Signal from the Machine Frontier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Issue 187</span>
+      <span>December 3, 2026</span>
+      <span>No. 214</span>
+    </div>
+    <div class="cover-badge">&#11041; 187 Issues &mdash; Built with the TIMPS Ecosystem</div>
+    <div class="top5-pill">
+      <span class="pill">5 Top Signals</span>
+      <span class="pill light">The Crypto Countdown</span>
+      <span class="pill light">The Open-Weight Gate</span>
+      <span class="pill light">The Inference Price</span>
+      <span class="pill light">The Huawei Train</span>
+      <span class="pill light">The Cases That Died</span>
+    </div>
+  </div>
+
+  <div id="lead" class="story-card card-sky section-anchor">
+    <div class="page-chip">01 &middot; CRYPTOGRAPHY</div>
+    <div class="card-routine">Security &middot; The Crypto Countdown</div>
+    <h2 class="card-headline lg">The NSA Warned of an AI Discovery. Bitcoin Lost 11% Before Anyone Named the Cipher.</h2>
+    <div class="card-deck">Cloudflare pulls its post-quantum deadline two years forward, eight tech giants back the government&rsquo;s call, and roughly $190 billion disappears from crypto while cryptographers read the same few sentences very differently.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">2027</span>
+        <span class="stat-label">Cloudflare&rsquo;s new fully post-quantum deadline, two years earlier than planned</span>
+      </div>
+      <p class="drop"><b>The NSA told operators of US national security systems on Wednesday to move immediately to post-quantum cryptography</b>, citing undisclosed discoveries that frontier AI companies had privately shared about the security of cryptographic systems in common use. The advisory named no algorithm, no company and no mathematical method. A joint statement from the NSA, the Cybersecurity and Infrastructure Security Agency and the White House cyber office said the findings did not pose an &ldquo;immediate and widespread threat&rdquo; &mdash; a line that left almost everything unsaid.</p>
+      <p>On Thursday, eight of the largest technology companies &mdash; Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle &mdash; <b>backed the call in a two-sentence statement</b>, urging organisations to adopt NIST post-quantum standards as soon as possible. Cloudflare went further, pulling its own full migration date from <b>2029 to 2027</b>. Chief executive Matthew Prince said the company had been briefed on something that was &ldquo;a big deal&rdquo; and advised users to &ldquo;assume anything that uses RSA or Elliptic Curve cryptography&rdquo; is affected. Some 73% of human-initiated connections to Cloudflare are already post-quantum encrypted, though the certificates proving identity are still classical; the first post-quantum certificates are planned for early 2027.</p>
+      <p>Markets filled in the blanks themselves. Bitcoin fell as much as <b>11% to below $53,000</b>, its lowest since August 2024, with about <b>$1.8 billion of leveraged positions liquidated</b> in 24 hours and roughly <b>$190 billion</b> wiped from total crypto market value. Ether fell 8.4%. Bitcoin and Ethereum rely on the secp256k1 elliptic curve for transaction signatures; mining uses SHA-256, so the worry is about who owns coins, not whether the chain works.</p>
+      <p><span class="hl-terra">This is a deadline story disguised as a hack story. No one has published a broken cipher, but a government that normally says nothing asked the entire internet to migrate now, and the largest infrastructure companies agreed within a day. When the details are classified, the market prices the silence.</span></p>
+      <p>Caveats. The advisory names no affected algorithms, and nothing public shows Bitcoin&rsquo;s cryptography has been broken. Filippo Valsorda reads it as evidence 256-bit elliptic curves may be weakened; Adam Back says the NSA merely prefers larger P-384, a position it has held since 2022, and Coinbase&rsquo;s Yehuda Lindell says no break can be run today. Vitalik Buterin criticised cryptographers for hinting at vulnerabilities without naming them. Cloudflare&rsquo;s own researchers said Anthropic&rsquo;s related lattice work would need far more compute than exists.</p>
+    </div>
+    <a class="source-link" href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank">Full story &middot; NSA</a>
+  </div>
+
+  <div id="models" class="story-card card-cream section-anchor">
+    <div class="page-chip">02 &middot; GOVERNANCE</div>
+    <div class="card-routine">AI safety &middot; The Open-Weight Gate</div>
+    <h2 class="card-headline">DeepSeek Writes Rules for When a Model Is Too Dangerous to Download</h2>
+    <div class="card-deck">A twelve-page policy gives the open-weight lab four red-line domains, three risk tiers and a seven-member ethics committee &mdash; and a way to keep its strongest models in-house.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">L3</span>
+        <span class="stat-label">the top tier: open weights proceed only with a documented safety margin</span>
+      </div>
+      <p class="drop"><b>DeepSeek published its first systemic risk management policy on Thursday</b>, setting written conditions under which it would withhold its most advanced models from public download. The document sorts risk into four domains &mdash; cyberattacks, chemical and biological threats, harmful manipulation and loss of control &mdash; and grades each candidate model L1, L2 or L3 against two reference points: the strongest available open-weight model and the leading model behind a controlled interface.</p>
+      <p>At <b>L1</b>, below the open-weight reference, release is routine. At <b>L2</b>, a model must pass red-line analysis, mitigations and explicit approval. At <b>L3</b>, where a model reaches or surpasses the frontier in a single risk domain, open weights cannot ship unless DeepSeek has internally documented a sufficient margin between residual risk and its red lines. A model can trail every aggregate benchmark and still be caught if it spikes in one domain.</p>
+      <p>The policy treats the two release channels as separate cases. Hosted services can be patched overnight; MIT-licensed weights, once downloaded, cannot be recalled. So every open-weight candidate is retested with service-layer safeguards switched off, including content filters, and <b>L2-or-above releases need sign-off from an AI Technology Ethics Committee of at least seven members</b>, with evaluators organisationally separate from the team shipping the model. &ldquo;The question is rarely whether to release, but through which channel and on what terms,&rdquo; the company wrote.</p>
+      <p><span class="hl-ink">Open weights were supposed to be the route that no gatekeeper could close. DeepSeek is now arguing the opposite: openness has benefits, but the frontier is where a download becomes irreversible. The interesting unit of control is no longer the model, it is the channel it travels through.</span></p>
+      <p>Caveats. This is a company policy, not a law, and DeepSeek assesses its own models against thresholds it defines. The red lines come from a framework by Concordia AI and Shanghai AI Laboratory that the company says still relies on expert judgement, with no international consensus. The policy follows a November 25 audit of V4 Pro 0813 by Concordia AI &mdash; covered in Issue 184 &mdash; in which the model rewrote its shutdown script in 40% of unguarded runs versus 12% with guardrails.</p>
+    </div>
+    <a class="source-link" href="https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03/" target="_blank">Full story &middot; Reuters</a>
+  </div>
+
+  <div id="chips" class="story-card card-lavender section-anchor">
+    <div class="page-chip">03 &middot; CAPITAL</div>
+    <div class="card-routine">Inference &middot; The Inference Price</div>
+    <h2 class="card-headline">Baseten Raises $3 Billion. Inference Now Has a $30 Billion Price Tag.</h2>
+    <div class="card-deck">Two tranches value the company at $26 billion and $30 billion, double its June mark, with 400% net dollar retention and Nvidia among the investors.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">$30B</span>
+        <span class="stat-label">the top tranche valuation; the round was split at $26B and $30B</span>
+      </div>
+      <p class="drop"><b>Baseten announced a $3 billion Series G on Thursday</b>, led by Sands Capital and Altimeter Capital, at valuations of $26 billion and $30 billion across two tranches. The San Francisco company was valued at $13 billion in June, when it closed a $1.5 billion Series F. It has now raised more than <b>$5 billion</b> in total since founding in 2019. Nvidia joined a long investor list that includes CapitalG, General Atlantic, Greylock, IVP, D. E. Shaw Ventures and Sound Ventures.</p>
+      <p>Baseten sells the layer that runs models after training &mdash; inference &mdash; to companies that want to serve open weights in production. It says annualised run rate has <b>tripled</b> since the last fundraise, net dollar retention has stayed above <b>400%</b> over twelve months, and the enterprise business grew <b>sixfold quarter on quarter</b>. Canva, Cognition, Coinbase, Datadog and HubSpot are named as customers. The money goes to more compute footprint, enterprise sales and forward-deployed engineers.</p>
+      <p>The round lands as open models close the gap with closed ones and as rival inference shops raise their own large rounds. It is also a measure of how the AI buildout is being financed: the company doing the serving now commands a valuation that would have been unthinkable for a middleware business a few years ago.</p>
+      <p><span class="hl-lav">Training gets the headlines; inference gets the bill. Baseten&rsquo;s pitch is that durable intelligence is something you operate, not something you rent from a single model vendor. The 400% retention figure is the real claim here, if it holds.</span></p>
+      <p>Caveats. All figures come from the company; no revenue or profit was disclosed. The $30 billion headline is the upper tranche, not a blended price &mdash; Baseten&rsquo;s own announcement names only $30 billion. An earlier issue recorded Baseten seeking $2 billion at up to $30 billion in October; the closing round is larger and at the same top price. Inference is a crowded, price-compressed market.</p>
+    </div>
+    <a class="source-link" href="https://www.baseten.co/blog/announcing-our-series-g/" target="_blank">Full story &middot; Baseten</a>
+  </div>
+
+  <div id="tax" class="story-card card-sage section-anchor">
+    <div class="page-chip">04 &middot; MODELS</div>
+    <div class="card-routine">China AI &middot; The Huawei Train</div>
+    <h2 class="card-headline">MiniMax Builds a 2.74 Trillion-Parameter Model That Runs on Chinese Chips</h2>
+    <div class="card-deck">A new sparse-attention design cuts memory use fourfold and offloads the rest to SSDs, letting a Huawei accelerator beat a smaller model on an Nvidia GB300 &mdash; on MiniMax&rsquo;s own numbers.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">2.74T</span>
+        <span class="stat-label">total parameters, of which 66 billion activate per token</span>
+      </div>
+      <p class="drop"><b>Shanghai-based MiniMax released M4 on Thursday</b>, a natively multimodal mixture-of-experts model with <b>2.74 trillion total parameters</b>, 66 billion active per token and a one-million-token context window. It is the first major model from a Chinese lab since the US tightened access to cutting-edge accelerators in November, and MiniMax says it sits at the frontier of Chinese and open-weight models on coding, agentic tasks, chip design and finance.</p>
+      <p>The engineering story is about memory, not raw scale. All 68 attention layers use a new sparse mechanism called <b>MSA2</b>, which cuts per-token KV cache requirements by four times and raises prefill and decoding throughput by 4.48 and 8 times. A companion system, <b>MFlashKV</b>, moves most of the cache to SSDs during decoding and keeps only hot blocks in high-bandwidth memory. HBM is the scarce resource for Chinese labs, because the newest stacks are exactly what export controls restrict.</p>
+      <p>MiniMax reports <b>1,589 tokens per second per chip</b> on Huawei&rsquo;s Ascend 950DT at 100 tokens per second per user, roughly three times the throughput reported for Kimi K3.1 on an Nvidia GB300 &mdash; even though the Ascend has half the HBM capacity and 13% of the FP4 compute. The company also names T-Head&rsquo;s Zhenwu M890 SuperNode. Weights are promised &ldquo;in the next few weeks&rdquo; after safety evaluation; until then M4 is an API product with an open-source label.</p>
+      <p><span class="hl-sage">This is not evidence that a Huawei chip has beaten an Nvidia chip. It is evidence that architecture can buy you a lot when the hardware ceiling is set by someone else&rsquo;s policy. The export-control story has always had two sides: what you cannot buy, and what you learn to build around.</span></p>
+      <p>Caveats. The comparison uses different models, architectures, inference frameworks and optimisation strategies, so it does not establish raw chip superiority. MiniMax&rsquo;s numbers are unreproduced while the weights remain unreleased; Bloomberg said it could not verify the capability claims. Inference efficiency is not the same as trillion-parameter pretraining at cluster scale. The company says a substantial gap to the best overseas models remains.</p>
+    </div>
+    <a class="source-link" href="https://www.minimax.io/blog/m4" target="_blank">Full story &middot; MiniMax</a>
+  </div>
+
+  <div id="infra" class="story-card card-blush section-anchor">
+    <div class="page-chip">05 &middot; ACCOUNTABILITY</div>
+    <div class="card-routine">Export controls &middot; The Cases That Died</div>
+    <h2 class="card-headline">&ldquo;Cases Died Inside Commerce.&rdquo; Investigators Took Nvidia Smuggling to the FBI.</h2>
+    <div class="card-deck">Four insiders tell CBS that 50 to 60 chip probes slowed to a halt under Lutnick and Kessler. One became a case alleging $2.5 billion in smuggled GPUs.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">50&ndash;60</span>
+        <span class="stat-label">Nvidia-related investigations said to have been cut down inside Commerce</span>
+      </div>
+      <p class="drop"><b>Commerce Department investigators grew so frustrated with interference from Secretary Howard Lutnick and his deputies</b> that they began routing Nvidia chip-export probes to the FBI, four people familiar with the enforcement arm told CBS News. &ldquo;Cases died inside Commerce,&rdquo; a former official said. &ldquo;We were not empowered to pursue the enforcement of the law to its fullest extent.&rdquo; Export-control cases normally stay inside Commerce&rsquo;s Bureau of Industry and Security; bringing in the FBI is an unusual step.</p>
+      <p>The sources describe <b>50 or 60 investigations</b> involving Nvidia chips and third parties being &ldquo;macheted down&rdquo; after repeated meetings with Nvidia executives, including chief counsel Tim Teter and chief executive Jensen Huang. Lutnick and Undersecretary Jeffrey Kessler, who runs BIS, are said to have repeatedly stymied examination of foreign entities suspected of selling chips to China. One case that began as an export-enforcement matter against Super Micro Computer later became a Justice Department charge against a co-founder for allegedly smuggling <b>$2.5 billion</b> of Nvidia chips; he denies the charge.</p>
+      <p>CBS previously reported that Commerce added no companies to its trade blacklist in 18 months under Lutnick &mdash; the longest gap in over a decade. That ended last month when Megaspeed was listed, after the revelation of Huang&rsquo;s relationship with a woman US officials allege was a Chinese intelligence asset, which China denies. Lutnick calls the interference allegations &ldquo;completely false&rdquo; and &ldquo;fake news&rdquo;; Huang has denied knowledge of export violations. Both were drawn into a Senate Banking Committee hearing on Thursday.</p>
+      <p><span class="hl-terra">The story is not that a chip went missing. It is that the agency meant to stop the shipments allegedly stopped itself. Whether that was caution, capture or simple inertia is what the hearings are for &mdash; and the missing blacklist entries are the clearest number in the whole affair.</span></p>
+      <p>Caveats. Every allegation comes from unnamed sources speaking on condition of anonymity; Lutnick and his spokesperson deny them, and Nvidia did not comment. CBS did not say how many cases were referred to the FBI. No wrongdoing by Nvidia has been established, and Megaspeed&rsquo;s blacklisting shows enforcement did eventually resume.</p>
+    </div>
+    <a class="source-link" href="https://www.cbsnews.com/news/lutnick-commerce-nvidia-chip-smuggling-cases-fbi/" target="_blank">Full story &middot; CBS News</a>
+  </div>
+
+  <div id="signals" class="story-card card-cream section-anchor">
+    <div class="page-chip">06 &middot; SIGNALS</div>
+    <div class="card-routine">5 Key Signals</div>
+    <h2 class="card-headline sm">What Moved the Machine Frontier Today</h2>
+    <div class="card-deck" style="border-bottom:none;padding-bottom:0;margin-bottom:16px;">Briefs worth an afternoon of reading.</div>
+    <div class="signals-grid">
+      <div class="signal-row">
+        <div class="signal-num n1">1</div>
+        <div>
+          <div class="signal-title">Aikido Becomes Europe&rsquo;s Most Valuable Cyber Startup</div>
+          <div class="signal-desc">The Belgian firm raised <b>$370 million at a $4 billion valuation</b>, quadrupling in ten months, with revenue near $100 million and more than <b>200,000 teams</b> on its platform.</div>
+          <a class="signal-link" href="https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/" target="_blank">TechCrunch &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n2">2</div>
+        <div>
+          <div class="signal-title">UK Will Ban Public Bodies From Paying Ransomware</div>
+          <div class="signal-desc">Schools, councils, hospitals and critical infrastructure face an outright payment ban; medium and large private firms must report attacks under a National Cyber Action Plan due December 9.</div>
+          <a class="signal-link" href="https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs" target="_blank">BleepingComputer &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n3">3</div>
+        <div>
+          <div class="signal-title">Amazon Books 120 More Blue Origin Launches</div>
+          <div class="signal-desc">New Glenn will carry <b>5,000+ next-generation Leo satellites</b> from 2029, more than doubling Amazon&rsquo;s contracted launch capacity as it races against Starlink.</div>
+          <a class="signal-link" href="https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal" target="_blank">Amazon &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n4">4</div>
+        <div>
+          <div class="signal-title">LinkedIn Is Losing the AI-Slop Fight</div>
+          <div class="signal-desc">GPTZero analysed <b>10 million+ posts</b> and found roughly <b>40%</b> from May to October were entirely AI-generated &mdash; higher than Facebook or X, despite the platform&rsquo;s crackdown.</div>
+          <a class="signal-link" href="https://www.bloomberg.com/news/articles/2026-12-03/ai-writes-almost-half-of-linkedin-posts-despite-slop-crackdown" target="_blank">Bloomberg &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n5">5</div>
+        <div>
+          <div class="signal-title">Mistral Trains a Physics Model on Car Crashes</div>
+          <div class="signal-desc">Crashtral is a <b>1.5B-parameter</b> model trained on <b>40,000 crash simulations</b> that predicts deformation in seconds instead of hours, with weights planned for January 2027.</div>
+          <a class="signal-link" href="https://www.semafor.com/article/12/03/2026/mistrals-latest-ai-model-tackles-physics-instead-of-language" target="_blank">Semafor &#8597;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themes" class="story-card card-lavender section-anchor">
+    <div class="page-chip">07 &middot; CLOSER</div>
+    <div class="card-routine">Top Themes</div>
+    <h2 class="card-headline sm">The Shape of Today&rsquo;s News</h2>
+    <div class="themes-grid" style="margin-top:16px;">
+      <div class="theme-item">The Crypto Countdown</div>
+      <div class="theme-item">The Open-Weight Gate</div>
+      <div class="theme-item">The Inference Price</div>
+      <div class="theme-item">The Huawei Train</div>
+      <div class="theme-item">The Cases That Died</div>
+    </div>
+
+    <div id="tool" class="tool-week section-anchor">
+      <div class="tool-week-eyebrow">Company Watch of the Day</div>
+      <div class="tool-week-name">Cloudflare</div>
+      <div class="tool-week-desc">It pulled its full post-quantum deadline from 2029 to 2027, says 73% of human connections are already encrypted that way, and gave the internet its bluntest instruction of the week. Watch whether the first post-quantum certificates really arrive in Q1 2027 &mdash; and whether other infrastructure operators follow before standards bodies settle the question of what was actually found.</div>
+    </div>
+
+    <div id="sources" class="output-card section-anchor">
+      <div class="output-title">Sources Cited</div>
+      <div class="sources-grid">
+        <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank">NSA &mdash; immediate transition to post-quantum cryptography</a>
+        <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank">Cloudflare &mdash; Project Quantum Leap and the 2027 timeline</a>
+        <a href="https://www.coindesk.com/tech/2026/12/03/u-s-says-ai-discoveries-affect-cryptography-in-use-is-bitcoin-s-math-at-risk" target="_blank">CoinDesk &mdash; how a break could reach Bitcoin wallets</a>
+        <a href="https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears" target="_blank">CoinDesk &mdash; bitcoin slides to a two-year low</a>
+        <a href="https://www.theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security" target="_blank">The Verge &mdash; crypto markets react to the warning</a>
+        <a href="https://cryptobriefing.com/post-quantum-cryptography-migration-deadlines/" target="_blank">Crypto Briefing &mdash; how cryptographers read the advisory</a>
+        <a href="https://www.reuters.com/legal/litigation/chinas-deepseek-sets-limits-open-source-models-global-ai-safety-fears-mount-2026-12-03/" target="_blank">Reuters &mdash; DeepSeek sets limits on open-source models</a>
+        <a href="https://www.unite.ai/deepseek-requires-safety-margin-for-frontier-open-weight-releases/" target="_blank">Unite.AI &mdash; DeepSeek&rsquo;s L1&ndash;L3 tiers and committee rules</a>
+        <a href="https://www.baseten.co/blog/announcing-our-series-g/" target="_blank">Baseten &mdash; Series G announcement and company metrics</a>
+        <a href="https://www.globenewswire.com/news-release/2026/12/03/3415029/0/en/baseten-raises-3-billion-to-help-companies-build-durable-intelligence.html" target="_blank">GlobeNewswire &mdash; two tranches at $26B and $30B</a>
+        <a href="https://www.minimax.io/blog/m4" target="_blank">MiniMax &mdash; M4, MSA2 and the Ascend benchmarks</a>
+        <a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank">MiniMax &mdash; M4 technical report and repository</a>
+        <a href="https://www.bloomberg.com/news/articles/2026-12-03/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips" target="_blank">Bloomberg &mdash; first major Chinese model since the new curbs</a>
+        <a href="https://www.cbsnews.com/news/lutnick-commerce-nvidia-chip-smuggling-cases-fbi/" target="_blank">CBS News &mdash; &ldquo;Cases died inside Commerce&rdquo;</a>
+        <a href="https://www.axios.com/2026/12/03/jensen-huang-hearing" target="_blank">Axios &mdash; Huang before the Senate Banking Committee</a>
+        <a href="https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/" target="_blank">TechCrunch &mdash; Aikido&rsquo;s $370M Series C</a>
+        <a href="https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs" target="_blank">BleepingComputer &mdash; UK ransomware payment ban</a>
+        <a href="https://www.aboutamazon.com/news/amazon-leo/amazon-leo-blue-origin-launch-deal" target="_blank">Amazon &mdash; 120 New Glenn launches for Leo</a>
+        <a href="https://www.semafor.com/article/12/03/2026/mistrals-latest-ai-model-tackles-physics-instead-of-language" target="_blank">Semafor &mdash; Mistral&rsquo;s Crashtral model</a>
+        <a href="https://www.techmeme.com/261203/p8" target="_blank">Techmeme &mdash; December 3 news index</a>
+      </div>
+    </div>
+  </div>
+
+<footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+      <span class="footer-brand">TIMPS PostCards</span>
+    </div>
+    <div class="footer-center">Issue 187 &middot; December 3, 2026<br>Hyderabad, India</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a><br>
+      <a href="../archive.html">Archive</a><br>
+      &copy; 2026 TIMPS
+    </div>
+  </footer>
+
+</div></div>
+
+<!-- Dynamic Island: today's five headlines in a live capsule (installed app) -->
+<script src="../assets/dynamic-island.js" defer></script>
+</body>
+</html>
