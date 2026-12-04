@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 174 daily issues + 19 deep dives · regenerated 2026-12-03**
+**Coverage: 175 daily issues + 19 deep dives · regenerated 2026-12-04**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 188 · 2026-12-04 · `daily/timps-postcards-2026-12-04.html`
+
+- **[01 · INFRASTRUCTURE]** TeraWulf Wants $5 Billion to Build Anthropic a Data Center. Google Will Co-Sign the Rent.
+  - _A former aluminium smelter in Kentucky becomes a 401MW campus under a 20-year, $19 billion lease — and a project bond that tests how investors price Anthropic before it has an investment-grade rating._
+  - Source: [Full story · Reuters](https://www.reuters.com/5f374b32b07b/technology/ai-data-center-firm-terawulf-looks-raise-5-billion-bonds-ft-reports-2026-12-04/)
+
+- **[02 · POLICY]** Bill Gates Wants Congress to Tax Robots and Reserve Some Jobs for Humans
+  - _An open letter to the incoming Congress sets out a 100-day AI agenda: one accountable office, safety tests before release, age checks for child companions — and a category of work no machine should do._
+  - Source: [Full story · Gates Notes](https://www.gatesnotes.com/work/make-ai-work-for-everyone/reader/an-open-letter-to-congress)
+
+- **[03 · CAPITAL]** Cognition Raises $3 Billion at $78 Billion. That’s Its Third Round in Seven Months.
+  - _Devin’s maker says revenue run rate rose from $900 million to $1.4 billion in three months and daily merged pull requests are up 95% — a price of roughly 56 times the current run rate._
+  - Source: [Full story · TechCrunch](https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/)
+
+- **[04 · INFRASTRUCTURE]** AirTrunk Will Spend $20 Billion Putting Data Centres Beside Japan’s Power
+  - _Three campuses add 900MW of IT capacity from 2029, with a first 400MW phase planned in a government-designated region chosen for access to decarbonised generation._
+  - Source: [Full story · AirTrunk](https://airtrunk.com/airtrunk-plans-us20b-for-new-developments-in-japan-under-its-us30b-roadmap/)
+
+- **[05 · MODELS]** Google’s New Medical Model Can Cite Hospital Guidelines on a Phone, Offline
+  - _MedGemma 2 is built on Gemma 4: a 26B mixture-of-experts model that activates 4B parameters, plus a small on-device version, both designed to run where patient data already lives._
+  - Source: [Full story · Google](https://blog.google/innovation-and-ai/technology/health/medgemma-2/)
+
+  **Signals / briefs:**
+  - Kioxia Plans a $13.7 Billion Buyback
+  - Three Chip Bills Headed for the Defense Package
+  - DoorDash Says AI Tools Helped Hackers In
+  - Waymo’s Next Price Tag: $140 Billion
+  - Meta Envisions a “Constellation” of Devices
 
 ### Issue 187 · 2026-12-03 · `daily/timps-postcards-2026-12-03.html`
 
