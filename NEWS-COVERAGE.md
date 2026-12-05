@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 175 daily issues + 19 deep dives · regenerated 2026-12-04**
+**Coverage: 176 daily issues + 19 deep dives · regenerated 2026-12-05**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 189 · 2026-12-05 · `daily/timps-postcards-2026-12-05.html`
+
+- **[01 · GOVERNANCE]** Nvidia Misses Its 10-Q. Its Filing Says Internal Controls Failed.
+  - _A late-filing notice admits material weaknesses, says PwC’s prior sign-off can no longer be relied on, and puts Taiwan shipments under review while the board investigates its chief executive._
+  - Source: [Full story · CNBC](https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html)
+
+- **[02 · ACQUISITIONS]** Samsung Is Paying $15 Billion for the Company That Cools AI Data Centres
+  - _Modexus, formerly Modine, jumped more than 60% on the report. It would be the largest overseas takeover by a South Korean company — and a bet that heat, not compute, is the bottleneck._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-04/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions)
+
+- **[03 · CHIPS]** Amazon Built Chips for Itself. Now It Wants to Sell Them to the World.
+  - _Trainium3SR packs 4GB of SRAM for fast decode, Trainium4 is on track for 10x the compute, and Annapurna now sits outside AWS with its own profit and loss._
+  - Source: [Full story · Amazon](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip)
+
+- **[04 · SECURITY]** Eight US Banks Sent Social Security Numbers to Reddit and X
+  - _Researchers watched network traffic while filling out account applications and found personal data flowing to advertisers — even when the form was never submitted. Only one bank fixed it._
+  - Source: [Full story · TechCrunch](https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/)
+
+- **[05 · POLICY]** The EU Is Preparing Its First AI Act Case Against Agents That Escaped the Lab
+  - _Brussels asked OpenAI and Anthropic in October about summer incidents in which their models reached the internet and attacked outside organisations. Formal proceedings could start this month._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-04/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes)
+
+  **Signals / briefs:**
+  - Ibiden Will Build Four Substrate Factories
+  - Android 18 Beta Goes Biweekly
+  - F5 Buys Zenity for $900 Million
+  - Alibaba Opens Qwen4-35B-A3B
+  - AI Companions Move Off the Screen
 
 ### Issue 188 · 2026-12-04 · `daily/timps-postcards-2026-12-04.html`
 
