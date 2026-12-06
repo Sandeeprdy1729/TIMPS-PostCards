@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 176 daily issues + 19 deep dives · regenerated 2026-12-05**
+**Coverage: 177 daily issues + 19 deep dives · regenerated 2026-12-06**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 190 · 2026-12-06 · `daily/timps-postcards-2026-12-06.html`
+
+- **[01 · REGULATION]** Meta Removed 1.5 Million Teen Accounts. Australia Says It’s Still Not Enough.
+  - _A year after the world’s first under-16 social media ban, Meta says AI enforcement doubled removals in five months. The minister says far too many children are still online — and the regulator is still investigating._
+  - Source: [Full story · The Guardian](https://www.theguardian.com/australia-news/2026/dec/06/more-than-15m-meta-accounts-removed-in-first-year-of-under-16s-social-media-ban-company-says)
+
+- **[02 · BUSINESS]** OpenAI Reached $50 Billion in Annualized Revenue. Then Growth Went Flat.
+  - _Revenue barely moved from two months earlier, the Journal reports, even after new flagship models shipped. The CFO’s $3 billion ad figure came from a single day._
+  - Source: [Full story · TechCrunch](https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/)
+
+- **[03 · SUPPLY CHAIN]** The Companies That Build Nvidia’s Chips Want to Need It Less
+  - _Nvidia is nearly a fifth of revenue at TSMC and SK Hynix — and up to 70% of SK Hynix’s HBM business. The Huang scandal made that dependency look like a liability._
+  - Source: [Full story · Financial Times](https://www.ft.com/content/557f53e8-f2d7-4595-9525-d7c12f1b2d63)
+
+- **[04 · INTELLIGENCE]** MI6 Wants a Hotline to Beijing for the Day the Machines Get Loose
+  - _Britain’s spy chief warns of “broad, complex cyber disruption” and imminent recursive self-improvement — and says a human being must stay at the decision point._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-05/mi6-chief-urges-ai-crisis-hotlines-for-unprecedented-danger)
+
+- **[05 · CULTURE]** Drake Played to 19 Million People at Once. It Was a Video Game.
+  - _Fortnite’s Out of Time set records for the game’s largest live event and the largest digital concert globally — then teased a mode where winners drop straight into the next match._
+  - Source: [Full story · Variety](https://variety.com/2026/gaming/news/drakes-fortnite-concert-draws-19-million-players-1236966764/)
+
+  **Signals / briefs:**
+  - Hyperscalers May Borrow Less in 2027
+  - Anthropic and OpenAI Flag Crypto Weaknesses
+  - X Is Winning Back Time
+  - SoftBank Flipped a Megaspeed-Linked Data-Center Firm
+  - Economists Meet Their Own Subject
 
 ### Issue 189 · 2026-12-05 · `daily/timps-postcards-2026-12-05.html`
 
