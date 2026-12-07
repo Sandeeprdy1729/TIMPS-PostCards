@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 177 daily issues + 19 deep dives · regenerated 2026-12-06**
+**Coverage: 178 daily issues + 19 deep dives · regenerated 2026-12-07**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 191 · 2026-12-07 · `daily/timps-postcards-2026-12-07.html`
+
+- **[01 · SECURITY]** A Cyberattack Halted LG’s Battery Plants Worldwide. Seven of Fifteen Are Back.
+  - _An “external cyberattack” took the world’s third-largest battery maker offline across Korea, the US, China and Poland. Seven plants restarted within a day; the rest wait on safety checks._
+  - Source: [Full story · AP News](https://apnews.com/article/korea-lg-battery-cyberattack-hack-ec86433b2652a0286e93b670fc0fda2b)
+
+- **[02 · INTELLIGENCE]** OpenAI Says Its Model Overturned a Century-Old Math Conjecture. No One Has Verified It Yet.
+  - _The generalized Poincaré conjecture held that the 4D sphere is unique. OpenAI says its model built infinitely many exotic versions — in six manuscripts posted this week._
+  - Source: [Full story · Nature](https://www.nature.com/articles/d41586-026-03994-0)
+
+- **[03 · INFRASTRUCTURE]** The Neocloud Boom Just Got 40% Smaller on Paper
+  - _Bloomberg Intelligence cut its 2027–2030 forecast for AI data-centre builders from $1.27 trillion to $754.8 billion, citing financing, permits and construction — not demand._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-07/ai-computing-neoclouds-set-to-spend-40-less-on-data-center-woes)
+
+- **[04 · MARKETS]** SmartNews Went Public at $270 Million. It Was Worth $2 Billion in 2021.
+  - _The Japanese news aggregator raised $70.3 million in Tokyo at roughly 80% below its last private mark — a liquidity event, not a celebration._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-07/smartnews-ipo-raises-70-million-in-tokyo-with-80-valuation-cut)
+
+- **[05 · PLATFORM]** Apple Is Considering an App Store for AI Agents
+  - _Mark Gurman reports internal discussions about bundling an agent with every app — the iMessage-extension model, applied to the agent era._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/newsletters/2026-12-06/apple-discusses-ai-agent-app-store-exploring-leather-like-techwoven-replacement)
+
+  **Signals / briefs:**
+  - Moore Threads Delivers 20,000 GPUs
+  - A Third of the Top 100 Math Problems Fell in Six Months
+  - Micron Is “Pretty Much Out” of Mobile NAND
+  - US AI Labs May Widen Their Lead in 2027
+  - Augment Raises $100 Million for Supply-Chain Agents
 
 ### Issue 190 · 2026-12-06 · `daily/timps-postcards-2026-12-06.html`
 
