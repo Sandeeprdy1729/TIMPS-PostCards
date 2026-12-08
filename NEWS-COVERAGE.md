@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 178 daily issues + 19 deep dives · regenerated 2026-12-07**
+**Coverage: 179 daily issues + 19 deep dives · regenerated 2026-12-08**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 192 · 2026-12-08 · `daily/timps-postcards-2026-12-08.html`
+
+- **[01 · DEALS]** Bezos Let Nvidia, OpenAI and Amazon Buy Into Blue Origin. It’s Worth $140 Billion.
+  - _After 26 years of funding his rocket company from Amazon stock, Bezos sold a slice for the first time — and the $10 billion round values it above $140 billion._
+  - Source: [Full story · Blue Origin](https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a)
+
+- **[02 · POLICY]** The EU Put AWS and Azure on Its Gatekeeper List. Both Have Six Months to Change.
+  - _Brussels used a qualitative route to bring the two largest clouds under the DMA — even though neither clears the usual size thresholds._
+  - Source: [Full story · European Commission](https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act)
+
+- **[03 · MARKETS]** Tesla and SpaceX Called Off the Biggest Merger in History Over the Price.
+  - _Two special committees spent two months trying to agree a number. Tesla fell 12% when they said they couldn’t._
+  - Source: [Full story · CNBC](https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html)
+
+- **[04 · STARTUPS]** Higgsfield Is Nearing a $15 Billion Valuation. It Was $5.4 Billion in August.
+  - _The AI video startup is extending its Series B at nearly triple the price, on a revenue figure it calculates itself._
+  - Source: [Full story · Tech Funding News](https://techfundingnews.com/report-higgsfield-nears-15b-valuation-as-ai-video-revenue-run-rate-hits-1-5b/)
+
+- **[05 · SECURITY]** The State Department Shut Its Global Payment System After a Breach. Two Weeks Later It’s Still Off.
+  - _SHIFTS pays rent, school fees and salaries for diplomats worldwide. A hack turned it into a workaround._
+  - Source: [Full story · NBC News](https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305)
+
+  **Signals / briefs:**
+  - One in Seven Gets News From a Chatbot
+  - Meta’s Muse Agent Lands in the EU
+  - The UK Names May 26 for Its Under-16 Ban
+  - Amazon’s Robots Learn to Climb Stairs
+  - A Chaperone for AI Agents Raises $60 Million
 
 ### Issue 191 · 2026-12-07 · `daily/timps-postcards-2026-12-07.html`
 

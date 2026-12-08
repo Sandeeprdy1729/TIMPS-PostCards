@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS PostCards — Issue 192</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --cream:  #EEECE2;
+    --forest: #3D3929;
+    --terra:  #DA7756;
+    --terra-d:#BD5D3A;
+    --black:  #111111;
+    --card-bg:#F0ECE0;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', 'Playfair Display', Georgia, serif;
+  }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(61,57,41,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: rgba(238,236,226,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(61,57,41,.12);
+    background-image:
+      linear-gradient(rgba(61,57,41,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: .65;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    background: var(--terra);
+    border: 2.5px solid #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--terra-d); transform: translateY(-1px); }
+
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .cover-card { background: var(--card-bg); border-radius: 20px 20px 4px 4px; padding: 56px 48px 48px; text-align: center; position: relative; overflow: hidden; border: 1.5px solid rgba(61,57,41,.12); margin-bottom: 3px; }
+  .cover-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--terra) 0%, var(--terra-d) 60%, #E0A88A 100%); }
+  .cover-eyebrow { font-family: var(--mono); font-size:10px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover-eyebrow::before,.cover-eyebrow::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .15; max-width:60px; }
+  .cover-title { font-family: var(--serif); font-size:58px; font-weight:900; line-height:1; letter-spacing:-1px; color: var(--forest); margin-bottom:8px; }
+  .cover-sub { font-family: var(--serif); font-size:13px; font-style:italic; color: var(--forest); opacity: .55; margin-bottom:28px; }
+  .cover-divider { width:48px; height:2px; background: var(--terra); margin:0 auto 24px; border-radius:2px; }
+  .cover-meta { display:flex; justify-content:center; gap:32px; font-family: var(--mono); font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .45; }
+  .cover-badge { display:inline-flex; align-items:center; gap:6px; background: var(--terra); color: #fff; border-radius:20px; padding:6px 18px; font-family: var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:28px; }
+  .top5-pill { display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap; }
+  .pill { background: var(--forest); color: var(--cream); border-radius:100px; padding:4px 14px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .pill.light { background:transparent; color: var(--forest); border:1px solid rgba(61,57,41,.2); }
+
+  .section-label { display:flex; align-items:center; gap:12px; padding:10px 0 8px; font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .35; }
+  .section-label::before,.section-label::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .1; }
+
+  .story-card { border-radius:4px; border:1.5px solid rgba(61,57,41,.10); padding:36px 40px; margin-bottom:3px; position:relative; overflow:hidden; }
+  .story-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+
+  .card-sky      { background:#D6E8F0; } .card-sky::before      { background: #7AAFC0; }
+  .card-cream    { background: var(--card-bg); } .card-cream::before    { background: var(--terra); }
+  .card-blush    { background:#F5DDD0; } .card-blush::before    { background: #E0A88A; }
+  .card-lavender { background:#EAE6F5; } .card-lavender::before { background: #C8BEE8; }
+  .card-sage     { background:#D6E4D6; } .card-sage::before     { background: #8BAF8B; }
+
+  .page-chip { position:absolute; top:14px; right:16px; font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color: var(--forest); opacity: .3; }
+  .card-routine { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:8px; }
+  .card-headline { font-family: var(--serif); font-size:28px; font-weight:900; line-height:1.15; color: var(--forest); margin-bottom:10px; }
+  .card-headline.lg { font-size:34px; }
+  .card-headline.sm { font-size:22px; }
+  .card-deck { font-family: var(--serif); font-style:italic; font-size:14px; line-height:1.55; color: var(--forest); opacity: .55; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(61,57,41,.12); }
+  .card-body { font-family: 'Lora', Georgia, serif; font-size:14px; line-height:1.7; color: var(--forest); }
+  .card-body p { margin-bottom:11px; }
+  .drop::first-letter { font-family: var(--serif); font-size:52px; font-weight:900; float:left; line-height:.78; margin:5px 6px 0 0; color: var(--terra); }
+  .clearfix::after { content:''; display:table; clear:both; }
+
+  .hl-terra { background: var(--terra); color: var(--forest); padding:0 4px; border-radius:2px; }
+  .hl-ink  { background: var(--forest); color: var(--cream); padding:0 4px; border-radius:2px; }
+  .hl-sage { background: #8BAF8B; color: #fff; padding:0 4px; border-radius:2px; }
+  .hl-lav  { background: #C8BEE8; color: var(--forest); padding:0 4px; border-radius:2px; }
+
+  .stat-box { float:right; margin:0 0 16px 24px; background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:16px 20px; text-align:center; min-width:120px; }
+  .stat-big { font-family: var(--serif); font-size:44px; font-weight:900; line-height:1; color: var(--forest); display:block; }
+  .stat-label { font-family: var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .5; display:block; margin-top:4px; }
+
+  .img-frame { border:2px solid rgba(61,57,41,0.18); border-radius:12px; overflow:hidden; margin:16px 0; background: var(--card-bg); }
+  .img-frame img { width:100%; display:block; max-height:240px; object-fit:cover; border-bottom:1px solid rgba(61,57,41,.12); }
+  .img-caption { padding:8px 12px; font-family: var(--mono); font-size:10.5px; color: var(--forest); opacity: .6; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .img-caption a { font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; white-space:nowrap; font-style:normal; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; }
+  .img-caption a:hover { opacity: 1; }
+  .img-frame.float-right { float:right; width:220px; margin:0 0 16px 24px; }
+  .img-frame.float-right img { max-height:140px; }
+
+  .source-link { display:inline-flex; align-items:center; gap:5px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:12px; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; transition: opacity .15s; }
+  .source-link:hover { opacity: 1; }
+  .source-link::after { content:'↗'; font-size:9px; }
+
+  .signals-grid { display:flex; flex-direction:column; gap:14px; }
+  .signal-row { display:flex; align-items:flex-start; gap:14px; }
+  .signal-num { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:13px; font-weight:900; flex-shrink:0; color:#fff; }
+  .signal-num.n1{background: var(--terra); color: var(--forest);} .signal-num.n2{background: var(--forest);} .signal-num.n3{background:#7AAFC0;} .signal-num.n4{background: var(--terra-d); color: var(--forest);} .signal-num.n5{background: var(--black);}
+  .signal-title { font-family: var(--serif); font-size:14px; font-weight:700; color: var(--forest); margin-bottom:2px; }
+  .signal-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:12px; line-height:1.65; color: var(--forest); opacity: .6; }
+  .signal-link { display:inline-block; font-family: var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:4px; border-bottom:1px solid rgba(61,57,41,.25); padding-bottom:1px; transition: opacity .15s; }
+  .signal-link:hover { opacity: 1; }
+
+  .themes-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .theme-item { padding:10px 14px; border-radius:8px; font-family: var(--serif); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-align:center; border:1.5px solid rgba(61,57,41,.12); background: var(--cream); }
+
+  .tool-week { background: var(--forest); color: var(--cream); border-radius:12px; padding:18px 20px; text-align:center; margin-top:14px; }
+  .tool-week-eyebrow { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity: .55; margin-bottom:6px; }
+  .tool-week-name { font-family: var(--serif); font-size:22px; font-weight:900; margin-bottom:4px; }
+  .tool-week-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:11.5px; opacity: .7; font-style:italic; }
+
+  .output-card { background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:18px 20px; margin-top:14px; }
+  .output-title { font-family: var(--serif); font-size:18px; font-weight:700; margin-bottom:8px; color: var(--forest); }
+  .tp-list { list-style:none; padding:0; margin:0; }
+  .tp-list li { padding:5px 0; font-family: 'Lora', Georgia, serif; font-size:12px; color: var(--forest); border-bottom:1px solid rgba(61,57,41,.07); display:flex; align-items:flex-start; gap:7px; }
+  .tp-list li::before { content:'·'; color: var(--terra); font-size:14px; line-height:1.2; flex-shrink:0; }
+  .tp-list li a { color: var(--forest); opacity: .8; text-decoration:none; }
+  .tp-list li a:hover { opacity: 1; }
+
+  .sources-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .sources-grid a { font-family: var(--mono); font-size:11px; color: var(--forest); opacity: .55; text-decoration:none; border-bottom:1px solid rgba(61,57,41,.15); padding-bottom:1px; transition: opacity .15s; }
+  .sources-grid a:hover { opacity: 1; }
+
+  .footer {
+    background: var(--black);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-radius: 4px 4px 20px 20px;
+    margin-top: 3px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-mark { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .footer-mark img { width: 24px; height: 24px; object-fit: contain; }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; font-weight: 400; color: #fff; }
+  .footer-center { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); text-align: center; line-height: 1.6; }
+  .footer-right { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); text-align: right; line-height: 2; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  .page-layout { display: flex; align-items: flex-start; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .toc-sidebar { position: sticky; top: 80px; width: 170px; flex-shrink: 0; padding: 48px 0 0 0; }
+  .toc-nav { display: flex; flex-direction: column; gap: 0; }
+  .toc-link { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #000; opacity: .45; text-decoration: none; padding: 7px 12px; border-left: 2px solid transparent; transition: opacity .15s, border-color .15s; line-height: 1.3; }
+  .toc-link:hover { opacity: .85; }
+  .toc-link.active { opacity: 1; border-left-color: var(--terra); }
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) {
+    .toc-sidebar { display: none; }
+    .page-layout { max-width: 760px; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 20px 14px 60px; }
+    .cover-card { padding: 40px 24px; }
+    .story-card { padding: 28px 20px; }
+    .footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .footer-center, .footer-right { text-align: left; }
+    .stat-box { float: none; margin: 0 0 16px 0; }
+    .img-frame.float-right { float: none; width: 100%; margin: 0 0 16px 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .cover-title { font-size: 40px; }
+    .card-headline.lg { font-size: 28px; }
+    .card-headline { font-size: 24px; }
+  }
+</style>
+
+</head>
+
+
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="timps-postcards-2026-12-08.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+<div class="page-layout">
+  <aside class="toc-sidebar">
+    <nav class="toc-nav">
+      <a href="#lead" class="toc-link">The Outside Money</a>
+      <a href="#models" class="toc-link">The Gatekeeper Label</a>
+      <a href="#chips" class="toc-link">The Broken Price</a>
+      <a href="#tax" class="toc-link">The Triple Jump</a>
+      <a href="#infra" class="toc-link">The Offline Ledger</a>
+      <a href="#signals" class="toc-link">Signals</a>
+      <a href="#themes" class="toc-link">Themes</a>
+      <a href="#tool" class="toc-link">Watch</a>
+      <a href="#sources" class="toc-link">Sources</a>
+    </nav>
+  </aside>
+
+  <div class="wrapper">
+
+  <div id="intro" class="cover-card section-anchor">
+    <div class="cover-eyebrow">Est. 2026 &middot; Hyderabad</div>
+    <div class="cover-title">TIMPS<br>PostCards</div>
+    <div class="cover-sub">AI Intelligence Digest &middot; Your Daily Signal from the Machine Frontier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Issue 192</span>
+      <span>December 8, 2026</span>
+      <span>No. 219</span>
+    </div>
+    <div class="cover-badge">&#11041; 192 Issues &mdash; Built with the TIMPS Ecosystem</div>
+    <div class="top5-pill">
+      <span class="pill">5 Top Signals</span>
+      <span class="pill light">The Outside Money</span>
+      <span class="pill light">The Gatekeeper Label</span>
+      <span class="pill light">The Broken Price</span>
+      <span class="pill light">The Triple Jump</span>
+      <span class="pill light">The Offline Ledger</span>
+    </div>
+  </div>
+
+  <div id="lead" class="story-card card-sky section-anchor">
+    <div class="page-chip">01 &middot; DEALS</div>
+    <div class="card-routine">Capital &middot; The Outside Money</div>
+    <h2 class="card-headline lg">Bezos Let Nvidia, OpenAI and Amazon Buy Into Blue Origin. It&rsquo;s Worth $140 Billion.</h2>
+    <div class="card-deck">After 26 years of funding his rocket company from Amazon stock, Bezos sold a slice for the first time &mdash; and the $10 billion round values it above $140 billion.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">$140B</span>
+        <span class="stat-label">valuation after Blue Origin&rsquo;s first outside funding round</span>
+      </div>
+      <p class="drop"><b>Blue Origin said on Monday it raised more than $10 billion in its first external funding round</b>, valuing Jeff Bezos&rsquo;s rocket company at more than $140 billion. The oversubscribed Series A was co-led by Bezos and Coatue, with participation from Accel, Fidelity, Franklin Templeton, Goldman Sachs Asset &amp; Wealth Management, JPMorgan Chase Strategic Investment Group, Khosla Ventures, TJC and WCM. Amazon, Nvidia and OpenAI also joined &mdash; unlikely bedfellows for a company built to compete with Elon Musk.</p>
+      <p>Bezos founded Blue Origin in 2000 and had funded it largely by selling Amazon shares. He put <b>$2 billion</b> of his own money into this round, bringing his personal investment to about $30 billion, according to the Wall Street Journal. Coatue had planned to invest $4 billion; the company says it turned money away. Bezos told CNBC earlier this year the timing felt right as he gained more &ldquo;visibility into our future and our financial success.&rdquo;</p>
+      <p>The money goes to flight rate and satellites. Blue Origin wants multiple New Glenn flights a week by the end of the decade and to manufacture and deploy two constellations: <b>TeraWave</b>, 5,408 satellites for heavy data communications, and <b>Project Sunrise</b>, a proposed orbital data-centre network of 51,600 satellites. New Glenn has been grounded since a May explosion damaged its Florida launchpad; repairs are under way.</p>
+      <p><span class="hl-terra">For 26 years Blue Origin was a Bezos project, answerable to one wallet. Bringing in Amazon, Nvidia and OpenAI turns it into shared infrastructure &mdash; with investors who are also customers, suppliers and rivals of the companies Blue Origin wants to sell to. The rocket business just got a boardroom.</span></p>
+      <p>The timing is everything. Days before the round, Amazon agreed to buy <b>120 more New Glenn launches</b> to put more than 5,000 of its Leo internet satellites into orbit from 2029 &mdash; the largest known bulk buy of rocket launches, and 144 New Glenn flights under contract in total. In the same week, Musk&rsquo;s Tesla&ndash;SpaceX merger collapsed over price. Blue Origin now has the cash and the shareholders to press the advantage.</p>
+      <p>Caveats. The valuation is from a private round, not a market price, and the company did not disclose how much each investor contributed. &ldquo;More than $10 billion&rdquo; and &ldquo;more than $140 billion&rdquo; are the company&rsquo;s own figures. New Glenn&rsquo;s return to flight and both constellations remain unproven at scale; no go-live dates were given.</p>
+    </div>
+    <a class="source-link" href="https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a" target="_blank">Full story &middot; Blue Origin</a>
+  </div>
+
+  <div id="models" class="story-card card-lavender section-anchor">
+    <div class="page-chip">02 &middot; POLICY</div>
+    <div class="card-routine">Regulation &middot; The Gatekeeper Label</div>
+    <h2 class="card-headline">The EU Put AWS and Azure on Its Gatekeeper List. Both Have Six Months to Change.</h2>
+    <div class="card-deck">Brussels used a qualitative route to bring the two largest clouds under the DMA &mdash; even though neither clears the usual size thresholds.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">6</span>
+        <span class="stat-label">months to comply, with a June 2027 deadline</span>
+      </div>
+      <p class="drop"><b>The European Commission designated Amazon Web Services and Microsoft Azure as the first cloud-computing gatekeepers under the Digital Markets Act on Tuesday</b>, giving both six months to comply. The decision confirms a preliminary view sent to the companies on 25 June, after investigations opened in November 2025.</p>
+      <p>The choice matters because of how it was made. AWS and Azure do not meet the DMA&rsquo;s usual quantitative thresholds for turnover and users. Brussels used the qualitative route instead, citing a durable leading position in the EU for nearly two decades, the way proprietary features make it hard for businesses to switch, and the growing role of cloud in AI. The Commission called them &ldquo;important gateways&rdquo; for businesses in travel, health, finance and retail.</p>
+      <p>Gatekeeper status brings duties around interoperability, data portability and an end to self-preferencing &mdash; the same toolkit used against Google and Meta. A separate Data Act rule kicks in on <b>12 January 2027</b>, banning charges for switching clouds or moving data. Both companies pushed back within hours: Amazon says it will appeal and calls the decision &ldquo;wrong on the facts and the law,&rdquo; warning of higher costs and less infrastructure investment; Microsoft says the Commission ignored Google Cloud&rsquo;s growth.</p>
+      <p><span class="hl-ink">The DMA was built for consumer platforms. Applying it to cloud means the thing being pried open is not a feed or an app store &mdash; it is the substrate every AI company rents. The question is whether rules about switching apps can unlock switching clouds, where the real costs are contracts, engineering and years of accumulated data.</span></p>
+      <p>A third investigation, opened at the same time in November 2025, is still running: whether the DMA&rsquo;s existing obligations are even fit for cloud. That review could reshape what compliance means before the June 2027 deadline arrives.</p>
+      <p>Caveats. The designations can be appealed, and the courts could delay or overturn them. Compliance obligations may change with the ongoing review. Neither company has said what it will actually change, and the Commission has not published a cost estimate.</p>
+    </div>
+    <a class="source-link" href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act" target="_blank">Full story &middot; European Commission</a>
+  </div>
+
+  <div id="chips" class="story-card card-sage section-anchor">
+    <div class="page-chip">03 &middot; MARKETS</div>
+    <div class="card-routine">Deals &middot; The Broken Price</div>
+    <h2 class="card-headline">Tesla and SpaceX Called Off the Biggest Merger in History Over the Price.</h2>
+    <div class="card-deck">Two special committees spent two months trying to agree a number. Tesla fell 12% when they said they couldn&rsquo;t.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">&minus;12%</span>
+        <span class="stat-label">Tesla&rsquo;s share price drop on the announcement; SpaceX was roughly flat</span>
+      </div>
+      <p class="drop"><b>Tesla and SpaceX said on Monday they had terminated talks about a business combination</b>, after special committees formed in October failed to agree on terms &mdash; &ldquo;including, among other things, with respect to valuation.&rdquo; Tesla&rsquo;s special committee was dissolved and its advisers&rsquo; engagements ended. A deal would have been the largest corporate merger ever, putting the two companies together at about <b>$3.4 trillion</b>.</p>
+      <p>Price was the whole argument. People familiar told CNBC the discussions included a premium of <b>10% to 30%</b> on Tesla&rsquo;s stock, but the sides could not settle inside that range. Dan Ives of Yorkville Ives argued Tesla needed to be above $475 a share to get a deal done; the SpaceX board would not go there. Tesla is valued at roughly $1.6 trillion and SpaceX at about $1.8 trillion, yet Musk controls more than 80% of the vote at SpaceX and only about a fifth of Tesla&rsquo;s stock.</p>
+      <p>The governance gap cut both ways. Gil Luria of DA Davidson noted the push came from SpaceX, where Musk has control, so Tesla&rsquo;s independent committee was able to say no. Musk recused himself, calling talk of a tie-up &ldquo;tap dancing through a minefield.&rdquo; William Blair analysts pointed to a wider wall: Nvidia&rsquo;s export-control scrutiny, midterm election results, SpaceX&rsquo;s defence contracts and Tesla&rsquo;s Shanghai factory all made approval harder.</p>
+      <p><span class="hl-terra">A $3.4 trillion deal died because two boards could not agree on a price &mdash; and because both had good reasons to walk. The market&rsquo;s verdict was immediate and asymmetric: Tesla lost about $50 a share, SpaceX barely moved. That is the market saying which side needed the deal more.</span></p>
+      <p>The two companies are not drifting apart. They are jointly building <b>Terafab</b>, a chip plant in central Texas that Musk calls central to their AI and robotics ambitions. Analysts called the collapse a &ldquo;shocker&rdquo; but left the door open &mdash; Ives said a deal could happen later, possibly at a lower price, and former Tesla executive Jon McNeill put it at six months once things calm down.</p>
+      <p>Caveats. Public filings give only the generic &ldquo;valuation&rdquo; reason; the premium range and $475 figure come from analysts and sources, not the companies. No deal was signed, so there are no binding terms to compare. The six-month timeline is opinion, not guidance.</p>
+    </div>
+    <a class="source-link" href="https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html" target="_blank">Full story &middot; CNBC</a>
+  </div>
+
+  <div id="tax" class="story-card card-blush section-anchor">
+    <div class="page-chip">04 &middot; STARTUPS</div>
+    <div class="card-routine">Capital &middot; The Triple Jump</div>
+    <h2 class="card-headline">Higgsfield Is Nearing a $15 Billion Valuation. It Was $5.4 Billion in August.</h2>
+    <div class="card-deck">The AI video startup is extending its Series B at nearly triple the price, on a revenue figure it calculates itself.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">3&times;</span>
+        <span class="stat-label">valuation increase in four months, from $5.4B to about $15B</span>
+      </div>
+      <p class="drop"><b>Higgsfield is preparing to close new funding that would value the AI video startup at about $15 billion</b>, according to Bloomberg, citing people familiar with the matter. That is nearly three times the <b>$5.4 billion</b> it was worth in August, when DST Global led a $400 million Series B. The new money is structured as an extension of that round and would take its total past $1.5 billion.</p>
+      <p>Extensions are normally priced at the original round&rsquo;s level, so a near-tripling is unusual. The company is growing fast enough to make the argument: founder and CEO Alex Mashrabov said last week that annualised revenue had reached <b>$1.5 billion</b>, up from $700 million at the August round and $20 million a year before that. Customers include Nvidia and fintech company Ramp. Founded in 2023, Higgsfield sells to creators and brands making ads, and is finding traction with producers of vertical-video microdramas.</p>
+      <p>The valuation works out to roughly 10 times that run rate. But a run rate is not a year of sales: Higgsfield takes the last four weeks of revenue and multiplies by 13. Mashrabov says the aim is to lock up enough computing power to serve customers &ldquo;without delays&rdquo; &mdash; which is the real constraint in generative video.</p>
+      <p><span class="hl-sage">A 3x round in four months is a bet that the curve keeps bending. The number that will decide it is not the valuation or even the run rate &mdash; it is the cost of generating a minute of video. Video inference is far more expensive than text, and no one has yet shown what the margin looks like at this scale.</span></p>
+      <p>Higgsfield is one of several AI media companies raising at speed this week. Rival Utopai Studios, which combines its own video model with human creatives, was reported at a $1 billion valuation in October. The market is pricing distribution and revenue growth ahead of proven profitability.</p>
+      <p>Caveats. The financing has not closed; Bloomberg&rsquo;s sources are unnamed and the company declined to comment. The $15 billion is a reported figure, not an announced one. The $1.5 billion revenue run rate is the company&rsquo;s own and unaudited, and the deal could still change.</p>
+    </div>
+    <a class="source-link" href="https://techfundingnews.com/report-higgsfield-nears-15b-valuation-as-ai-video-revenue-run-rate-hits-1-5b/" target="_blank">Full story &middot; Tech Funding News</a>
+  </div>
+
+  <div id="infra" class="story-card card-cream section-anchor">
+    <div class="page-chip">05 &middot; SECURITY</div>
+    <div class="card-routine">Government &middot; The Offline Ledger</div>
+    <h2 class="card-headline">The State Department Shut Its Global Payment System After a Breach. Two Weeks Later It&rsquo;s Still Off.</h2>
+    <div class="card-deck">SHIFTS pays rent, school fees and salaries for diplomats worldwide. A hack turned it into a workaround.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">2</span>
+        <span class="stat-label">weeks the payment system has been offline since the breach</span>
+      </div>
+      <p class="drop"><b>The State Department shut down the Secure HTTP Internet File Transfer System &mdash; SHIFTS &mdash; after discovering a breach about two weeks ago</b>, NBC News reported, citing two people familiar with the incident. The unclassified tool is how US embassies pay for housing, transport, schooling and payroll. It was still offline on Monday while officials patched vulnerabilities.</p>
+      <p>The reach is wider than diplomats. SHIFTS also processes payments on behalf of CIA, FBI and Defense Department employees abroad. NBC reported that hackers armed with a list of US accounts and knowledge of what to look for could potentially identify fronts used by American intelligence agencies &mdash; why an unclassified payments tool can still be sensitive. The department says it identified the intrusion quickly, patched the vulnerability and found a workaround to keep payments moving at the &ldquo;requisite speed.&rdquo;</p>
+      <p>There is no public attribution. The State Department says it has determined what information was accessed; it has not said who was behind the attack, whether any money moved, or when SHIFTS will return. China has denied accusations of state-backed hacking, and officials note there is no proven link between this breach and the broader campaign.</p>
+      <p><span class="hl-ink">A payments system is a ledger of relationships. The money is small; the metadata is not. Knowing who the United States pays, where, and through which intermediaries can map people and organisations the government has never publicly acknowledged. That is why an &ldquo;unclassified&rdquo; breach can still be a counterintelligence problem.</span></p>
+      <p>The incident lands in a crowded year for federal cyber incidents. It follows the DoorDash breach disclosed last week, in which a group calling itself The Cabal claimed 274 million email addresses &mdash; and shows how the same basic pattern, a foothold in a system nobody thought of as a security boundary, keeps repeating.</p>
+      <p>Caveats. The core reporting comes from NBC&rsquo;s two anonymous sources; the State Department has confirmed a breach but released few details. The risk to intelligence fronts is a scenario described by NBC, not a confirmed exposure. No restoration timeline has been published.</p>
+    </div>
+    <a class="source-link" href="https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305" target="_blank">Full story &middot; NBC News</a>
+  </div>
+
+  <div id="signals" class="story-card card-cream section-anchor">
+    <div class="page-chip">06 &middot; SIGNALS</div>
+    <div class="card-routine">5 Key Signals</div>
+    <h2 class="card-headline sm">What Moved the Machine Frontier Today</h2>
+    <div class="card-deck" style="border-bottom:none;padding-bottom:0;margin-bottom:16px;">Briefs worth an afternoon of reading.</div>
+    <div class="signals-grid">
+      <div class="signal-row">
+        <div class="signal-num n1">1</div>
+        <div>
+          <div class="signal-title">One in Seven Gets News From a Chatbot</div>
+          <div class="signal-desc">Pew finds <b>15%</b> of US adults get news from AI chatbots at least sometimes, up from 9% in 2025 &mdash; but only <b>1%</b> call chatbots their preferred source.</div>
+          <a class="signal-link" href="https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/" target="_blank">Pew Research &harr;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n2">2</div>
+        <div>
+          <div class="signal-title">Meta&rsquo;s Muse Agent Lands in the EU</div>
+          <div class="signal-desc">The personal agent can email, book travel, fill forms and chase refunds for adults across 27 countries &mdash; with local connectors and approval prompts before purchases.</div>
+          <a class="signal-link" href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" target="_blank">Meta &harr;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n3">3</div>
+        <div>
+          <div class="signal-title">The UK Names May 26 for Its Under-16 Ban</div>
+          <div class="signal-desc">Around <b>200</b> services could fall under the new rules; YouTube, TikTok and Instagram are expected in scope, while WhatsApp and Signal are exempt.</div>
+          <a class="signal-link" href="https://www.bbc.com/news/articles/c6ly59eq830po" target="_blank">BBC News &harr;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n4">4</div>
+        <div>
+          <div class="signal-title">Amazon&rsquo;s Robots Learn to Climb Stairs</div>
+          <div class="signal-desc">Small-scale Austin tests use four-legged, wheeled robots from the Rivr acquisition to carry packages from vans to doorsteps, supervised by &ldquo;Safety Ambassadors.&rdquo;</div>
+          <a class="signal-link" href="https://www.geekwire.com/2026/amazon-confirms-its-testing-rolling-delivery-robots-that-climb-stairs-after-sightings-in-austin/" target="_blank">GeekWire &harr;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n5">5</div>
+        <div>
+          <div class="signal-title">A Chaperone for AI Agents Raises $60 Million</div>
+          <div class="signal-desc">White Circle closed a <b>$60 million</b> Series A led by DST Global at a $500 million valuation to build a supervisory layer that judges agent runs in under 100ms.</div>
+          <a class="signal-link" href="https://thenextweb.com/news/white-circle-60m-series-a-ai-agent-supervision" target="_blank">TNW &harr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themes" class="story-card card-lavender section-anchor">
+    <div class="page-chip">07 &middot; CLOSER</div>
+    <div class="card-routine">Top Themes</div>
+    <h2 class="card-headline sm">The Shape of Today&rsquo;s News</h2>
+    <div class="themes-grid" style="margin-top:16px;">
+      <div class="theme-item">The Outside Money</div>
+      <div class="theme-item">The Gatekeeper Label</div>
+      <div class="theme-item">The Broken Price</div>
+      <div class="theme-item">The Triple Jump</div>
+      <div class="theme-item">The Offline Ledger</div>
+    </div>
+
+    <div id="tool" class="tool-week section-anchor">
+      <div class="tool-week-eyebrow">Company Watch of the Day</div>
+      <div class="tool-week-name">Amazon</div>
+      <div class="tool-week-desc">The quiet connector in three of today&rsquo;s stories: an AWS gatekeeper label in Europe, a $10 billion cheque to Blue Origin plus 120 more rocket launches, and stair-climbing delivery robots on Austin streets. Watch how it balances regulatory exposure against the infrastructure bet &mdash; and whether the appeals and the prototypes survive contact with regulators and customers.</div>
+    </div>
+
+    <div id="sources" class="output-card section-anchor">
+      <div class="output-title">Sources Cited</div>
+      <div class="sources-grid">
+        <a href="https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a" target="_blank">Blue Origin &mdash; first outside funding round</a>
+        <a href="https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html" target="_blank">CNBC &mdash; Blue Origin valued above $140B</a>
+        <a href="https://www.geekwire.com/2026/blue-origin-raises-10b-in-its-first-outside-funding-round-with-amazon-among-the-investors/" target="_blank">GeekWire &mdash; Bezos&rsquo; $2B and the investor list</a>
+        <a href="https://www.investing.com/news/stock-market-news/blue-origin-says-first-outside-fundraising-tops-10-billion-at-140-billion-valuation-5070315" target="_blank">Reuters &mdash; TeraWave and Project Sunrise</a>
+        <a href="https://digital-strategy.ec.europa.eu/en/news/commission-designates-amazons-and-microsofts-cloud-services-under-digital-markets-act" target="_blank">European Commission &mdash; AWS and Azure designated</a>
+        <a href="https://www.cnbc.com/2026/12/08/amazon-microsoft-eu-tech-gatekeeper-rules.html" target="_blank">CNBC &mdash; Amazon and Microsoft push back</a>
+        <a href="https://thenextweb.com/news/eu-aws-azure-first-cloud-gatekeepers-dma" target="_blank">TNW &mdash; six months to comply</a>
+        <a href="https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html" target="_blank">CNBC &mdash; Tesla and SpaceX end merger talks</a>
+        <a href="https://apnews.com/article/tesla-spacex-elon-musk-merger-ma-fb1347340c470afd53d7fb31bbbf9428" target="_blank">AP News &mdash; the SEC filing and dissolved committee</a>
+        <a href="https://www.aljazeera.com/economy/2026/12/7/tesla-spacex-merger-fails-to-take-off-amid-valuation-roadblock" target="_blank">Al Jazeera &mdash; the $3.4T combined value</a>
+        <a href="https://techfundingnews.com/report-higgsfield-nears-15b-valuation-as-ai-video-revenue-run-rate-hits-1-5b/" target="_blank">Tech Funding News &mdash; Higgsfield at $15B</a>
+        <a href="https://qz.com/higgsfield-ai-video-valuation-15-billion-funding-120726" target="_blank">Quartz &mdash; the Series B extension</a>
+        <a href="https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305" target="_blank">NBC News &mdash; the SHIFTS breach</a>
+        <a href="https://therecord.media/state-department-confirms-cyberattack-on-diplomat-payment-system" target="_blank">The Record &mdash; State Department confirms attack</a>
+        <a href="https://www.pewresearch.org/short-reads/2026/12/07/the-share-of-americans-who-get-news-from-ai-chatbots-has-ticked-up-since-2025/" target="_blank">Pew &mdash; chatbot news use and preference</a>
+        <a href="https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" target="_blank">Meta &mdash; Muse launches in the EU</a>
+        <a href="https://www.bbc.com/news/articles/c6ly59eq830po" target="_blank">BBC &mdash; UK under-16 ban starts May 26</a>
+        <a href="https://www.geekwire.com/2026/amazon-confirms-its-testing-rolling-delivery-robots-that-climb-stairs-after-sightings-in-austin/" target="_blank">GeekWire &mdash; Rivr robots in Austin</a>
+        <a href="https://thenextweb.com/news/white-circle-60m-series-a-ai-agent-supervision" target="_blank">TNW &mdash; White Circle&rsquo;s $60M Series A</a>
+        <a href="https://www.techmeme.com/261208" target="_blank">Techmeme &mdash; December 8 news index</a>
+      </div>
+    </div>
+  </div>
+
+<footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+      <span class="footer-brand">TIMPS PostCards</span>
+    </div>
+    <div class="footer-center">Issue 192 &middot; December 8, 2026<br>Hyderabad, India</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a><br>
+      <a href="../archive.html">Archive</a><br>
+      &copy; 2026 TIMPS
+    </div>
+  </footer>
+
+</div></div>
+
+<!-- Dynamic Island: today's five headlines in a live capsule (installed app) -->
+<script src="../assets/dynamic-island.js" defer></script>
+</body>
+</html>

@@ -176,3 +176,4 @@
 2026-12-05	189	thumb-2026-12-05.jpg	Nvidia Misses Its 10-Q. Its Filing Says Internal Controls Failed.	chip
 2026-12-06	190	thumb-2026-12-06.jpg	Meta Removed 1.5 Million Teen Accounts. Australia Says It's Still Not Enough.	globe
 2026-12-07	191	thumb-2026-12-07.jpg	A Cyberattack Halted LG's Battery Plants Worldwide. Seven of Fifteen Are Back.	hack
+2026-12-08	192	thumb-2026-12-08.jpg	Bezos Let Nvidia, OpenAI and Amazon Buy Into Blue Origin. It's Worth $140 Billion.	infra
