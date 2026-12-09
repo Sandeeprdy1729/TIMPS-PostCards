@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 179 daily issues + 19 deep dives · regenerated 2026-12-08**
+**Coverage: 180 daily issues + 19 deep dives · regenerated 2026-12-09**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 193 · 2026-12-09 · `daily/timps-postcards-2026-12-09.html`
+
+- **[01 · TRANSPORT]** Rivian Unveiled a Robotaxi Built for Uber. The First 10,000 Hit the Road in 2028.
+  - _The D2 is a driverless R2 with no glovebox, a back-seat screen and an RGB lightbar. San Francisco and Miami are first in line._
+  - Source: [Full story · The Verge](https://www.theverge.com/transportation/1052513/rivian-d2-robotaxi-uber-r2-autonomous-suv)
+
+- **[02 · AI SEARCH]** Exa Raised $500 Million to Build a Search Engine for AI Agents, Not People.
+  - _The seven-month-old $2.2 billion valuation tripled as the startup bet that agents will soon out-search humans._
+  - Source: [Full story · Fortune](https://fortune.com/2026/12/09/exclusive-exa-search-engine-built-for-ai-agents-raises-500-million-series-d/)
+
+- **[03 · QUANTUM]** Google Sold Its First On-Campus Quantum Computer. MIT Is the Buyer.
+  - _The multi-year deal puts a Google-built, Google-supported quantum system inside MIT’s new Quantum Systems Laboratory in Cambridge._
+  - Source: [Full story · Google](https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/)
+
+- **[04 · INFRA]** A Former Bitcoin Miner Raised $465 Million to Build AI Data Centers.
+  - _Giga Energy turned its power-hungry mining sites into modular compute campuses, and investors priced the pivot at $1.93 billion._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-09/modular-data-center-startup-giga-energy-raises-465-million)
+
+- **[05 · POLICY]** Britain Launched a Cyber Plan and Told Companies to Fix the Basics.
+  - _The long-delayed National Cyber Action Plan sets a voluntary baseline, asks boards to rehearse breaches, and saves compulsion for later._
+  - Source: [Full story · The Record](https://therecord.media/uk-national-cyber-action-plan)
+
+  **Signals / briefs:**
+  - Apple Appeals Its €1.8 Billion EU Music Fine
+  - Meta Loses an EU Court Fight Over Ad Data
+  - ASML Warns Washington’s Chip Curbs Could Backfire
+  - TikTok Gets Australia’s First Under-16 Ban Fine
+  - US Officials Scrutinise AWS and Microsoft Over China Access
 
 ### Issue 192 · 2026-12-08 · `daily/timps-postcards-2026-12-08.html`
 

@@ -177,3 +177,4 @@
 2026-12-06	190	thumb-2026-12-06.jpg	Meta Removed 1.5 Million Teen Accounts. Australia Says It's Still Not Enough.	globe
 2026-12-07	191	thumb-2026-12-07.jpg	A Cyberattack Halted LG's Battery Plants Worldwide. Seven of Fifteen Are Back.	hack
 2026-12-08	192	thumb-2026-12-08.jpg	Bezos Let Nvidia, OpenAI and Amazon Buy Into Blue Origin. It's Worth $140 Billion.	infra
+2026-12-09	193	thumb-2026-12-09.jpg	Rivian Unveiled a Robotaxi Built for Uber. The First 10,000 Hit the Road in 2028.	auto
