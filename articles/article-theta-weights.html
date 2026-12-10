@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS Articles — A 3B model was trained on the weights of 50,000 other neural networks</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:  #EDE8DA;
+    --forest: #1C2E22;
+    --pink:   #E8B4E8;
+    --lime:   #DCF07A;
+    --lime-d: #C8DE60;
+    --black:  #111111;
+    --border: #1C2E22;
+    --card-bg:#F5F1E6;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --news:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', Georgia, serif;
+  }
+
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(28,46,34,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,46,34,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    color: var(--forest);
+    font-family: var(--news);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  /* Deep dive typography — TIMPS (display) + Newsreader (prose & descriptions) */
+  .masthead-dek { font-family: var(--news); font-style: italic; font-size: 19px; }
+  .masthead-meta { font-family: var(--news); font-size: 13px; }
+  .lede { font-family: var(--news); font-size: 21px; }
+  .para { font-family: var(--news); font-size: 17px; }
+  .callout p { font-family: var(--news); font-size: 15.5px; }
+  .pullquote p { font-family: var(--news); font-size: 21px; }
+  .pullquote .attrib { font-family: var(--news); font-style: italic; font-size: 13px; }
+  .spec-row { font-family: var(--news); font-size: 14px; }
+  .fig-cap { font-family: var(--news); font-size: 12.5px; }
+  .bench-top { font-family: var(--news); font-size: 13.5px; }
+  .bench-note { font-family: var(--news); font-size: 13px; }
+  .sources li { font-family: var(--news); font-size: 13.5px; }
+  .endcard-sub { font-family: var(--news); font-size: 14.5px; }
+
+  /* ─── NAV ─── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    background-color: rgba(237,232,218,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(28,46,34,.12);
+    background-image:
+      linear-gradient(rgba(28,46,34,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(28,46,34,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--forest);
+    letter-spacing: -0.3px;
+  }
+  .nav-logo-mark { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--forest);
+    opacity: .55;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-link.active { opacity: 1; font-weight: 700; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest);
+    background: var(--lime);
+    border: 2.5px solid var(--forest);
+    border-radius: 100px;
+    padding: 10px 24px;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--lime-d); transform: translateY(-1px); }
+
+  /* ─── MASTHEAD ─── */
+  .masthead {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 72px 24px 24px;
+    text-align: center;
+  }
+  .masthead-kicker {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--forest);
+    background: var(--lime);
+    border: 2px solid var(--forest);
+    border-radius: 100px;
+    padding: 7px 16px;
+    margin-bottom: 28px;
+  }
+  .masthead-h {
+    font-family: var(--serif);
+    font-size: clamp(38px, 6.4vw, 72px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -1.5px;
+    color: var(--forest);
+    margin-bottom: 20px;
+  }
+  .masthead-h em { font-style: italic; }
+  .masthead-dek {
+    font-family: var(--serif);
+    font-size: clamp(17px, 2.2vw, 21px);
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--forest);
+    opacity: .85;
+    max-width: 660px;
+    margin: 0 auto 28px;
+  }
+  .masthead-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--forest);
+    opacity: .5;
+    letter-spacing: .5px;
+  }
+  .masthead-meta b { font-weight: 700; opacity: 1; }
+
+  /* ─── FIGURE ─── */
+  .figure {
+    border: 2.5px solid var(--forest);
+    border-radius: 12px;
+    background: var(--card-bg);
+    overflow: hidden;
+    box-shadow: 6px 6px 0 rgba(28,46,34,.14);
+    margin: 32px 0;
+  }
+  .figure img { width: 100%; display: block; }
+  .fig-cap {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 12px 16px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--forest);
+    border-top: 1.5px solid rgba(28,46,34,.15);
+    opacity: .7;
+    letter-spacing: .3px;
+  }
+  .fig-tag {
+    flex-shrink: 0;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--forest);
+    opacity: .9;
+  }
+  .fig-cap a { text-decoration: underline; opacity: .8; }
+  .fig-cap a:hover { opacity: 1; }
+
+  /* ─── ARTICLE BODY ─── */
+  .article-body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 8px 24px 64px;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--forest);
+    margin: 8px 0 28px;
+  }
+  .lede b { font-weight: 700; }
+  .lede a { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; opacity: .9; }
+  .lede a:hover { opacity: 1; }
+  .para {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--forest);
+    opacity: .92;
+    margin: 0 0 20px;
+  }
+  .para b { font-weight: 700; opacity: 1; }
+  .para a { text-decoration: underline; opacity: .85; }
+  .para a:hover { opacity: 1; }
+  .para ul { padding-left: 22px; margin: 0 0 20px; }
+  .para li { margin-bottom: 10px; }
+
+  .section-h {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 56px 0 18px;
+  }
+  .section-no {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--lime);
+    background: var(--forest);
+    border-radius: 8px;
+    padding: 5px 9px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .section-h h2 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3.6vw, 32px);
+    font-weight: 900;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
+    color: var(--forest);
+  }
+
+  /* Callout cards */
+  .callout {
+    border: 2.5px solid var(--forest);
+    border-radius: 12px;
+    background: var(--card-bg);
+    padding: 22px 24px;
+    margin: 28px 0;
+    box-shadow: 5px 5px 0 rgba(28,46,34,.12);
+  }
+  .callout-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--forest);
+    background: var(--lime);
+    border: 1.5px solid var(--forest);
+    border-radius: 100px;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+  .callout-label.pink { background: var(--pink); }
+  .callout p {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--forest);
+    margin: 0 0 10px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout p b { font-weight: 700; }
+  .callout p code { background: var(--cream); border: 1px solid rgba(28,46,34,.2); border-radius: 5px; padding: 1px 5px; font-size: 12px; }
+
+  /* Spec sheet */
+  .spec {
+    border: 2.5px solid var(--forest);
+    border-radius: 12px;
+    background: var(--card-bg);
+    overflow: hidden;
+    margin: 28px 0;
+    box-shadow: 5px 5px 0 rgba(28,46,34,.12);
+  }
+  .spec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--forest);
+    padding: 12px 18px;
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    padding: 12px 18px;
+    border-top: 1.5px solid rgba(28,46,34,.14);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .spec-row .k { font-weight: 700; opacity: .6; }
+  .spec-row .v { opacity: .95; }
+  .spec-row .v b { font-weight: 700; }
+  .spec-row .v code { background: var(--cream); border: 1px solid rgba(28,46,34,.2); border-radius: 5px; padding: 1px 5px; font-size: 12px; }
+
+  /* Data table */
+  .table-wrap {
+    border: 2.5px solid var(--forest);
+    border-radius: 12px;
+    background: var(--card-bg);
+    overflow-x: auto;
+    margin: 24px 0 28px;
+    box-shadow: 5px 5px 0 rgba(28,46,34,.12);
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .data-table caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 16px 0;
+    opacity: .55;
+  }
+  .data-table th {
+    background: var(--forest);
+    color: var(--lime);
+    text-align: left;
+    padding: 10px 16px;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 10px 16px;
+    border-top: 1.5px solid rgba(28,46,34,.14);
+    line-height: 1.55;
+    vertical-align: top;
+    min-width: 110px;
+  }
+  .data-table tr:nth-child(even) td { background: rgba(28,46,34,.03); }
+  .data-table td b { font-weight: 700; }
+
+  /* Benchmark bars */
+  .bench {
+    border: 2.5px solid var(--forest);
+    border-radius: 12px;
+    background: var(--card-bg);
+    padding: 22px 24px;
+    margin: 28px 0;
+    box-shadow: 5px 5px 0 rgba(28,46,34,.12);
+  }
+  .bench-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--forest);
+    background: var(--lime);
+    border: 1.5px solid var(--forest);
+    border-radius: 100px;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .bench-item { margin-bottom: 16px; }
+  .bench-item:last-child { margin-bottom: 0; }
+  .bench-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .bench-name { font-weight: 700; }
+  .bench-val { font-weight: 700; background: var(--forest); color: var(--lime); border-radius: 6px; padding: 1px 8px; }
+  .bench-bar { height: 14px; background: rgba(28,46,34,.08); border-radius: 100px; overflow: hidden; }
+  .bench-fill { height: 100%; background: linear-gradient(90deg, var(--lime), var(--lime-d)); border-radius: 100px; }
+  .bench-fill.pink { background: linear-gradient(90deg, var(--pink), #d996d9); }
+  .bench-note {
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.7;
+    opacity: .55;
+    margin-top: 14px;
+    border-top: 1.5px solid rgba(28,46,34,.14);
+    padding-top: 12px;
+  }
+
+  /* Pull quote */
+  .pullquote {
+    border-left: 6px solid var(--pink);
+    background: var(--card-bg);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+    margin: 32px 0;
+    box-shadow: 4px 4px 0 rgba(28,46,34,.1);
+  }
+  .pullquote p {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--forest);
+    letter-spacing: -0.3px;
+  }
+  .pullquote .attrib {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-style: normal;
+    opacity: .55;
+    margin-top: 12px;
+    display: block;
+  }
+
+  /* Sources */
+  .sources {
+    border: 2.5px solid var(--forest);
+    border-radius: 12px;
+    background: var(--card-bg);
+    padding: 22px 24px;
+    margin: 40px 0 0;
+    box-shadow: 5px 5px 0 rgba(28,46,34,.12);
+  }
+  .sources h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: -0.4px;
+  }
+  .sources ol { padding-left: 20px; }
+  .sources li { font-family: var(--mono); font-size: 12px; line-height: 1.8; opacity: .85; margin-bottom: 4px; }
+  .sources a { text-decoration: underline; }
+  .sources a:hover { opacity: 1; }
+
+  /* End card */
+  .endcard {
+    text-align: center;
+    border: 2.5px solid var(--forest);
+    border-radius: 12px;
+    background: var(--lime);
+    padding: 40px 28px;
+    margin: 44px 0 0;
+    box-shadow: 6px 6px 0 rgba(28,46,34,.14);
+  }
+  .endcard-h {
+    font-family: var(--serif);
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+    color: var(--forest);
+    margin-bottom: 12px;
+  }
+  .endcard-h em { font-style: italic; }
+  .endcard-sub { font-family: var(--mono); font-size: 13px; opacity: .7; max-width: 420px; margin: 0 auto 24px; line-height: 1.7; }
+  .endcard .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-chunky {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 14px 32px;
+    border-radius: 100px;
+    border: 2.5px solid var(--forest);
+    cursor: pointer;
+    transition: transform .1s, box-shadow .15s;
+    background: var(--forest);
+    color: #fff;
+  }
+  .btn-chunky:hover { transform: translateY(-2px); box-shadow: 4px 4px 0 rgba(28,46,34,.35); }
+  .btn-chunky.lime { background: var(--lime); color: var(--forest); }
+  .btn-chunky.lime:hover { background: var(--lime-d); box-shadow: 4px 4px 0 var(--forest); }
+  .btn-chunky.outline { background: transparent; color: var(--forest); }
+
+  /* Footer */
+  .footer {
+    background: var(--black);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 36px 48px;
+    flex-wrap: wrap;
+  }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 14px; font-weight: 400; }
+  .footer-center { font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,.55); line-height: 1.7; }
+  .footer-right { font-family: var(--mono); font-size: 12px; text-align: right; line-height: 1.9; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  @media (max-width: 760px) {
+    .nav { padding: 12px 20px; }
+    .nav-links { display: none; }
+    .masthead { padding: 48px 20px 16px; }
+    .article-body { padding: 8px 20px 48px; }
+    .spec-row { grid-template-columns: 1fr; gap: 4px; }
+    .section-h { flex-direction: column; gap: 8px; align-items: flex-start; }
+    .footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+    .footer-right { text-align: left; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .nav-logo-mark { width: 28px; height: 28px; }
+    .nav-logo-mark img { width: 24px; height: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link active">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="../daily/timps-postcards-2026-12-10.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <span class="masthead-kicker">TIMPS Deep Dive · № 020</span>
+  <h1 class="masthead-h">A 3B model was trained on the weights of 50,000 other neural networks. <em>It reads models the way GPT reads text.</em></h1>
+  <p class="masthead-dek">Theta turns a neural network into 128 numbers and turns those numbers back into a working model. A ResNet-50 survives the round trip at 67.4% top-1 accuracy, and a CIFAR-10 network trained inside its latent space gets there in 2.8× fewer steps than with Adam — on that one benchmark. It is the first foundation model whose training data is other models — and the release is candid enough to show where that stops.</p>
+  <div class="masthead-meta">
+    <b>Sandeep Thummala</b> &nbsp;·&nbsp; December 10, 2026 &nbsp;·&nbsp; 19 min read
+  </div>
+</header>
+
+<article class="article-body">
+
+  <!-- HERO FIGURE -->
+  <figure class="figure">
+    <img src="../assets/thumbs/article-theta-weights-hero.jpg" alt="Theta's conditional variational autoencoder architecture: weights tokenised into the encoder, a 128-dimension latent, and a decoder that rebuilds weights, conditioned on a text description and a tensor name-and-shape signal">
+    <figcaption class="fig-cap">
+      <span class="fig-tag">Fig. 01</span>
+      <span>Theta's conditional VAE. A window of weights goes in as tokens, the tensor's name and shape ride along as text, and the encoder squeezes the window into a 128-dimension latent that a decoder unpacks back into weights. Image via <a href="https://github.com/weightspacelabs/theta" target="_blank" rel="noopener">Weight Space Labs</a>.</span>
+    </figcaption>
+  </figure>
+
+  <!-- LEDE -->
+  <p class="lede"><b>Good morning.</b> Every model you have used learned from something a person made. Books, photographs, source code, arguments on forums. <b>Theta</b> learned from models. On December 8, Weight Space Labs and the University of St. Gallen released a 3B-parameter network whose training set is the raw parameters of <b>50,000 other neural networks</b>, curated from a pool of 3.2 million on Hugging Face. Its training signal never came from a corpus. It came from <b>170 billion <a href="https://en.wikipedia.org/wiki/Artificial_neural_network" target="_blank" rel="noopener">weight</a> tokens</b>.</p>
+  <p class="para">The claim attached is large: a foundation model of neural networks, the start of a way to search, compare and adapt AI systems by their parameters instead of their text. The numbers hold up better than the sentence does. Theta learns real structure from inside models. What it does not do is the thing the word <i>generative</i> normally promises, and that gap is the story.</p>
+
+  <!-- SECTION 01 -->
+  <div class="section-h"><span class="section-no">01</span><h2>Weights, treated as a language</h2></div>
+  <p class="para">A trained network is a <a href="https://en.wikipedia.org/wiki/Deep_learning" target="_blank" rel="noopener">deep-learning</a> model plus a few billion numbers, and the numbers are the model; the architecture only says how to read them. Almost nobody looks at them directly, because there is nothing to look at: floats in matrices, meaning spread across all of them at once.</p>
+  <p class="para">Theta's premise is that the pile behaves like a language with a tiny vocabulary. The tokenizer takes <b>256 consecutive weights</b> as one token, reading each matrix row by row, then attaches context the way a text model would: the tensor's <b>name and shape</b> get embedded as a short string — a scheme called LAPE — so the encoder knows it is looking at a 64-by-3 convolutional filter rather than an attention projection. A window of <b>2,048 tokens</b> becomes one input, roughly 524,288 weights per pass.</p>
+  <p class="para">That input runs through a <a href="https://en.wikipedia.org/wiki/Variational_autoencoder" target="_blank" rel="noopener">conditional variational autoencoder</a>: an encoder compresses the window into a <b>128-dimension latent</b>, and a decoder rebuilds weights from it. Two-fold compression is the point. If 128 numbers can reproduce a working network, networks become objects you can interpolate, average, rank and walk around inside.</p>
+
+  <div class="spec">
+    <div class="spec-head">Spec sheet — Theta</div>
+    <div class="spec-row"><span class="k">Maker</span><span class="v">Weight Space Labs &amp; University of St. Gallen</span></div>
+    <div class="spec-row"><span class="k">Released</span><span class="v">December 8, 2026</span></div>
+    <div class="spec-row"><span class="k">Family</span><span class="v">200M · 1B · 3B parameters (transformer)</span></div>
+    <div class="spec-row"><span class="k">Type</span><span class="v">Conditional VAE over weights</span></div>
+    <div class="spec-row"><span class="k">Training set</span><span class="v">50,000 open-weight models, chosen from 3.2M+ on Hugging Face</span></div>
+    <div class="spec-row"><span class="k">Training tokens</span><span class="v">~170B weight tokens</span></div>
+    <div class="spec-row"><span class="k">Compute</span><span class="v">One 8×H100 node · 80,000 steps × 1,024 windows · Muon optimizer</span></div>
+    <div class="spec-row"><span class="k">Tokenizer</span><span class="v">256 weights per token, row-major, plus text-embedded name and shape</span></div>
+    <div class="spec-row"><span class="k">Latent</span><span class="v">128 dimensions · ~2× compression</span></div>
+    <div class="spec-row"><span class="k">Coverage</span><span class="v">2,345 architecture classes</span></div>
+    <div class="spec-row"><span class="k">Licence</span><span class="v">Code MIT · checkpoint terms vary per model card</span></div>
+  </div>
+
+  <p class="para">Scale separates this from the research it builds on. <a href="https://arxiv.org/abs/2406.09997" target="_blank" rel="noopener">SANE</a>, at ICML 2024, showed a hypernetwork could learn from a model zoo — a few thousand vision models with similar shapes. Theta's zoo is 50,000 models across 2,345 architecture classes, filtered by a quality score built from eleven signals: whether the model card was written rather than templated, whether it links a paper, whether other models derive from it. The filter matters, because <a href="https://en.wikipedia.org/wiki/Hugging_Face" target="_blank" rel="noopener">Hugging Face</a> is mostly uploads nobody has ever run.</p>
+  <p class="para">The compute bill says as much as the benchmarks: the 3B model trained on one node of eight <a href="https://en.wikipedia.org/wiki/H100" target="_blank" rel="noopener">H100s</a>. Not a frontier-lab number, and a fair signal that this is a first attempt at a new modality rather than a scaled-out bet.</p>
+
+  <!-- SECTION 02 -->
+  <div class="section-h"><span class="section-no">02</span><h2>Can it put a network back together?</h2></div>
+  <p class="para">The test is a round trip. Encode a model the system has never seen, decode it, and check whether the result still works — not whether it looks similar in some embedding, but whether it classifies images at anything like the original accuracy.</p>
+  <p class="para">Mostly, it does. The release reports reconstruction as the average top-1 accuracy of six held-out networks whose originals average 77.7%. The 3B lands at <b>55.0%</b> from the latent alone and <b>65.3%</b> after ten refinement steps. The smaller checkpoints are visibly worse, the usual sign that a capability scales with parameters rather than being hard-coded.</p>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <caption>Reconstruction, averaged over six held-out networks (originals: 77.7%), plus latent-optimisation speedup</caption>
+      <thead><tr><th>Checkpoint</th><th>Reconstructed</th><th>+10 refinement steps</th><th>Latent-opt speedup vs Adam</th></tr></thead>
+      <tbody>
+        <tr><td>Theta 200M</td><td>37.9%</td><td>44.6%</td><td>1.33×</td></tr>
+        <tr><td>Theta 1B</td><td>47.7%</td><td>55.1%</td><td>1.23×</td></tr>
+        <tr><td><b>Theta 3B</b></td><td><b>55.0%</b></td><td><b>65.3%</b></td><td><b>1.46×</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="para">Averages hide the spread. An ImageNet <a href="https://en.wikipedia.org/wiki/Residual_neural_network" target="_blank" rel="noopener">ResNet-50</a> comes back at <b>60.4%</b> top-1, rising to <b>67.4%</b> after refinement, against an original <b>76.3%</b>. A CIFAR-10 ResNet-18 comes back at <b>83.0%</b>, then <b>84.4%</b>, against <b>86.3%</b> — a near-miss that would be usable in practice.</p>
+  <p class="para">The failures are specific, and more interesting than a single average. The same <a href="https://en.wikipedia.org/wiki/Vision_transformer" target="_blank" rel="noopener">vision transformer</a> that collapses on ImageNet decodes fine on CIFAR-10: a ViT-S there comes back at <b>73.3%</b>, then <b>81.8%</b> against an original <b>85.1%</b>. On ImageNet the same architecture lands at <b>0.8%</b> against <b>79.4%</b>, and refinement only drags it to 30.6%. Big ImageNet transformers are rare in the zoo, so the decoder meets their weight statistics for the first time at test. The architecture is not the problem. The training distribution is.</p>
+  <p class="para">The second piece of evidence is softer and harder to fake. Find each of the 50,000 embeddings' nearest neighbour and check whether it comes from the same domain — text, vision, audio — and <b>94%</b> of the time it does. With six labels in a deliberately balanced corpus, chance sits near 40%. The latent has organised around function, and nobody labelled it.</p>
+
+  <figure class="figure">
+    <img src="../assets/thumbs/article-theta-weights-fig2.png" alt="Summary panels from the Theta release showing what the model can do today, with CIFAR-10 test accuracy curves that mark when each optimiser crosses 66%">
+    <figcaption class="fig-cap">
+      <span class="fig-tag">Fig. 02</span>
+      <span>What the release claims Theta can do today, and the accuracy curves behind the headline speed-up. The 2.8× figure is the median over ten seeds on one CIFAR-10 network. Image via <a href="https://github.com/weightspacelabs/theta" target="_blank" rel="noopener">Weight Space Labs</a>.</span>
+    </figcaption>
+  </figure>
+
+  <!-- SECTION 03 -->
+  <div class="section-h"><span class="section-no">03</span><h2>Training a network without training its weights</h2></div>
+  <p class="para">Reconstruction is a compression demo. The experiment that points somewhere new is training <i>inside</i> the latent space: run <a href="https://en.wikipedia.org/wiki/Gradient_descent" target="_blank" rel="noopener">gradient descent</a> over 128 numbers instead of millions of weights, decode the best latent, check the network.</p>
+  <p class="para">On a CIFAR-10 convolutional network, latent optimisation reaches 66% test accuracy in a median <b>2,822 steps</b> against <b>7,934</b> for Adam on the weights — the 2.8× in the announcement. That figure belongs to this one network. An independent write-up that rebuilt the comparison with a tuned Adam baseline puts Adam at 5,804 steps, which makes the honest speed-up about <b>2.06×</b>; averaged over the three tasks the release itself reports, the 3B's speedup is <b>1.46×</b>. Still real. Not 2.8.</p>
+  <p class="para">The more striking comparison is against a general model doing the same job. Asked to write those CIFAR-10 weights directly, an LLM-based approach plateaued near <b>31.8%</b> after 38,500 tokens of effort; the latent optimiser cleared the task at double the accuracy. Whatever else is true, a 128-dimension search space is a better interface than asking a text model to emit a few hundred thousand floats.</p>
+
+  <div class="bench">
+    <span class="bench-label">CIFAR-10 CNN · steps to 66% test accuracy (median of 10 seeds)</span>
+    <div class="bench-item">
+      <div class="bench-top"><span class="bench-name">Adam on the weights</span><span class="bench-val">7,934</span></div>
+      <div class="bench-bar"><div class="bench-fill pink" style="width:100%"></div></div>
+    </div>
+    <div class="bench-item">
+      <div class="bench-top"><span class="bench-name">Tuned Adam (independent re-baseline)</span><span class="bench-val">5,804</span></div>
+      <div class="bench-bar"><div class="bench-fill pink" style="width:73%"></div></div>
+    </div>
+    <div class="bench-item">
+      <div class="bench-top"><span class="bench-name">Optimising in Theta's latent</span><span class="bench-val">2,822</span></div>
+      <div class="bench-bar"><div class="bench-fill" style="width:36%"></div></div>
+    </div>
+    <p class="bench-note">Fewer steps, not necessarily less time. One latent step decodes a whole network and costs the equivalent of several Adam steps — roughly 4–6 at 200M, 10–15 at 1B, and about 40 at 3B. The wall-clock win is smaller than the step count suggests, and the release does not claim otherwise.</p>
+  </div>
+
+  <p class="para">There is a tempting reading, and the release states it plainly. Because Theta is a variational autoencoder, the authors write, sampling functional networks from the latent may make training of neural networks practically obsolete. That is a fair description of where the mathematics could lead. It is not a description of anything in this release.</p>
+
+  <div class="pullquote">
+    <p>“As Theta is a variational autoencoder, sampling functional networks from the latent may make training of neural networks practically obsolete.”</p>
+    <span class="attrib">— The Theta release, describing a possibility rather than a result</span>
+  </div>
+
+  <!-- SECTION 04 -->
+  <div class="section-h"><span class="section-no">04</span><h2>What it reads, and what it writes</h2></div>
+  <p class="para">Every result starts from a real network: either the system encodes one and decodes it back, or it starts from an encoded network and optimises the latent toward a task. The encoder does the hard work first. Nowhere in the experiments does Theta sample a fresh latent from the prior and produce a network that trains or performs on its own.</p>
+  <p class="para">That decides what the word <i>generative</i> is doing in the sentence. If sampling worked, you could ask for a model of a given size for a given dataset and get one with no training run — which is what people heard. The evidence supports something narrower: a very good lossy codec for neural networks, with a differentiable interior you can optimise inside. Encoding is reading. Decoding is writing. Neither is invention.</p>
+  <p class="para">The second limit is arithmetic. A latent step costs the equivalent of several Adam steps, and the multiplier grows with size: about 4–6 at 200M, 10–15 at 1B, 40 at 3B. The 2.8× saves optimiser iterations. A 3B model paying forty Adam-steps' worth of compute per latent step is not obviously winning a race, and the method is cheapest where scaling is least needed.</p>
+  <p class="para">The third is the window. At 524,288 weights per pass, a <a href="https://en.wikipedia.org/wiki/Llama_3" target="_blank" rel="noopener">Llama-3.2-1B</a> needs thousands of windows; a ResNet-50 is closer to 100,000 tokens. The decoder never sees the whole object at once. A commenter on the release thread put the objection bluntly: the system <i>“can only encode a half million parameters at a time, which is less than 1% of the parameters in a single MLP weight matrix from an 8B parameter LLM.”</i> Too harsh about what the latent demonstrably does. Not too harsh about the ambition.</p>
+  <p class="para">Two smaller caveats. The corpus is curated, not random: top-scored models balanced across four domains, which flatters the latent a little compared with a true scrape of Hugging Face. And the licence has a seam — the repository is MIT, the model cards carry their own terms, the weights collection is listed as “Other”. Check before building anything commercial on it.</p>
+  <p class="para">The “first” needs the same care. Weight-space learning has a lineage: hypernetworks, neural functionals, <a href="https://arxiv.org/abs/2406.09997" target="_blank" rel="noopener">SANE</a> and HuggingSANE, diffusion over weights. Theta is first at 50,000 models and billions of parameters, on a general zoo rather than a vision benchmark. “First at this scale” holds. “First” alone is a marketing word.</p>
+
+  <!-- SECTION 05 -->
+  <div class="section-h"><span class="section-no">05</span><h2>Why the direction still matters</h2></div>
+  <p class="para">Set Theta beside the rest of December's weight-space work and a lane appears. In the same week, a separate team published <a href="https://kohsukeide.github.io/blog/posts/weight-edit-files" target="_blank" rel="noopener">rotation edits</a>: a fix made inside Qwen3.5-0.8B, moved into Qwen3.5-2B by rotating the change in hidden states and solving for the weight update, with <b>zero gradient steps</b>. MATH-500 went from 67.7% to 86.9%. The same trick carried an RL update from a 0.5B model into a 32B one, <b>64× larger</b>, lifting it 68.0% to 75.6%, and moved an implanted rule into five of seven models from other families, across different tokenizers.</p>
+  <p class="para">None of that needs Theta. Together they argue what its release only gestures at: the parameter file is becoming an interface. If an edit can travel between sizes, post-training stops being checkpoint-local. A cheap experiment on a small model gets promoted to the expensive one instead of rerun, and accumulated fixes survive the next base model. That is smaller than recursive self-improvement and far more useful.</p>
+  <p class="para">The data story is the other half. Text is finite, and the labs have spent two years arguing about when it runs out. Checkpoints are not: 3.2 million on Hugging Face in December, with every training run adding more. If weights can be training data, the supply grows with the number of people training. Someone in the thread joked about Theta 2 being trained on a corpus that includes Theta; a reply called it, correctly, bootstrapping.</p>
+  <p class="para">What would move this from promising to proven? A sampling experiment — draw a latent from the prior, decode it, show the network trains without an encoder having seen anything first. A window large enough to hold a real model in one pass. A speed-up measured in GPU-hours against a well-tuned baseline, not optimiser steps.</p>
+  <p class="para">Until then, the accurate sentence is this: Theta is the first model that learned to read neural networks as data, and it reads them well enough to rebuild a ResNet-50 at 67% of its original accuracy from 128 numbers. A genuinely new capability. Not yet a new way to make AI, and the distance between those two sentences is exactly the size of the thing worth watching.</p>
+
+  <p class="para" style="opacity:.6;font-size:13px;line-height:1.8;">Facts in this piece were compiled from the <a href="https://weightspacelabs.ai/theta" target="_blank" rel="noopener">Theta release post</a> by Boris Knyazev, Urban Lutz, Damian Falk and colleagues at Weight Space Labs and the University of St. Gallen (December 8, 2026), the project's <a href="https://github.com/weightspacelabs/theta" target="_blank" rel="noopener">GitHub repository and README</a>, the model collection on Hugging Face, the Hacker News discussion thread, an independent critical analysis that re-derived the step-cost and baseline figures, and the December 2026 rotation-edit write-up. Benchmark figures, training details and the “practically obsolete” quotation are as reported by the authors; the tuned-Adam baseline and the per-step cost multipliers come from outside analysis. This is news analysis by an independent publication, not investment advice, not career advice, and not AI advice.</p>
+
+  <!-- SOURCES -->
+  <div class="sources">
+    <h3>Sources</h3>
+    <ol>
+      <li><a href="https://weightspacelabs.ai/theta" target="_blank" rel="noopener">Weight Space Labs — Introducing Theta: the first foundation model of neural networks (Dec 8, 2026)</a></li>
+      <li><a href="https://github.com/weightspacelabs/theta" target="_blank" rel="noopener">GitHub — weightspacelabs/theta: code, README, notebooks, result tables</a></li>
+      <li><a href="https://huggingface.co/collections/weightspacelabs/theta" target="_blank" rel="noopener">Hugging Face — Theta model collection (200M, 1B, 3B) and licence terms</a></li>
+      <li><a href="https://huggingface.co/datasets/weightspacelabs/theta-embeddings" target="_blank" rel="noopener">Hugging Face — 50,000 Theta model embeddings used for the nearest-neighbour result</a></li>
+      <li><a href="https://news.ycombinator.com/item?id=50823377" target="_blank" rel="noopener">Hacker News — “Theta: a foundation model trained on neural network weights directly” (570 points)</a></li>
+      <li><a href="https://ai.satyajit.si/articles/theta-weight-space" target="_blank" rel="noopener">Satyajit — “Theta: what it reads, what it writes, and what the blog actually tests” (Dec 9, 2026)</a></li>
+      <li><a href="https://ai-tldr.dev/releases/weightspacelabs-theta/" target="_blank" rel="noopener">AI/TLDR — release summary with corroborating figures (Dec 8, 2026)</a></li>
+      <li><a href="https://kohsukeide.github.io/blog/posts/weight-edit-files" target="_blank" rel="noopener">Kohsuke Ide et al. — “You Can Move Weight Edits from a Tiny LLM to Models up to 64× Bigger” (Dec 2026)</a></li>
+      <li><a href="https://arxiv.org/abs/2406.09997" target="_blank" rel="noopener">Schürholt et al. — SANE: hypernetworks for model zoos (ICML 2024)</a></li>
+      <li><a href="https://arxiv.org/abs/2603.10090" target="_blank" rel="noopener">Han et al. — A Survey of Weight Space Learning (2026)</a></li>
+    </ol>
+  </div>
+
+  <!-- END CARD -->
+  <div class="endcard">
+    <h3 class="endcard-h">One story a day,<br>explained properly.</h3>
+    <p class="endcard-sub">New TIMPS deep dives land regularly, paired with the five-signal PostCard every morning. Free forever.</p>
+    <div class="btns">
+      <a href="../index.html#subscribe" class="btn-chunky">Subscribe free</a>
+      <a href="article-cellgemma.html" class="btn-chunky outline">&larr; Prev: CellGemma predicts how cells react to medicine</a>
+      <a href="../articles.html" class="btn-chunky lime">Browse all deep dives &rarr;</a>
+    </div>
+  </div>
+</article>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">TIMPS PostCards</div>
+  <div class="footer-center">
+    Five signals from the AI landscape, every day.<br>
+    Plus long-form deep dives. Hyderabad, India · Est. 2026
+  </div>
+  <div class="footer-right">
+    <a href="../index.html">Home</a><br>
+    <a href="../archive.html">Posts</a><br>
+    <a href="../articles.html">Articles</a><br>
+    &copy; 2026 TIMPS
+  </div>
+</footer>
+
+</body>
+</html>

@@ -6,7 +6,7 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 181 daily issues + 19 deep dives · regenerated 2026-12-10**
+**Coverage: 181 daily issues + 20 deep dives · regenerated 2026-12-10**
 
 ---
 
@@ -5258,6 +5258,11 @@
 ---
 
 ## Deep Dive Articles — already covered
+
+- **№ 20 — A 3B model was trained on the weights of 50,000 other neural networks. It reads models the way GPT reads text.** (`articles/article-theta-weights.html`)
+  - Deep Dive № 020 · Weight Space Labs · Research
+  - _Theta squeezes a network into 128 numbers and unpacks 128 numbers back into a working model. A ResNet-50 survives the round trip at 67.4% of its original accuracy, and a network trained inside its latent space converges in about half the steps of a tuned Adam baseline. It is the first foundation model whose training data is other models — and the release is honest enough to show exactly where that stops._
+  - Sandeep Thummala · 19 min read · Dec 10, 2026
 
 - **№ 19 — Google DeepMind designed a new model that predicts how human cells react to medicine. They ran cancer experiments and found a therapy for a resistant tumour.** (`articles/article-cellgemma.html`)
   - Deep Dive № 019 · Google DeepMind · Biology
