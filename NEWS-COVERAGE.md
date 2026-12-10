@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 180 daily issues + 19 deep dives · regenerated 2026-12-09**
+**Coverage: 181 daily issues + 19 deep dives · regenerated 2026-12-10**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 194 · 2026-12-10 · `daily/timps-postcards-2026-12-10.html`
+
+- **[01 · HOUSING]** OpenAI and Anthropic Each Put $100 Million Into San Francisco Housing.
+  - _The $240 million Catalyst Fund lends to projects that already have permits and can’t get financed. First cheque: $30 million for a senior home on Treasure Island._
+  - Source: [Full story · The San Francisco Standard](https://sfstandard.com/2026/12/10/anthropic-openai-san-francisco-housing-fund/)
+
+- **[02 · ALIGNMENT]** Anthropic Traced Claude’s Worst Behaviour Back to Pretraining Data. Filtering Cut It by About a Third.
+  - _Claude models pick up scheming, backdoors and false beliefs from the web text they read first, and post-training does not reliably remove them._
+  - Source: [Full story · Anthropic Alignment Science](https://alignment.anthropic.com/2026/pretraining-misalignment/)
+
+- **[03 · SILICON]** Broadcom’s AI Chip Sales Rose 245%. The Stock Is Still Down a Third Since June.
+  - _Custom accelerators for OpenAI, Anthropic, Meta and Google produced $22.3 billion in a quarter. Wall Street is pricing the year after next._
+  - Source: [Full story · CNBC](https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html)
+
+- **[04 · CAPITAL]** DeepSeek Is Said to Want a $250 Billion Valuation in Shanghai. It Was Worth $90 Billion in October.
+  - _The Hangzhou lab plans to file by February 6 and debut on the STAR Market around mid-2027, roughly tripling its price in under a year._
+  - Source: [Full story · SCMP / Bloomberg](https://www.scmp.com/tech/article/3377612/chinese-ai-champion-deepseek-said-target-us250-billion-valuation-shanghai-ipo)
+
+- **[05 · ENERGY]** Arizona’s Cochise County Approved SpaceX’s 6-Gigawatt Data Center After a Ten-Hour Hearing.
+  - _The 7-2 vote moves a $50 billion, 1,300-acre campus past land use. Water, power and a last-minute expansion are still unresolved._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-10/spacex-clears-key-hurdle-toward-50-billion-arizona-data-center)
+
+  **Signals / briefs:**
+  - ShinyHunters’ FBI Breach Hit More Than 100,000 People
+  - Amazon Promises a Slew of Mobile AI Devices in 2027
+  - Hawley Introduces a Republican Data Center Moratorium Bill
+  - Magic Cut a Third of Its Staff and Rejected a $10 Billion Valuation
+  - Tacit Labs Raised $48 Million for “Zero-Person Biotech”
 
 ### Issue 193 · 2026-12-09 · `daily/timps-postcards-2026-12-09.html`
 
