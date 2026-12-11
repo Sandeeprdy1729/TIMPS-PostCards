@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 181 daily issues + 20 deep dives · regenerated 2026-12-10**
+**Coverage: 182 daily issues + 20 deep dives · regenerated 2026-12-11**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 195 · 2026-12-11 · `daily/timps-postcards-2026-12-11.html`
+
+- **[01 · SPACE]** BepiColombo Split in Two at Mercury and Became the First Two-Orbiter Mission There
+  - _On December 10, ESA’s MPO and JAXA’s Mio separated after an eight-year journey. The science phase waits until April 2027, but the hardest choreography is done._
+  - Source: [Full story · EarthSky / ESA](https://earthsky.org/space/bepicolombo-mission-mercury/)
+
+- **[02 · GEOPOLITICS]** India Is Pairing LAC Roads With Drones, Power and Border Villages
+  - _ICBR-III pushes 26 roads along the Arunachal frontier while VVP-II, ITBP bridges and unmanned systems try to make the border habitable and harder to surprise._
+  - Source: [Context · PIB and defence briefings](https://www.pib.gov.in/)
+
+- **[03 · ENERGY]** Coal India Won an ₹8,000 Crore Solar-and-Battery Project in Rajasthan
+  - _A 975 MW solar plant paired with 2,540 MWh of storage at Pugal gives the coal major a dispatchable renewable asset, not just panels in the desert._
+  - Source: [Full story · CNBC TV18](https://www.cnbctv18.com/energy/coal-india-wins-rs-8000-crore-solar-plus-storage-project-in-rajasthan-20051671.htm)
+
+- **[04 · CYBERSECURITY]** CISA Added Four Actively Exploited Bugs and Put Federal Agencies on the Clock
+  - _PAN-OS, Windows, TeamCity and Fortinet flaws went into the KEV catalog on December 10. The message to defenders is simple: assume scanning, then patch._
+  - Source: [Full story · CISA](https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog)
+
+- **[05 · ROBOTICS]** Humanoid Robot Shipments Passed 38,000 in 2026, Led by Service Jobs
+  - _Counterpoint says Q3 alone crossed 16,000 units. The surprise is where they went: theme parks, shops and transit hubs, not just factory lines._
+  - Source: [Full story · Counterpoint Research](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service)
+
+  **Signals / briefs:**
+  - A Planet That May Stop Transiting
+  - Google Puts a Quantum System on MIT’s Campus
+  - Today’s BESS Deadline in Bihar
+  - Faster 3D Brain Wiring Maps
+  - IIS and Exchange Flaws Stay Hot
 
 ### Issue 194 · 2026-12-10 · `daily/timps-postcards-2026-12-10.html`
 

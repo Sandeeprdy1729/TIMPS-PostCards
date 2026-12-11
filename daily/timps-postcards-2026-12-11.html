@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS PostCards — Issue 195</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --cream:  #EEECE2;
+    --forest: #3D3929;
+    --terra:  #DA7756;
+    --terra-d:#BD5D3A;
+    --black:  #111111;
+    --card-bg:#F0ECE0;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', 'Playfair Display', Georgia, serif;
+  }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(61,57,41,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: rgba(238,236,226,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(61,57,41,.12);
+    background-image:
+      linear-gradient(rgba(61,57,41,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: .65;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    background: var(--terra);
+    border: 2.5px solid #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--terra-d); transform: translateY(-1px); }
+
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .cover-card { background: var(--card-bg); border-radius: 20px 20px 4px 4px; padding: 56px 48px 48px; text-align: center; position: relative; overflow: hidden; border: 1.5px solid rgba(61,57,41,.12); margin-bottom: 3px; }
+  .cover-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--terra) 0%, var(--terra-d) 60%, #E0A88A 100%); }
+  .cover-eyebrow { font-family: var(--mono); font-size:10px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover-eyebrow::before,.cover-eyebrow::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .15; max-width:60px; }
+  .cover-title { font-family: var(--serif); font-size:58px; font-weight:900; line-height:1; letter-spacing:-1px; color: var(--forest); margin-bottom:8px; }
+  .cover-sub { font-family: var(--serif); font-size:13px; font-style:italic; color: var(--forest); opacity: .55; margin-bottom:28px; }
+  .cover-divider { width:48px; height:2px; background: var(--terra); margin:0 auto 24px; border-radius:2px; }
+  .cover-meta { display:flex; justify-content:center; gap:32px; font-family: var(--mono); font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .45; }
+  .cover-badge { display:inline-flex; align-items:center; gap:6px; background: var(--terra); color: #fff; border-radius:20px; padding:6px 18px; font-family: var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:28px; }
+  .top5-pill { display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap; }
+  .pill { background: var(--forest); color: var(--cream); border-radius:100px; padding:4px 14px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .pill.light { background:transparent; color: var(--forest); border:1px solid rgba(61,57,41,.2); }
+
+  .section-label { display:flex; align-items:center; gap:12px; padding:10px 0 8px; font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .35; }
+  .section-label::before,.section-label::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .1; }
+
+  .story-card { border-radius:4px; border:1.5px solid rgba(61,57,41,.10); padding:36px 40px; margin-bottom:3px; position:relative; overflow:hidden; }
+  .story-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+
+  .card-sky      { background:#D6E8F0; } .card-sky::before      { background: #7AAFC0; }
+  .card-cream    { background: var(--card-bg); } .card-cream::before    { background: var(--terra); }
+  .card-blush    { background:#F5DDD0; } .card-blush::before    { background: #E0A88A; }
+  .card-lavender { background:#EAE6F5; } .card-lavender::before { background: #C8BEE8; }
+  .card-sage     { background:#D6E4D6; } .card-sage::before     { background: #8BAF8B; }
+
+  .page-chip { position:absolute; top:14px; right:16px; font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color: var(--forest); opacity: .3; }
+  .card-routine { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:8px; }
+  .card-headline { font-family: var(--serif); font-size:28px; font-weight:900; line-height:1.15; color: var(--forest); margin-bottom:10px; }
+  .card-headline.lg { font-size:34px; }
+  .card-headline.sm { font-size:22px; }
+  .card-deck { font-family: var(--serif); font-style:italic; font-size:14px; line-height:1.55; color: var(--forest); opacity: .55; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(61,57,41,.12); }
+  .card-body { font-family: 'Lora', Georgia, serif; font-size:14px; line-height:1.7; color: var(--forest); }
+  .card-body p { margin-bottom:11px; }
+  .drop::first-letter { font-family: var(--serif); font-size:52px; font-weight:900; float:left; line-height:.78; margin:5px 6px 0 0; color: var(--terra); }
+  .clearfix::after { content:''; display:table; clear:both; }
+
+  .hl-terra { background: var(--terra); color: var(--forest); padding:0 4px; border-radius:2px; }
+  .hl-ink  { background: var(--forest); color: var(--cream); padding:0 4px; border-radius:2px; }
+  .hl-sage { background: #8BAF8B; color: #fff; padding:0 4px; border-radius:2px; }
+  .hl-lav  { background: #C8BEE8; color: var(--forest); padding:0 4px; border-radius:2px; }
+
+  .stat-box { float:right; margin:0 0 16px 24px; background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:16px 20px; text-align:center; min-width:120px; }
+  .stat-big { font-family: var(--serif); font-size:44px; font-weight:900; line-height:1; color: var(--forest); display:block; }
+  .stat-label { font-family: var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .5; display:block; margin-top:4px; }
+
+  .img-frame { border:2px solid rgba(61,57,41,0.18); border-radius:12px; overflow:hidden; margin:16px 0; background: var(--card-bg); }
+  .img-frame img { width:100%; display:block; max-height:240px; object-fit:cover; border-bottom:1px solid rgba(61,57,41,.12); }
+  .img-caption { padding:8px 12px; font-family: var(--mono); font-size:10.5px; color: var(--forest); opacity: .6; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .img-caption a { font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; white-space:nowrap; font-style:normal; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; }
+  .img-caption a:hover { opacity: 1; }
+  .img-frame.float-right { float:right; width:220px; margin:0 0 16px 24px; }
+  .img-frame.float-right img { max-height:140px; }
+
+  .source-link { display:inline-flex; align-items:center; gap:5px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:12px; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; transition: opacity .15s; }
+  .source-link:hover { opacity: 1; }
+  .source-link::after { content:'↗'; font-size:9px; }
+
+  .signals-grid { display:flex; flex-direction:column; gap:14px; }
+  .signal-row { display:flex; align-items:flex-start; gap:14px; }
+  .signal-num { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:13px; font-weight:900; flex-shrink:0; color:#fff; }
+  .signal-num.n1{background: var(--terra); color: var(--forest);} .signal-num.n2{background: var(--forest);} .signal-num.n3{background:#7AAFC0;} .signal-num.n4{background: var(--terra-d); color: var(--forest);} .signal-num.n5{background: var(--black);}
+  .signal-title { font-family: var(--serif); font-size:14px; font-weight:700; color: var(--forest); margin-bottom:2px; }
+  .signal-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:12px; line-height:1.65; color: var(--forest); opacity: .6; }
+  .signal-link { display:inline-block; font-family: var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:4px; border-bottom:1px solid rgba(61,57,41,.25); padding-bottom:1px; transition: opacity .15s; }
+  .signal-link:hover { opacity: 1; }
+
+  .themes-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .theme-item { padding:10px 14px; border-radius:8px; font-family: var(--serif); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-align:center; border:1.5px solid rgba(61,57,41,.12); background: var(--cream); }
+
+  .tool-week { background: var(--forest); color: var(--cream); border-radius:12px; padding:18px 20px; text-align:center; margin-top:14px; }
+  .tool-week-eyebrow { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity: .55; margin-bottom:6px; }
+  .tool-week-name { font-family: var(--serif); font-size:22px; font-weight:900; margin-bottom:4px; }
+  .tool-week-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:11.5px; opacity: .7; font-style:italic; }
+
+  .output-card { background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:18px 20px; margin-top:14px; }
+  .output-title { font-family: var(--serif); font-size:18px; font-weight:700; margin-bottom:8px; color: var(--forest); }
+  .tp-list { list-style:none; padding:0; margin:0; }
+  .tp-list li { padding:5px 0; font-family: 'Lora', Georgia, serif; font-size:12px; color: var(--forest); border-bottom:1px solid rgba(61,57,41,.07); display:flex; align-items:flex-start; gap:7px; }
+  .tp-list li::before { content:'·'; color: var(--terra); font-size:14px; line-height:1.2; flex-shrink:0; }
+  .tp-list li a { color: var(--forest); opacity: .8; text-decoration:none; }
+  .tp-list li a:hover { opacity: 1; }
+
+  .sources-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .sources-grid a { font-family: var(--mono); font-size:11px; color: var(--forest); opacity: .55; text-decoration:none; border-bottom:1px solid rgba(61,57,41,.15); padding-bottom:1px; transition: opacity .15s; }
+  .sources-grid a:hover { opacity: 1; }
+
+  .footer {
+    background: var(--black);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-radius: 4px 4px 20px 20px;
+    margin-top: 3px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-mark { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .footer-mark img { width: 24px; height: 24px; object-fit: contain; }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; font-weight: 400; color: #fff; }
+  .footer-center { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); text-align: center; line-height: 1.6; }
+  .footer-right { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); text-align: right; line-height: 2; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  .page-layout { display: flex; align-items: flex-start; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .toc-sidebar { position: sticky; top: 80px; width: 170px; flex-shrink: 0; padding: 48px 0 0 0; }
+  .toc-nav { display: flex; flex-direction: column; gap: 0; }
+  .toc-link { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #000; opacity: .45; text-decoration: none; padding: 7px 12px; border-left: 2px solid transparent; transition: opacity .15s, border-color .15s; line-height: 1.3; }
+  .toc-link:hover { opacity: .85; }
+  .toc-link.active { opacity: 1; border-left-color: var(--terra); }
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) {
+    .toc-sidebar { display: none; }
+    .page-layout { max-width: 760px; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 20px 14px 60px; }
+    .cover-card { padding: 40px 24px; }
+    .story-card { padding: 28px 20px; }
+    .footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .footer-center, .footer-right { text-align: left; }
+    .stat-box { float: none; margin: 0 0 16px 0; }
+    .img-frame.float-right { float: none; width: 100%; margin: 0 0 16px 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .cover-title { font-size: 40px; }
+    .card-headline.lg { font-size: 28px; }
+    .card-headline { font-size: 24px; }
+  }
+</style>
+
+</head>
+
+
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="timps-postcards-2026-12-11.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+<div class="page-layout">
+  <aside class="toc-sidebar">
+    <nav class="toc-nav">
+      <a href="#lead" class="toc-link">Two Orbits at Mercury</a>
+      <a href="#models" class="toc-link">The Frontier Buildout</a>
+      <a href="#chips" class="toc-link">Coal India&rsquo;s Storage Bet</a>
+      <a href="#tax" class="toc-link">The KEV Clock</a>
+      <a href="#infra" class="toc-link">The 38,000 Robots</a>
+      <a href="#signals" class="toc-link">Signals</a>
+      <a href="#themes" class="toc-link">Themes</a>
+      <a href="#tool" class="toc-link">Watch</a>
+      <a href="#sources" class="toc-link">Sources</a>
+    </nav>
+  </aside>
+
+  <div class="wrapper">
+
+  <div id="intro" class="cover-card section-anchor">
+    <div class="cover-eyebrow">Est. 2026 &middot; Hyderabad</div>
+    <div class="cover-title">TIMPS<br>PostCards</div>
+    <div class="cover-sub">AI Intelligence Digest &middot; Your Daily Signal from the Machine Frontier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Issue 195</span>
+      <span>December 11, 2026</span>
+      <span>No. 222</span>
+    </div>
+    <div class="cover-badge">&#11041; 195 Issues &mdash; Built with the TIMPS Ecosystem</div>
+    <div class="top5-pill">
+      <span class="pill">5 Top Signals</span>
+      <span class="pill light">Two Orbits at Mercury</span>
+      <span class="pill light">The Frontier Buildout</span>
+      <span class="pill light">Coal India&rsquo;s Storage Bet</span>
+      <span class="pill light">The KEV Clock</span>
+      <span class="pill light">The 38,000 Robots</span>
+    </div>
+  </div>
+
+  <div id="lead" class="story-card card-sky section-anchor">
+    <div class="page-chip">01 &middot; SPACE</div>
+    <div class="card-routine">Exploration &middot; Two Orbits at Mercury</div>
+    <h2 class="card-headline lg">BepiColombo Split in Two at Mercury and Became the First Two-Orbiter Mission There</h2>
+    <div class="card-deck">On December 10, ESA&rsquo;s MPO and JAXA&rsquo;s Mio separated after an eight-year journey. The science phase waits until April 2027, but the hardest choreography is done.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">2</span>
+        <span class="stat-label">spacecraft now orbiting Mercury together for the first time</span>
+      </div>
+      <p class="drop"><b>The joint ESA/JAXA BepiColombo mission separated into two independent orbiters at Mercury on 10 December 2026</b>, making it the first mission to orbit the innermost planet with two spacecraft at once. ESA&rsquo;s Mercury Planetary Orbiter (MPO) and JAXA&rsquo;s Mercury Magnetospheric Orbiter (Mio) parted after travelling as a stacked spacecraft for eight years.</p>
+      <p>The timing was tight by design. Engineers at ESA&rsquo;s European Space Operations Centre in Darmstadt began round-the-clock operations at <b>03:47 CET on 9 December</b>. A go/no-go decision was set for <b>21:17 CET</b>; if approved, the two spacecraft would execute pre-loaded commands and separate about two and a half hours later. ESA expected confirmation after <b>10:00 CET on 10 December</b>.</p>
+      <p>Each orbiter has a different job. Mio is a spin-stabilised probe built to study Mercury&rsquo;s magnetic field and surrounding plasma environment; it checked in with JAXA&rsquo;s Usuda Deep Space Center and began generating power from its octagonal solar arrays. MPO reconfigured and checked in via ESA&rsquo;s New Norcia station. It is due to shed Mio&rsquo;s sunshield, MOSIF, on <b>16 December</b> before both spacecraft settle into their science orbits.</p>
+      <p><span class="hl-terra">Mercury is hard to reach because getting there means slowing down near the Sun. BepiColombo&rsquo;s answer was patience: flybys, a weak-stability capture, and now a careful split. The milestone is less a headline than a handover from navigation to science.</span></p>
+      <p>The mission arrived in stages. The Mercury Transfer Module separated on <b>3 September 2026</b>, and the remaining stack entered Mercury orbit on <b>21 November 2026</b>, only the second mission ever to orbit the planet after NASA&rsquo;s MESSENGER. The full science phase is set to begin in <b>April 2027</b>, when MPO and Mio will study Mercury&rsquo;s surface, interior, magnetic field and exosphere from complementary orbits.</p>
+      <p>Caveats. The separation sequence depended on post-separation health checks and pre-loaded commands executed far from Earth. Public confirmation comes from mission-control timelines and agency updates, not from science data. The most valuable results &mdash; what Mercury is made of and how its magnetosphere behaves &mdash; will arrive only after commissioning and the 2027 science campaign.</p>
+    </div>
+    <a class="source-link" href="https://earthsky.org/space/bepicolombo-mission-mercury/" target="_blank">Full story &middot; EarthSky / ESA</a>
+  </div>
+
+  <div id="models" class="story-card card-cream section-anchor">
+    <div class="page-chip">02 &middot; GEOPOLITICS</div>
+    <div class="card-routine">Border Infrastructure &middot; The Frontier Buildout</div>
+    <h2 class="card-headline">India Is Pairing LAC Roads With Drones, Power and Border Villages</h2>
+    <div class="card-deck">ICBR-III pushes 26 roads along the Arunachal frontier while VVP-II, ITBP bridges and unmanned systems try to make the border habitable and harder to surprise.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">26</span>
+        <span class="stat-label">roads planned under ICBR-III along the Arunachal Pradesh LAC</span>
+      </div>
+      <p class="drop"><b>India&rsquo;s border posture along the Line of Actual Control is shifting from roads alone to a layered buildout</b>: forward roads, bridges, inhabited villages, and faster unmanned systems. The latest phase, ICBR-III, advances <b>26 roads</b> along the Arunachal Pradesh LAC, after earlier phases that covered 27 roads over 608 km and 32 roads over 683 km.</p>
+      <p>The physical layer is slow but durable. Roads and tunnels move troops, fuel and artillery, but they are exposed to landslides, weather and long construction timelines in high terrain. That is why the programme is being paired with Indo-Tibetan Border Police bridge sanctions and Vibrant Villages Programme Phase II, which aims to keep frontier habitations supplied with telecom, power and basic services.</p>
+      <p>The operational layer is moving faster. Defence planners are leaning on drone swarms, loitering munitions, electronic warfare and robotic ground systems to fill gaps where heavy rail or all-weather roads will take years. Late-2026 defence showcases have put uncrewed air, naval and ground platforms on the same menu as traditional border hardware.</p>
+      <p><span class="hl-terra">A road changes what an army can move. A lived-in village changes what a state can hold. The new border formula is to make the frontier reachable, powered and watched &mdash; not just mapped.</span></p>
+      <p>The strategic logic is deterrence by presence. A populated, connected border village is harder to treat as empty ground; a drone or sensor network can buy warning time when terrain blocks line-of-sight. The trade-off is that every layer adds maintenance: roads wash out, batteries freeze, and autonomous systems need secure links and operators.</p>
+      <p>Caveats. Project counts and phases come from defence and infrastructure briefings and can slip with terrain, contracting and weather. Autonomous systems are being showcased and procured, but field reliability in high-altitude conditions is the real test. This is a capability trajectory, not a completed deployment map.</p>
+    </div>
+    <a class="source-link" href="https://www.pib.gov.in/" target="_blank">Context &middot; PIB and defence briefings</a>
+  </div>
+
+  <div id="chips" class="story-card card-sage section-anchor">
+    <div class="page-chip">03 &middot; ENERGY</div>
+    <div class="card-routine">Storage &middot; Coal India&rsquo;s Storage Bet</div>
+    <h2 class="card-headline">Coal India Won an &#8377;8,000 Crore Solar-and-Battery Project in Rajasthan</h2>
+    <div class="card-deck">A 975 MW solar plant paired with 2,540 MWh of storage at Pugal gives the coal major a dispatchable renewable asset, not just panels in the desert.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">2,540</span>
+        <span class="stat-label">MWh of battery storage paired with 975 MW of solar at Pugal</span>
+      </div>
+      <p class="drop"><b>Coal India Limited received a Letter of Award on 9 December 2026</b> for a 975 MW solar photovoltaic project with 2,540 MWh of battery energy storage at Pugal Solar Park in Bikaner, Rajasthan. The state-owned miner estimated the project cost at about <b>&#8377;8,000 crore</b> in its regulatory filing.</p>
+      <p>The award is split into two lots. Lot-1 covers <b>750 MW of solar with 1,980 MWh</b> of storage at a tariff of <b>&#8377;3.54/kWh</b>. Lot-2 covers <b>225 MW with 560 MWh</b> at <b>&#8377;3.42/kWh</b>. The execution period is <b>24 months</b> from the signing of the power purchase agreement, after which Coal India must provide securities under the award terms.</p>
+      <p>The important word is battery. Solar alone sells when the sun shines; a 2,540 MWh BESS turns part of that output into dispatchable capacity that can be scheduled into evening demand. For Coal India, it is also a visible non-coal revenue asset at a time when buyers and investors want proof of diversification.</p>
+      <p><span class="hl-sage">The coal company is not just buying green bragging rights. It is buying a plant that can promise power after sunset &mdash; the one thing plain solar cannot do on its own.</span></p>
+      <p>The award lands in a busy storage week. December 11 is the bid deadline for Bihar&rsquo;s BSPGCL 125 MW / 500 MWh four-hour standalone BESS tender at Kajra, following RUMSL, TGREDCO, UPRVUNL and Petronet MHB tenders earlier in December. The pattern is clear: states are procuring storage as grid equipment, not as a pilot.</p>
+      <p>Caveats. A Letter of Award is not a commissioned plant; Coal India still has to sign the PPA/ISA, finance, build and connect the project. The &#8377;8,000 crore figure is an estimate from the filing, and execution risk sits in land, evacuation, supply chains and battery delivery timelines.</p>
+    </div>
+    <a class="source-link" href="https://www.cnbctv18.com/energy/coal-india-wins-rs-8000-crore-solar-plus-storage-project-in-rajasthan-20051671.htm" target="_blank">Full story &middot; CNBC TV18</a>
+  </div>
+
+  <div id="tax" class="story-card card-blush section-anchor">
+    <div class="page-chip">04 &middot; CYBERSECURITY</div>
+    <div class="card-routine">Vulnerabilities &middot; The KEV Clock</div>
+    <h2 class="card-headline">CISA Added Four Actively Exploited Bugs and Put Federal Agencies on the Clock</h2>
+    <div class="card-deck">PAN-OS, Windows, TeamCity and Fortinet flaws went into the KEV catalog on December 10. The message to defenders is simple: assume scanning, then patch.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">4</span>
+        <span class="stat-label">new actively exploited vulnerabilities added to CISA&rsquo;s KEV catalog on Dec. 10</span>
+      </div>
+      <p class="drop"><b>CISA added four vulnerabilities to its Known Exploited Vulnerabilities catalog on 10 December 2026</b>, citing evidence of active exploitation. The list covers <b>CVE-2026-0342</b> in Palo Alto PAN-OS, <b>CVE-2026-105519</b> in Microsoft Windows, <b>CVE-2026-136858</b> in JetBrains TeamCity, and <b>CVE-2026-147577</b> in Fortinet FortiAnalyzer and FortiManager.</p>
+      <p>The affected products sit in sensitive places. PAN-OS and Fortinet appliances guard network edges; Windows path handling touches a huge endpoint and server footprint; TeamCity sits inside build pipelines where a bypass can become a software-supply-chain problem. KEV inclusion means attackers are already using the flaws, not merely proving them in a lab.</p>
+      <p>CISA&rsquo;s alert tied the additions to Binding Operational Directive 26-04, which requires Federal Civilian Executive Branch agencies to prioritise remediation of KEV-listed, high-risk vulnerabilities on exposed assets. The same logic applies outside government: if an asset is internet-facing and the bug grants meaningful control, it moves to the front of the patch queue.</p>
+      <p><span class="hl-terra">A KEV entry is less a warning than a timestamp. It says the exploit phase has started. The only useful question after that is how quickly the exposed systems can be patched, rotated and checked for compromise.</span></p>
+      <p>The broader December picture is busy. Defenders are also tracking Microsoft Exchange Server CVE-2026-145693, added to KEV on December 7, and December 8 IIS/.NET/HTTP.sys flaws &mdash; CVE-2026-142748 (&ldquo;NemesIIS&rdquo;) and CVE-2026-145705 (&ldquo;iis2bleed&rdquo;) &mdash; alongside CERT-In&rsquo;s early-December vulnerability notes and its December 4 post-quantum cryptography advisory.</p>
+      <p>Caveats. KEV confirms exploitation but does not publish full victim counts or intrusion timelines. Patching closes the known hole; it does not remove an attacker who already used it. Teams need both remediation and compromise assessment, especially on perimeter gateways and CI servers.</p>
+    </div>
+    <a class="source-link" href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank">Full story &middot; CISA</a>
+  </div>
+
+  <div id="infra" class="story-card card-lavender section-anchor">
+    <div class="page-chip">05 &middot; ROBOTICS</div>
+    <div class="card-routine">Humanoids &middot; The 38,000 Robots</div>
+    <h2 class="card-headline">Humanoid Robot Shipments Passed 38,000 in 2026, Led by Service Jobs</h2>
+    <div class="card-deck">Counterpoint says Q3 alone crossed 16,000 units. The surprise is where they went: theme parks, shops and transit hubs, not just factory lines.</div>
+    <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">38k+</span>
+        <span class="stat-label">humanoid robots shipped in the first nine months of 2026</span>
+      </div>
+      <p class="drop"><b>Global humanoid robot shipments exceeded 16,000 units in Q3 2026</b>, lifting cumulative 2026 shipments past 38,000, according to Counterpoint Research. The quarter&rsquo;s growth came less from factory automation and more from service settings where robots face customers &mdash; retail floors, theme parks and public transport venues.</p>
+      <p>The market is concentrated. Agibot led with a <b>28.8%</b> share, followed by Unitree at <b>26.1%</b>, UBTech at <b>19.8%</b>, Booster Robotics at <b>5.3%</b> and Galbot at <b>5.0%</b>. The top five vendors accounted for roughly <b>85%</b> of global shipments. All five are China-based.</p>
+      <p>The mix matters as much as the count. Service deployments can scale in small fleets and create visible demos, but they also expose robots to messy human environments: stairs, crowds, spills, and unpredictable questions. That makes reliability, safe recovery and uptime more important than a viral clip of a backflip or a handshake.</p>
+      <p><span class="hl-lav">Shipping 16,000 robots in a quarter proves the hardware can leave the lab. The next proof is duller: can a buyer keep them working through a long shift without a handler standing nearby?</span></p>
+      <p>Counterpoint had forecast more than 50,000 units for full-year 2026; passing 38,000 through September leaves roughly 12,000 needed in Q4, below Q3&rsquo;s pace. The numbers are also definition-sensitive: other trackers use stricter humanoid criteria and report much smaller totals.</p>
+      <p>Caveats. Shipment counts are vendor- and analyst-defined and can include small research fleets. A shipped unit is not the same as a robot doing paid work every day. The commercial test is sustained return on investment, not quarterly volume.</p>
+    </div>
+    <a class="source-link" href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service" target="_blank">Full story &middot; Counterpoint Research</a>
+  </div>
+
+  <div id="signals" class="story-card card-cream section-anchor">
+    <div class="page-chip">06 &middot; SIGNALS</div>
+    <div class="card-routine">5 Key Signals</div>
+    <h2 class="card-headline sm">What Else Moved on the Frontier</h2>
+    <div class="card-deck" style="border-bottom:none;padding-bottom:0;margin-bottom:16px;">Briefs worth an afternoon of reading.</div>
+    <div class="signals-grid">
+      <div class="signal-row">
+        <div class="signal-num n1">1</div>
+        <div>
+          <div class="signal-title">A Planet That May Stop Transiting</div>
+          <div class="signal-desc">Astronomers reported <b>TOI-2535 b</b>, a &ldquo;disappearing&rdquo; hot Jupiter whose orbit is being tilted by a hidden neighbor; it may stop crossing its star from Earth&rsquo;s view for <b>30&ndash;50 years</b>.</div>
+          <a class="signal-link" href="https://iopscience.iop.org/journal/2041-8205" target="_blank">Astrophysical Journal Letters &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n2">2</div>
+        <div>
+          <div class="signal-title">Google Puts a Quantum System on MIT&rsquo;s Campus</div>
+          <div class="signal-desc">Google Quantum AI signed a multi-year agreement to install a dedicated commercial quantum system at MIT, with installation starting in <b>2027</b> and a focus on error correction.</div>
+          <a class="signal-link" href="https://news.mit.edu/" target="_blank">MIT News &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n3">3</div>
+        <div>
+          <div class="signal-title">Today&rsquo;s BESS Deadline in Bihar</div>
+          <div class="signal-desc">BSPGCL&rsquo;s <b>125 MW / 500 MWh</b> four-hour standalone battery tender at Kajra hits its bid deadline on December 11, one of several Indian storage procurements this week.</div>
+          <a class="signal-link" href="https://www.mercomindia.com/" target="_blank">Mercom India &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n4">4</div>
+        <div>
+          <div class="signal-title">Faster 3D Brain Wiring Maps</div>
+          <div class="signal-desc">A Yale-led team reported in <i>Nature Methods</i> a scalable electron tomography method that needs roughly <b>50&times; fewer images</b> on sections about <b>20&times; thicker</b>, loosening the imaging bottleneck in connectomics.</div>
+          <a class="signal-link" href="https://www.news-medical.net/news/20261208/New-imaging-technique-dramatically-speeds-up-mapping-of-brain-circuits.aspx" target="_blank">News-Medical &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n5">5</div>
+        <div>
+          <div class="signal-title">IIS and Exchange Flaws Stay Hot</div>
+          <div class="signal-desc">Beyond KEV, defenders are tracking Microsoft Exchange CVE-2026-145693 and IIS/HTTP.sys bugs dubbed <b>NemesIIS</b> and <b>iis2bleed</b>, plus fresh CERT-In notes.</div>
+          <a class="signal-link" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA KEV Catalog &#8597;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themes" class="story-card card-lavender section-anchor">
+    <div class="page-chip">07 &middot; CLOSER</div>
+    <div class="card-routine">Top Themes</div>
+    <h2 class="card-headline sm">The Shape of Today&rsquo;s News</h2>
+    <div class="themes-grid" style="margin-top:16px;">
+      <div class="theme-item">Two Orbits at Mercury</div>
+      <div class="theme-item">The Frontier Buildout</div>
+      <div class="theme-item">Coal India&rsquo;s Storage Bet</div>
+      <div class="theme-item">The KEV Clock</div>
+      <div class="theme-item">The 38,000 Robots</div>
+    </div>
+
+    <div id="tool" class="tool-week section-anchor">
+      <div class="tool-week-eyebrow">Mission Watch of the Day</div>
+      <div class="tool-week-name">BepiColombo</div>
+      <div class="tool-week-desc">The separation is the handoff point: MPO and Mio now have to survive solo commissioning, shed MOSIF on schedule, and reach stable science orbits before April 2027. Watch ESA/JAXA health checks, the first independent manoeuvres, and whether both orbiters enter the science phase on time.</div>
+    </div>
+
+    <div id="sources" class="output-card section-anchor">
+      <div class="output-title">Sources Cited</div>
+      <div class="sources-grid">
+        <a href="https://earthsky.org/space/bepicolombo-mission-mercury/" target="_blank">EarthSky &mdash; BepiColombo separation at Mercury</a>
+        <a href="https://www.esa.int/media/about-us/directorates/science/bepicolombo/media-briefing-bepicolombo-s-separation-into-two-orbiters-at-mercury-v2" target="_blank">ESA &mdash; BepiColombo separation briefing</a>
+        <a href="https://mapmytimes.com/articles/bepicolombo-mpo-mio-orbiters-separate-mercury-9-december-2026" target="_blank">MapMyTimes &mdash; ESA separation timeline</a>
+        <a href="https://www.cnbctv18.com/energy/coal-india-wins-rs-8000-crore-solar-plus-storage-project-in-rajasthan-20051671.htm" target="_blank">CNBC TV18 &mdash; Coal India wins &#8377;8,000 crore project</a>
+        <a href="https://news.metal.com/newscontent/QAEPYEL4ARQJUDRMLCBIZ2R3QSJV7CLEZXNJS7Y-smm-news-flash-coal-india-discloses-rajasthan-award-for-975-mw-of-solar-and-254-gwh-of-storage" target="_blank">SMM &mdash; Coal India Rajasthan award details</a>
+        <a href="https://www.kalkine.co.in/article/announcements/coal-india-nsecoalindia-did-it-win-a-975-mw-solar-and-bess-order" target="_blank">Kalkine &mdash; Coal India filing summary</a>
+        <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank">CISA &mdash; four KEV additions on Dec. 10</a>
+        <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA &mdash; Known Exploited Vulnerabilities Catalog</a>
+        <a href="https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-top-16000-units-in-q3-2026-as-service" target="_blank">Counterpoint Research &mdash; humanoid shipments Q3 2026</a>
+        <a href="https://www.agibot.com/news/newsroom/agibot-retains-global-lead-in-humanoid-robot-shi-8ud31f" target="_blank">AGIBOT &mdash; Counterpoint Q3 shipment data</a>
+        <a href="https://iopscience.iop.org/journal/2041-8205" target="_blank">ApJL &mdash; TOI-2535 b disappearing transit report</a>
+        <a href="https://news.mit.edu/" target="_blank">MIT News &mdash; Google Quantum AI on-campus system</a>
+        <a href="https://www.news-medical.net/news/20261208/New-imaging-technique-dramatically-speeds-up-mapping-of-brain-circuits.aspx" target="_blank">News-Medical &mdash; scalable electron tomography</a>
+        <a href="https://www.mercomindia.com/" target="_blank">Mercom India &mdash; storage tenders and deadlines</a>
+        <a href="https://www.pib.gov.in/" target="_blank">PIB &mdash; border infrastructure and VVP context</a>
+        <a href="https://www.techmeme.com/" target="_blank">Techmeme &mdash; December 11 news index</a>
+      </div>
+    </div>
+  </div>
+
+<footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+      <span class="footer-brand">TIMPS PostCards</span>
+    </div>
+    <div class="footer-center">Issue 195 &middot; December 11, 2026<br>Hyderabad, India</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a><br>
+      <a href="../archive.html">Archive</a><br>
+      &copy; 2026 TIMPS
+    </div>
+  </footer>
+
+</div></div>
+
+<!-- Dynamic Island: today's five headlines in a live capsule (installed app) -->
+<script src="../assets/dynamic-island.js" defer></script>
+</body>
+</html>

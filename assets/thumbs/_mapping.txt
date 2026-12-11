@@ -179,3 +179,4 @@
 2026-12-08	192	thumb-2026-12-08.jpg	Bezos Let Nvidia, OpenAI and Amazon Buy Into Blue Origin. It's Worth $140 Billion.	infra
 2026-12-09	193	thumb-2026-12-09.jpg	Rivian Unveiled a Robotaxi Built for Uber. The First 10,000 Hit the Road in 2028.	auto
 2026-12-10	194	thumb-2026-12-10.jpg	OpenAI and Anthropic Each Put $100 Million Into San Francisco Housing.	city
+2026-12-11	195	thumb-2026-12-11.jpg	BepiColombo Split in Two at Mercury and Became the First Two-Orbiter Mission There	globe
