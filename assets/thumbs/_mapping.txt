@@ -181,3 +181,4 @@
 2026-12-10	194	thumb-2026-12-10.jpg	OpenAI and Anthropic Each Put $100 Million Into San Francisco Housing.	city
 2026-12-11	195	thumb-2026-12-11.jpg	BepiColombo Split in Two at Mercury and Became the First Two-Orbiter Mission There	globe
 2026-12-12	196	thumb-2026-12-12.jpg	OpenAI's GPT-6.3 Astra Hears, Watches and Works for a Day. It Still Trails Fable by a Point.	chip
+2026-12-13	197	thumb-2026-12-13.jpg	Two-Thirds of the Data Centres Queued in Texas Have No Customer	infra
