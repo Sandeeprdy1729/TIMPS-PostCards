@@ -6,40 +6,11 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 183 daily issues + 20 deep dives · regenerated 2026-12-12**
+**Coverage: 182 daily issues + 20 deep dives · regenerated 2026-12-11**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
-
-### Issue 196 · 2026-12-12 · `daily/timps-postcards-2026-12-12.html`
-
-- **[01 · MODELS]** OpenAI's GPT-6.3 Astra Hears, Watches and Works for a Day. It Still Trails Fable by a Point.
-  - _The new flagship reads sound and motion as tokens, survives requests that run past 24 hours, and lands one point behind Claude Fable 5.2 at roughly a quarter of the cost per task._
-  - Source: [Full story · OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/)
-
-- **[02 · CYBERSECURITY]** Maryland Declared a State of Emergency Over an AI-Driven Attack on Unemployment Systems
-  - _The BEACON portal went dark, the National Guard was called in, and at least 17 states reported intrusions. The federal government is running a criminal investigation._
-  - Source: [Full story · Office of Governor Wes Moore](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc)
-
-- **[03 · POLICY]** Brazil’s Congress Approved a 5% Tax on Digital Revenue, and It Is Built to Catch Foreign Firms
-  - _CIDE-Digital hits advertising, intermediation and the commercial use of user data above a €750 million global threshold. It takes effect in April 2027, tariffs or no tariffs._
-  - Source: [Full story · EY Global Tax News](https://globaltaxnews.ey.com/news/2026-2637-brazilian-congress-approves-5-percent-digital-services-tax-presidential-sanction-expected)
-
-- **[04 · SILICON]** Volkswagen Will Design Its Own Chips and Put the Work in Dresden
-  - _The Lambda 51° family is a bet that software-defined cars need silicon shaped around the software, not software bent to fit whatever a supplier sells._
-  - Source: [Full story · Volkswagen Group](https://www.volkswagen-group.com/en/press-releases/volkswagen-group-plans-to-develop-tailor-made-chips-for-next-generation-vehicles-with-technology-partners-20911)
-
-- **[05 · MEDIA]** Netflix Won the 2030 and 2034 Men's World Cups, and a Rival Says the Paywall Is the Problem
-  - _The bid lands between $3.75 billion and $4 billion, $700 million above the next offer. Fox, which paid $485 million for 2026, called the outcome a risk to US soccer._
-  - Source: [Full story · New York Post](https://nypost.com/2026/12/11/business/netflix-wins-rights-to-fifa-world-cup-as-rival-says-deal-puts-us-soccer-momentum-in-jeopardy/)
-
-  **Signals / briefs:**
-  - OpenAI Missed Its Own Q4 Numbers
-  - TensorFlow Enters Maintenance Mode
-  - A $320M Bet on Cooling
-  - Banks Get a Stablecoin Pathway
-  - Salesforce Circles an AI-Security Target
 
 ### Issue 195 · 2026-12-11 · `daily/timps-postcards-2026-12-11.html`
 
