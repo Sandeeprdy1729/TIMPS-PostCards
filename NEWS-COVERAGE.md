@@ -6,40 +6,11 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 184 daily issues + 20 deep dives · regenerated 2026-12-13**
+**Coverage: 183 daily issues + 20 deep dives · regenerated 2026-12-12**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
-
-### Issue 197 · 2026-12-13 · `daily/timps-postcards-2026-12-13.html`
-
-- **[01 · INFRASTRUCTURE]** Two-Thirds of the Data Centres Queued in Texas Have No Customer
-  - _ERCOT audited 429 projects asking for 177 GW, nearly double the state’s record peak. Eighteen were ruled ineligible outright, and most of the rest have no signed tenant._
-  - Source: [Full story · Utility Dive / ERCOT](https://www.utilitydive.com/news/most-data-centers-planned-texas-no-end-use-customer-under-contract-ercot/877057/)
-
-- **[02 · CYBERSECURITY]** A Payment Processor Breach Exposed 575,000 Airline Passengers
-  - _Ryanair, Jet2 and Virgin Atlantic all traced the incident to Apexx. Ryanair stopped routing payments through the processor while the investigation runs._
-  - Source: [Full story · AP](https://apnews.com/article/ryanair-jet2-wizz-air-data-breach-f55b74dd4ef656c81f7b755b0c1205fd)
-
-- **[03 · PRIVACY]** Character.AI’s Privacy Watchdog Says Treat Every Unknown-Age User as a Child
-  - _A court filing argues that 190 million accounts cannot be sold in bulk. Users would have to opt in, and chats with therapist and doctor characters would be deleted._
-  - Source: [Full story · PPC Land / court filing](https://ppc.land/ask-first-sell-later-character-ai-ombudsman-wants-opt-in-for-chats/)
-
-- **[04 · CONSUMER]** Apple Is Planning Its Biggest Product Year in 2027, Timed to the iPhone’s Twentieth Birthday
-  - _A record number of iPhone models, an M7 chip family, new glasses and a robot: Gurman’s roadmap puts the heaviest refresh of the decade in one calendar year._
-  - Source: [Full story · Bloomberg / Mark Gurman](https://www.bloomberg.com/news/newsletters/2026-12-13/apple-2027-product-roadmap-iphone-20-glasses-robot-m7-ios-28-multitasking)
-
-- **[05 · NEUROTECH]** Kaon Launched With $265 Million to Turn Brain Activity Into Language
-  - _Andreessen Horowitz and UC Investments backed a startup founded by the UCSF surgeon whose lab first decoded full words from a paralysed patient’s brain signals._
-  - Source: [Full story · Axios / a16z](https://www.axios.com/pro/health-tech-deals/2026/12/09/kaon-debut-265m-brain-mapping)
-
-  **Signals / briefs:**
-  - Azure Storage Took a Dozen Services Down
-  - Anthropic Asked 490,074 People What They Want
-  - Google Paused Work With Mercor
-  - Britain’s Fusion Agency Was Hacked
-  - Opmed Raised $30M for Hospital Forecasting
 
 ### Issue 196 · 2026-12-12 · `daily/timps-postcards-2026-12-12.html`
 
