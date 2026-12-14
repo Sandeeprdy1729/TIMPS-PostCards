@@ -6,40 +6,11 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 185 daily issues + 20 deep dives · regenerated 2026-12-14**
+**Coverage: 184 daily issues + 20 deep dives · regenerated 2026-12-13**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
-
-### Issue 198 · 2026-12-14 · `daily/timps-postcards-2026-12-14.html`
-
-- **[01 · RESEARCH]** OpenAI Published Proofs for a Dozen Open Problems, Including Schanuel’s Conjecture
-  - _The manuscripts came from an internal model that is not publicly released. Lean checked the logic; no mathematician has yet checked the mathematics._
-  - Source: [Full story · Business Insider](https://www.businessinsider.com/openai-math-solutions-list-2026-12)
-
-- **[02 · GEOPOLITICS]** Xi Jinping’s Government Is Warning About an AI Bubble, Starting With America’s
-  - _The president, the premier and the central bank governor have all said a US spending reversal would hit Chinese exports, markets and funding. Beijing also owns a third of the country’s data-centre build._
-  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-13/ai-bust-threat-gets-xi-s-attention-as-china-faces-off-against-us)
-
-- **[03 · SUPPLY CHAIN]** Forensics Found Blackwell Fingerprints in Tencent and Alibaba Models. That Makes Six Chinese Labs.
-  - _The 152-SM signature of GB200 and GB300 hardware showed up in the starting weights. Alibaba’s own logs point at Ulanqab and Shanghai._
-  - Source: [Full story · Unemployment Labs](https://unemploymentlabs.com/checkpoint-forensics-2)
-
-- **[04 · MARKETS]** A 2x SK Hynix Fund Rose 1,300%, Held $17 Billion, Then Lost 80%
-  - _The world’s largest single-stock leveraged product became a dominant trader in the shares it tracked. Asia’s leveraged chip funds erased about $12 billion of retail wealth this year._
-  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/articles/2026-12-13/ai-boom-s-biggest-leveraged-etf-bet-ends-in-crash-and-reckoning)
-
-- **[05 · SILICON]** Samsung Is Weighing $226 Million for Rebellions, at a $3.8 Billion Valuation
-  - _The investment would run through a US subsidiary and lift a five-year-old fabless designer that already builds its inference chips on Samsung’s foundry lines._
-  - Source: [Full story · Yonhap News Agency](https://en.yna.co.kr/view/AEN20261213001800320)
-
-  **Signals / briefs:**
-  - US–China AI Talks Stalled Before They Started
-  - Tetris Slowed the Attack Agents Down
-  - LiteLLM Raised $24.7M at $25M ARR
-  - PC Prices Rose 10.5% in a Year
-  - Amodei: No Model Is Too Dangerous to Ship
 
 ### Issue 197 · 2026-12-13 · `daily/timps-postcards-2026-12-13.html`
 
