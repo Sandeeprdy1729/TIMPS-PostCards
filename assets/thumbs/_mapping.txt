@@ -183,3 +183,4 @@
 2026-12-12	196	thumb-2026-12-12.jpg	OpenAI's GPT-6.3 Astra Hears, Watches and Works for a Day. It Still Trails Fable by a Point.	chip
 2026-12-13	197	thumb-2026-12-13.jpg	Two-Thirds of the Data Centres Queued in Texas Have No Customer	infra
 2026-12-14	198	thumb-2026-12-14.jpg	OpenAI Published Proofs for a Dozen Open Problems, Including Schanuel's Conjecture	research
+2026-12-15	199	thumb-2026-12-15.jpg	OpenAI’s Skydive Lets ChatGPT Drive a Mac by Voice. It Runs 17 Times Faster Than Before.	chip

@@ -6,11 +6,36 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 185 daily issues + 20 deep dives · regenerated 2026-12-14**
+**Coverage: 186 daily issues + 20 deep dives · regenerated 2026-12-15**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 199 · 2026-12-15 · `daily/timps-postcards-2026-12-15.html`
+
+- **[01 · MODELS]** OpenAI’s Skydive Lets ChatGPT Drive a Mac by Voice. It Runs 17 Times Faster Than Before.
+  - _The new ChatGPT desktop mode watches a live video feed of your screen, clicks and types as you talk, and pulls from your existing usage allowance. Pro users get about five hours a week at the default speed._
+
+- **[02 · MARKETS]** Oracle Beat on Revenue and Cloud. The Cash Flow Went the Other Way.
+  - _Fiscal Q2 cloud sales jumped 80% to $14.3 billion and guidance came in above estimates. Free cash flow was negative $24.4 billion, and remaining performance obligations slipped from $664 billion to $638 billion._
+
+- **[03 · INFRASTRUCTURE]** Cloudflare Signed an $8.6 Billion, Seven-Year Deal to Dedicate Hardware to One AI Lab
+  - _The unnamed US customer gets dedicated CPUs for high-volume AI workflows. The contract includes $7.9 billion for CPU infrastructure and more than $750 million in prepaid cloud credits._
+
+- **[04 · SILICON]** DeepSeek’s Latest Model Was Trained on Nvidia and Huawei Chips at the Same Time
+  - _The V4.1-Flash-1214 update improves coding and scientific reasoning, keeps its price unchanged, and lands while Washington tries to limit China’s access to top US AI chips._
+
+- **[05 · COPYRIGHT]** Meta Bought Books, Cut Off the Spines, and Scanned Them for AI Training
+  - _Unsealed court documents describe “Project Vellum”, an industrial book-buying and scanning operation built after a judge flagged pirated-book downloads as likely illegal._
+
+- **[SIGNALS]** Signals & Understories
+
+- **[THEMES]** Five Patterns to Watch
+
+- **[WATCH]** Oracle — the AI landlord with a balance sheet
+
+- **[SOURCES]** Sources & Further Reading
 
 ### Issue 198 · 2026-12-14 · `daily/timps-postcards-2026-12-14.html`
 
