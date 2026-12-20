@@ -185,7 +185,7 @@
 2026-12-14	198	thumb-2026-12-14.jpg	OpenAI Published Proofs for a Dozen Open Problems, Including Schanuel's Conjecture	research
 2026-12-15	199	thumb-2026-12-15.jpg	OpenAI’s Skydive Lets ChatGPT Drive a Mac by Voice. It Runs 17 Times Faster Than Before.	chip
 2026-12-16	200	thumb-2026-12-16.jpg	Oracle to Refund $13.3 Billion After US Tightens AI Chip Export Rules	chip
-2026-12-17	201	thumb-2026-12-17.jpg	Howard Lutnick Defends Chip Controls as Senate Grills Him Over Nvidia and China	policy
-2026-12-18	202	thumb-2026-12-18.jpg	Google Launches Gemini Helium as OpenAI Adds Live Video to ChatGPT	chip
-2026-12-19	203	thumb-2026-12-19.jpg	Anthropic Blocks LLM Pretraining Research and Calls It the Right Safety Move	safety
-2026-12-20	204	thumb-2026-12-20.jpg	Anthropic Releases Rattle, a Rust-Like Language With Formal Verification for AI-Written Code	chip
+2026-12-17	201	thumb-2026-12-17.jpg	Howard Lutnick Defends Chip Controls in Senate Hearing as Blame Shifts Around Him	policy
+2026-12-18	202	thumb-2026-12-18.jpg	Google Launches Gemini Helium, Saying It Matches Hydrogen With 40% Fewer Output Tokens	chip
+2026-12-19	203	thumb-2026-12-19.jpg	Anthropic Will Block LLM Pretraining Research Starting With Its Next Opus Model	safety
+2026-12-20	204	thumb-2026-12-20.jpg	Anthropic Releases Rattle, a Rust-Like Language With Built-In Formal Verification for AI-Written Code	chip

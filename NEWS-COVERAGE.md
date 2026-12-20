@@ -14,123 +14,128 @@
 
 ### Issue 204 · 2026-12-20 · `daily/timps-postcards-2026-12-20.html`
 
-- **[01 · LEAD]** Anthropic Releases Rattle, a Rust-Like Language With Built-In Formal Verification
+- **[01 · LANGUAGES]** Anthropic Releases Rattle, a Rust-Like Language With Built-In Formal Verification for AI-Written Code
   - _The unaudited research preview aims to make AI-written code provable. Anthropic says it will not maintain the language._
-  - Source: [The New Stack](https://thenewstack.io/anthropic-rattle-verified-language/); [Techmeme](https://www.techmeme.com/)
 
-- **[02 · INFRA]** S&P Global: Up to 80% of India’s Data Centers Face High Water Stress This Decade
+- **[02 · INFRASTRUCTURE]** S&P Global: Up to 80% of India’s Data Centers Face High Water Stress This Decade
   - _The warning lands as public backlash grows over the water demands of AI-era computing in Asia’s second-largest data center market._
-  - Source: [Financial Times](https://www.ft.com/content/5657c186-1397-478a-9a56-86d09ea0ecbf); [Techmeme](https://www.techmeme.com/)
 
 - **[03 · MODELS]** SoftBank, Sony and Honda-Backed Noetra Release Two Physical AI Foundation Models
   - _The Japanese sovereign AI consortium says its models outperform Qwen3 on physical AI tasks._
-  - Source: [Nikkei Asia](https://asia.nikkei.com/business/technology/artificial-intelligence/softbank-sony-backed-venture-develops-sovereign-physical-ai-models-for-japan); [Techmeme](https://www.techmeme.com/)
 
-- **[04 · OPS]** Amazon’s AI Smart Glasses Cut Delivery Navigation Errors, With 20,000+ Pairs Planned for 2027
+- **[04 · OPERATIONS]** Amazon’s AI Smart Glasses Cut Delivery Navigation Errors, With 20,000+ Pairs Planned for 2027
   - _The company deployed more than 5,000 pairs in 2026 and says the glasses help drivers avoid mistakes and unfriendly pets._
-  - Source: [WSJ](https://www.wsj.com/tech/amazon-smart-glasses-delivery-packages-christmas-748b00e1); [Techmeme](https://www.techmeme.com/)
 
 - **[05 · POLICY]** New York Governor Vetoes Bill to Ban Surveillance Pricing
   - _Hochul rejected a measure the State Legislature passed in June after tech companies fought to weaken or kill it._
-  - Source: [NYT](https://www.nytimes.com/2026/12/19/nyregion/hochul-ny-surveillance-pricing-ban-veto.html); [Techmeme](https://www.techmeme.com/)
 
-- **[]** Names in Today’s Issue
+- **[SIGNALS]** Signals & Understories
+
+- **[THEMES]** Five Patterns to Watch
+
+- **[WATCH]** Anthropic — a verification experiment with no maintenance promise
+
+- **[SOURCES]** Sources & Further Reading
 
 ### Issue 203 · 2026-12-19 · `daily/timps-postcards-2026-12-19.html`
 
-- **[01 · LEAD]** Anthropic Will Block LLM Pretraining Research Starting With Its Next Opus Model
+- **[01 · SAFETY]** Anthropic Will Block LLM Pretraining Research Starting With Its Next Opus Model
   - _The company says the restriction will be unpopular but is “the right thing to do for safety” as it expands guardrails around model development._
-  - Source: [Anthropic](https://www.anthropic.com/news/expanding-safeguards-ai-research); [Interconnects](https://www.interconnects.ai/p/anthropics-guardrails-against-open)
 
 - **[02 · MODELS]** Meta Unveils Muse Glimmer 1.5, a Dense 30B Open-Weight Model
   - _Meta says the model competes with Haiku 5.5 and ships with muse-inference, a local inference engine for running it on consumer hardware._
-  - Source: [The New Stack](https://thenewstack.io/meta-muse-glimmer-1-5-local/); [Techmeme](https://www.techmeme.com/261219/p1#a261219p1)
 
 - **[03 · CYBER]** Crypto Theft Hit a Record $10 Billion in 2026 as AI-Assisted Attacks Spread
   - _Chainalysis counted more than 350 incidents and suspects North Korea-linked attackers stole about $8 billion of the total._
-  - Source: [Chainalysis](https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/); [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-18/the-mystery-firm-behind-a-record-6-3-billion-heist-at-binance)
 
 - **[04 · AVIATION]** FAA Push to Let AI Direct High-Altitude Aircraft Draws a Whistleblower Warning
   - _Officials want AI to take over some air traffic duties, but a controller-turned-whistleblower told Congress a new tool is confusing controllers and risking safety._
-  - Source: [NYT](https://www.nytimes.com/2026/12/18/business/air-traffic-controllers-artificial-intelligence.html); [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-18/whistleblower-alleges-new-faa-ai-tool-jeopardizes-flight-safety)
 
 - **[05 · PEOPLE]** DeepMind Interpretability Lead Neel Nanda Resigns and Warns of an “AI Chernobyl”
   - _Nanda joined METR and called for pacing AI development, adding a prominent safety voice to the growing debate over how fast capability should move._
-  - Source: [The Guardian](https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown); [FT / Indeed](https://www.ft.com/content/c8957bce-8be5-4fad-8567-1c4384f098da)
 
-- **[]** Names in Today’s Issue
+- **[SIGNALS]** Signals & Understories
+
+- **[THEMES]** Five Patterns to Watch
+
+- **[WATCH]** Anthropic — drawing a boundary around its own research
+
+- **[SOURCES]** Sources & Further Reading
 
 ### Issue 202 · 2026-12-18 · `daily/timps-postcards-2026-12-18.html`
 
-- **[01 · LEAD]** Google Launches Gemini Helium, Saying It Matches Hydrogen With 40% Fewer Output Tokens
-  - _Google’s new high-volume model keeps the same price as Hydrogen but targets efficiency, shipping across the Gemini app, API, AI Studio, and Antigravity._
-  - Source: [CNBC](https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html); [The Deep View](https://www.thedeepview.com/articles/google-s-helium-brings-upgrades-to-everyday-ai)
+- **[01 · MODELS]** Google Launches Gemini Helium, Saying It Matches Hydrogen With 40% Fewer Output Tokens
+  - _Google’s new high-volume model keeps the same price as Hydrogen but targets efficiency, shipping across the Gemini app, API, AI Studio and Antigravity._
 
-- **[02 · MODELS]** OpenAI Launches GPT-Live-1.2 With Native Full-Duplex Video in ChatGPT and the API
-  - _The voice model can listen, speak, and see at the same time, powering live video and screen sharing across ChatGPT tiers plus voice in Codex and calls with Dots._
-  - Source: [OpenAI](https://openai.com/index/introducing-gpt-live-1-2/); [TechCrunch](https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/)
+- **[02 · PRODUCTS]** OpenAI Launches GPT-Live-1.2 With Native Full-Duplex Video in ChatGPT and the API
+  - _The voice model can listen, speak and see at the same time, powering live video and screen sharing across ChatGPT tiers plus voice in Codex and calls with Dots._
 
 - **[03 · CHIPS]** Huawei Tells Suppliers It Aims to Ship Over 2 Million AI Chips in 2027
   - _Reuters reported the target doubles 2026 shipments, but some clients are being asked to secure their own HBM amid US export restrictions._
-  - Source: [Reuters](https://www.reuters.com/world/china/huawei-targets-over-2-million-ai-chips-2027-memory-shortage-threatens-goal-2026-12-18/); [CNBC](https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html)
 
 - **[04 · DEALS]** Renesas Agrees to Buy Aras Corp. for $2.25 Billion to Fuse Hardware and Software
   - _The Japanese auto chipmaker is paying cash for the US software company, accelerating a broader push to pair silicon with design and lifecycle tools._
-  - Source: [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-18/japan-s-renesas-to-buy-us-software-firm-aras-for-2-25-billion); [Techmeme](https://www.techmeme.com/261218/p1#a261218p1)
 
 - **[05 · SECURITY]** UK ICO Reports 1,371 Cyber Incidents Affecting Personal Data in Three Months
   - _The regulator said the July–September count was the highest since 2019 and warned more than 100 attacks hit the UK each week._
-  - Source: [The Guardian](https://www.theguardian.com/technology/2026/dec/18/britain-100-cyber-attacks-a-week); [WSJ](https://www.wsj.com/tech/cybersecurity/cyberattacks-are-suddenly-everywhereand-ceos-are-freaking-out-7e3dd131)
 
-- **[]** Names in Today’s Issue
+- **[SIGNALS]** Signals & Understories
+
+- **[THEMES]** Five Patterns to Watch
+
+- **[WATCH]** Google — selling the same intelligence for fewer tokens
+
+- **[SOURCES]** Sources & Further Reading
 
 ### Issue 201 · 2026-12-17 · `daily/timps-postcards-2026-12-17.html`
 
-- **[01 · LEAD]** Howard Lutnick Defends Chip Controls in Senate Hearing as Blame Shifts Around Him
+- **[01 · POLICY]** Howard Lutnick Defends Chip Controls in Senate Hearing as Blame Shifts Around Him
   - _The Commerce Secretary told senators his department “augmented and enhanced” export controls, while reports said he slowed Nvidia crackdowns and deflected responsibility to other officials._
-  - Source: [CNBC](https://www.cnbc.com/2026/12/17/howard-lutnick-testimony-live-updates.html); [Politico](https://www.politico.com/live-updates/2026/12/16/congress/howard-lutnick-testimony-senate-hearing-01217462); [NYT](https://www.nytimes.com/2026/12/17/business/economy/lutnick-stalled-chip-crackdowns.html)
 
-- **[02 · POLICY]** EU Fines TikTok €1.91 Billion and Orders Changes to Its “Addictive” Algorithms
+- **[02 · REGULATION]** EU Fines TikTok €1.91 Billion and Orders Changes to Its “Addictive” Algorithms
   - _The European Commission’s record DSA penalty targets TikTok’s recommendation design, not just its content moderation._
-  - Source: [Irish Independent](https://www.independent.ie/business/tiktok-hit-with-record-1.9bn-eu-fine-for-slot-machine-style-addictive-algorithms/a/166353153.html); [Techmeme](https://www.techmeme.com/261217/p1#a261217p1)
 
 - **[03 · INFLUENCE]** NYT: Nvidia Ran a Years-Long Campaign to Dilute US Chip Controls
   - _The investigation describes an influence effort that went beyond normal lobbying, including outreach to think tanks as export rules tightened._
-  - Source: [New York Times](https://www.nytimes.com/2026/12/17/us/politics/nvidia-secretive-influence-campaign.html); [Techmeme](https://www.techmeme.com/261217/p1#a261217p1)
 
-- **[04 · ENFORCE]** State Department Memo Warned of “Industrial Scale” Nvidia Chip Diversion to China
+- **[04 · ENFORCEMENT]** State Department Memo Warned of “Industrial Scale” Nvidia Chip Diversion to China
   - _CBS News reported a June memo flagged more than $1.2 billion in diverted chips; a source said Commerce took no action on 12 flagged companies._
-  - Source: [CBS News](https://www.cbsnews.com/news/state-department-warning-nvidia-chips-industrial-scale-diversion/); [Wall Street Journal](https://www.wsj.com/politics/national-security/missed-warnings-and-lax-oversight-put-lutnick-in-the-hot-seat-8e63f9db)
 
 - **[05 · OVERSIGHT]** Senate Panel Plans to Seek Testimony From Nvidia’s Board Chair and Directors
-  - _Reuters reported the Banking Committee wants Harvey Jones, three directors, Tim Teter, and US official Jeffrey Kessler to testify in public._
-  - Source: [Reuters](https://www.reuters.com/business/us-senate-panel-seek-testimony-nvidia-board-chair-directors-aide-says-2026-12-17/); [Axios](https://www.axios.com/2026/12/17/nvidia-congress-commerce-howard-lutnick)
+  - _Reuters reported the Banking Committee wants Harvey Jones, three directors, Tim Teter and US official Jeffrey Kessler to testify in public._
 
-- **[]** Names in Today’s Issue
+- **[SIGNALS]** Signals & Understories
+
+- **[THEMES]** Five Patterns to Watch
+
+- **[WATCH]** Commerce — a department answering for what it knew and when
+
+- **[SOURCES]** Sources & Further Reading
 
 ### Issue 200 · 2026-12-16 · `daily/timps-postcards-2026-12-16.html`
 
-- **[01 · LEAD]** Oracle to Refund $13.3 Billion After US Tightens AI Chip Export Rules
-  - _New US Commerce Department restrictions on Chinese companies' access to chips overseas forced Oracle to unwind prepayments tied to overseas capacity. The number is a receipt for how much AI infrastructure had been priced around a loophole._
-  - Source: [Financial Times](https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01); [Techmeme](https://www.techmeme.com/261216/p1#a261216p1)
+- **[01 · POLICY]** Oracle to Refund $13.3 Billion After US Tightens AI Chip Export Rules
+  - _New Commerce Department restrictions on Chinese companies’ access to chips overseas forced Oracle to unwind prepayments tied to that capacity. The number is a receipt for how much AI infrastructure had been priced around a loophole._
 
 - **[02 · SECURITY]** China’s Military Sought Nvidia Chips for 304 Projects, Records Show
   - _A Strider Technologies review of Chinese procurement records found repeated PLA demand for restricted Nvidia hardware, including A100 cards named in surveillance and mapping projects._
-  - Source: [CBS News](https://www.cbsnews.com/news/nvidia-ai-chips-china-military/); [Strider](https://striderintel.com/resources/the-alice-huang-network-report)
 
-- **[03 · INFRA]** Samsung Expands Its Texas Chip Investment From $37 Billion to $133 Billion
+- **[03 · INFRASTRUCTURE]** Samsung Expands Its Texas Chip Investment From $37 Billion to $133 Billion
   - _The plan adds three new 2nm-plus fabs to Samsung’s Taylor, Texas site, turning a big US bet into one of the largest semiconductor buildouts on American soil._
-  - Source: [CNBC](https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html); [Bloomberg / TSMC](https://www.bloomberg.com/news/articles/2026-12-16/tsmc-picks-site-for-22-6-billion-chipmaking-plant-in-texas)
 
 - **[04 · SUPPLY]** Apple and Micron Sign New Deals Worth About $8.5 Billion for US-Made Memory
   - _The partnership targets memory for Apple’s in-house 5G modems, manufactured in Virginia, and gives Micron a long-dated customer for American capacity._
-  - Source: [Apple Newsroom](https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/); [Techmeme](https://www.techmeme.com/261216/p1#a261216p1)
 
 - **[05 · AI]** Google Unveils Gemini Titanium, a Cybersecurity Model Priced at $6 Per Million Input Tokens
-  - _Google says the frontier model found more than 100 zero-days in widely used software in 48 hours during internal tests, and it is rolling out through a new Fairwind Beacon tier._
-  - Source: [Google Blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/); [VentureBeat](https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours)
+  - _Google says the frontier model found more than 100 zero-days in widely used software in 48 hours, and it is rolling out through a gated Fairwind Beacon tier._
 
-- **[]** Names in Today’s Issue
+- **[SIGNALS]** Signals & Understories
+
+- **[THEMES]** Five Patterns to Watch
+
+- **[WATCH]** Oracle — the cloud landlord learning the cost of a policy shift
+
+- **[SOURCES]** Sources & Further Reading
 
 ### Issue 199 · 2026-12-15 · `daily/timps-postcards-2026-12-15.html`
 
