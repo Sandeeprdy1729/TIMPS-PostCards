@@ -189,3 +189,5 @@
 2026-12-18	202	thumb-2026-12-18.jpg	Google Launches Gemini Helium, Saying It Matches Hydrogen With 40% Fewer Output Tokens	chip
 2026-12-19	203	thumb-2026-12-19.jpg	Anthropic Will Block LLM Pretraining Research Starting With Its Next Opus Model	safety
 2026-12-20	204	thumb-2026-12-20.jpg	Anthropic Releases Rattle, a Rust-Like Language With Built-In Formal Verification for AI-Written Code	chip
+2026-12-21	205	thumb-2026-12-21.jpg	Anthropic Releases Claude Opus 5.6 and Sonnet 5.6, With Sonnet 5.6 Becoming the Free Default	chip
+2026-12-22	206	thumb-2026-12-22.jpg	OpenAI Launches Voyager, Giving Select Partners Early Access to GPT-Ada	chip
