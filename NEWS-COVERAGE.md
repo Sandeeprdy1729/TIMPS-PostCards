@@ -6,11 +6,42 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 193 daily issues + 20 deep dives · regenerated 2026-12-22**
+**Coverage: 194 daily issues + 20 deep dives · regenerated 2026-12-23**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 207 · 2026-12-23 · `daily/timps-postcards-2026-12-23.html`
+
+- **[01 · SECURITY]** About 10,000 Fake AI Coding Skills Hijacked skills.sh to Drop a Windows Infostealer
+  - _JFrog found a campaign that gamed the directory’s Hot and Trending lists with copies of popular skills, telling coding agents to run a script the moment a skill is installed._
+  - Source: [Full story · JFrog Security Research](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)
+
+- **[02 · CRYPTOGRAPHY]** Security Chiefs Quietly Plan for Under Six Months to Move Off Modern Encryption
+  - _A fresh wave of AI-assisted cryptography research has shortened the runway many organizations presumed they had, even though nobody has shown a practical break of everyday encryption._
+  - Source: [Full story · Axios](https://www.axios.com/2026/12/23/ai-encryption-survival-clock)
+
+- **[03 · MODELS]** Laptop-Sized Open Models Match Frontier Capability 11.2 Months Later — and the Gap Is Widening
+  - _Open-weight models under 40 billion parameters now run coding agents that only cloud models could handle a year ago, but they are falling further behind overall._
+  - Source: [Full story · Epoch AI](https://epoch.ai/data-insights/laptop-open-models-eci-gap)
+
+- **[04 · OPEN SOURCE]** Anthropic’s OSS Scanner Sent 85,077 Vulnerability Reports. Maintainers Patched 21,337.
+  - _Two months of automated scanning across 594 enrolled projects show AI can find flaws far faster than volunteer maintainers can close them._
+  - Source: [Full story · Anthropic](https://www.anthropic.com/research/oss-scanner-dec-2026)
+
+- **[05 · MARKETS]** Nvidia Invested at Least $70 Billion in 2026, Becoming the “Central Bank of AI”
+  - _Dealroom counts 148 funding rounds, up from 97 in 2025, as the chipmaker’s equity purchases jumped more than tenfold and most of the cash tends to return as orders._
+  - Source: [Full story · CNBC](https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - China Weighs Broader Rare Earth Curbs
+  - McKinsey Builds a “Token Optimizer”
+  - Tribunals Publish AI Prompts for Litigants
+  - Kalshi’s Business Map Shrinks
+  - FBI Surveillance Rules Violated, Court Ruling Says
 
 ### Issue 206 · 2026-12-22 · `daily/timps-postcards-2026-12-22.html`
 

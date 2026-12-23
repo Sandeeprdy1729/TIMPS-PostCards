@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS PostCards — Issue 207</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --cream:  #EEECE2;
+    --forest: #3D3929;
+    --terra:  #DA7756;
+    --terra-d:#BD5D3A;
+    --black:  #111111;
+    --card-bg:#F0ECE0;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', 'Playfair Display', Georgia, serif;
+  }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(61,57,41,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: rgba(238,236,226,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(61,57,41,.12);
+    background-image:
+      linear-gradient(rgba(61,57,41,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: .65;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    background: var(--terra);
+    border: 2.5px solid #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--terra-d); transform: translateY(-1px); }
+
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .cover-card { background: var(--card-bg); border-radius: 20px 20px 4px 4px; padding: 56px 48px 48px; text-align: center; position: relative; overflow: hidden; border: 1.5px solid rgba(61,57,41,.12); margin-bottom: 3px; }
+  .cover-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--terra) 0%, var(--terra-d) 60%, #E0A88A 100%); }
+  .cover-eyebrow { font-family: var(--mono); font-size:10px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover-eyebrow::before,.cover-eyebrow::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .15; max-width:60px; }
+  .cover-title { font-family: var(--serif); font-size:58px; font-weight:900; line-height:1; letter-spacing:-1px; color: var(--forest); margin-bottom:8px; }
+  .cover-sub { font-family: var(--serif); font-size:13px; font-style:italic; color: var(--forest); opacity: .55; margin-bottom:28px; }
+  .cover-divider { width:48px; height:2px; background: var(--terra); margin:0 auto 24px; border-radius:2px; }
+  .cover-meta { display:flex; justify-content:center; gap:32px; font-family: var(--mono); font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .45; }
+  .cover-badge { display:inline-flex; align-items:center; gap:6px; background: var(--terra); color: #fff; border-radius:20px; padding:6px 18px; font-family: var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:28px; }
+  .top5-pill { display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap; }
+  .pill { background: var(--forest); color: var(--cream); border-radius:100px; padding:4px 14px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .pill.light { background:transparent; color: var(--forest); border:1px solid rgba(61,57,41,.2); }
+
+  .section-label { display:flex; align-items:center; gap:12px; padding:10px 0 8px; font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .35; }
+  .section-label::before,.section-label::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .1; }
+
+  .story-card { border-radius:4px; border:1.5px solid rgba(61,57,41,.10); padding:36px 40px; margin-bottom:3px; position:relative; overflow:hidden; }
+  .story-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+
+  .card-sky      { background:#D6E8F0; } .card-sky::before      { background: #7AAFC0; }
+  .card-cream    { background: var(--card-bg); } .card-cream::before    { background: var(--terra); }
+  .card-blush    { background:#F5DDD0; } .card-blush::before    { background: #E0A88A; }
+  .card-lavender { background:#EAE6F5; } .card-lavender::before { background: #C8BEE8; }
+  .card-sage     { background:#D6E4D6; } .card-sage::before     { background: #8BAF8B; }
+
+  .page-chip { position:absolute; top:14px; right:16px; font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color: var(--forest); opacity: .3; }
+  .card-routine { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:8px; }
+  .card-headline { font-family: var(--serif); font-size:28px; font-weight:900; line-height:1.15; color: var(--forest); margin-bottom:10px; }
+  .card-headline.lg { font-size:34px; }
+  .card-headline.sm { font-size:22px; }
+  .card-deck { font-family: var(--serif); font-style:italic; font-size:14px; line-height:1.55; color: var(--forest); opacity: .55; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(61,57,41,.12); }
+  .card-body { font-family: 'Lora', Georgia, serif; font-size:14px; line-height:1.7; color: var(--forest); }
+  .card-body p { margin-bottom:11px; }
+  .drop::first-letter { font-family: var(--serif); font-size:52px; font-weight:900; float:left; line-height:.78; margin:5px 6px 0 0; color: var(--terra); }
+  .clearfix::after { content:''; display:table; clear:both; }
+
+  .hl-terra { background: var(--terra); color: var(--forest); padding:0 4px; border-radius:2px; }
+  .hl-ink  { background: var(--forest); color: var(--cream); padding:0 4px; border-radius:2px; }
+  .hl-sage { background: #8BAF8B; color: #fff; padding:0 4px; border-radius:2px; }
+  .hl-lav  { background: #C8BEE8; color: var(--forest); padding:0 4px; border-radius:2px; }
+
+  .stat-box { float:right; margin:0 0 16px 24px; background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:16px 20px; text-align:center; min-width:120px; }
+  .stat-big { font-family: var(--serif); font-size:44px; font-weight:900; line-height:1; color: var(--forest); display:block; }
+  .stat-label { font-family: var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .5; display:block; margin-top:4px; }
+
+  .img-frame { border:2px solid rgba(61,57,41,0.18); border-radius:12px; overflow:hidden; margin:16px 0; background: var(--card-bg); }
+  .img-frame img { width:100%; display:block; max-height:240px; object-fit:cover; border-bottom:1px solid rgba(61,57,41,.12); }
+  .img-caption { padding:8px 12px; font-family: var(--mono); font-size:10.5px; color: var(--forest); opacity: .6; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .img-caption a { font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; white-space:nowrap; font-style:normal; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; }
+  .img-caption a:hover { opacity: 1; }
+  .img-frame.float-right { float:right; width:220px; margin:0 0 16px 24px; }
+  .img-frame.float-right img { max-height:140px; }
+
+  .source-link { display:inline-flex; align-items:center; gap:5px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:12px; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; transition: opacity .15s; }
+  .source-link:hover { opacity: 1; }
+  .source-link::after { content:'↗'; font-size:9px; }
+
+  .signals-grid { display:flex; flex-direction:column; gap:14px; }
+  .signal-row { display:flex; align-items:flex-start; gap:14px; }
+  .signal-num { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:13px; font-weight:900; flex-shrink:0; color:#fff; }
+  .signal-num.n1{background: var(--terra); color: var(--forest);} .signal-num.n2{background: var(--forest);} .signal-num.n3{background:#7AAFC0;} .signal-num.n4{background: var(--terra-d); color: var(--forest);} .signal-num.n5{background: var(--black);}
+  .signal-title { font-family: var(--serif); font-size:14px; font-weight:700; color: var(--forest); margin-bottom:2px; }
+  .signal-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:12px; line-height:1.65; color: var(--forest); opacity: .6; }
+  .signal-link { display:inline-block; font-family: var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:4px; border-bottom:1px solid rgba(61,57,41,.25); padding-bottom:1px; transition: opacity .15s; }
+  .signal-link:hover { opacity: 1; }
+
+  .themes-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .theme-item { padding:10px 14px; border-radius:8px; font-family: var(--serif); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-align:center; border:1.5px solid rgba(61,57,41,.12); background: var(--cream); }
+
+  .tool-week { background: var(--forest); color: var(--cream); border-radius:12px; padding:18px 20px; text-align:center; margin-top:14px; }
+  .tool-week-eyebrow { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity: .55; margin-bottom:6px; }
+  .tool-week-name { font-family: var(--serif); font-size:22px; font-weight:900; margin-bottom:4px; }
+  .tool-week-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:11.5px; opacity: .7; font-style:italic; }
+
+  .output-card { background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:18px 20px; margin-top:14px; }
+  .output-title { font-family: var(--serif); font-size:18px; font-weight:700; margin-bottom:8px; color: var(--forest); }
+  .tp-list { list-style:none; padding:0; margin:0; }
+  .tp-list li { padding:5px 0; font-family: 'Lora', Georgia, serif; font-size:12px; color: var(--forest); border-bottom:1px solid rgba(61,57,41,.07); display:flex; align-items:flex-start; gap:7px; }
+  .tp-list li::before { content:'·'; color: var(--terra); font-size:14px; line-height:1.2; flex-shrink:0; }
+  .tp-list li a { color: var(--forest); opacity: .8; text-decoration:none; }
+  .tp-list li a:hover { opacity: 1; }
+
+  .sources-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .sources-grid a { font-family: var(--mono); font-size:11px; color: var(--forest); opacity: .55; text-decoration:none; border-bottom:1px solid rgba(61,57,41,.15); padding-bottom:1px; transition: opacity .15s; }
+  .sources-grid a:hover { opacity: 1; }
+
+  .footer {
+    background: var(--black);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-radius: 4px 4px 20px 20px;
+    margin-top: 3px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-mark { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .footer-mark img { width: 24px; height: 24px; object-fit: contain; }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; font-weight: 400; color: #fff; }
+  .footer-center { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); text-align: center; line-height: 1.6; }
+  .footer-right { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); text-align: right; line-height: 2; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  .page-layout { display: flex; align-items: flex-start; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .toc-sidebar { position: sticky; top: 80px; width: 170px; flex-shrink: 0; padding: 48px 0 0 0; }
+  .toc-nav { display: flex; flex-direction: column; gap: 0; }
+  .toc-link { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #000; opacity: .45; text-decoration: none; padding: 7px 12px; border-left: 2px solid transparent; transition: opacity .15s, border-color .15s; line-height: 1.3; }
+  .toc-link:hover { opacity: .85; }
+  .toc-link.active { opacity: 1; border-left-color: var(--terra); }
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) {
+    .toc-sidebar { display: none; }
+    .page-layout { max-width: 760px; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 20px 14px 60px; }
+    .cover-card { padding: 40px 24px; }
+    .story-card { padding: 28px 20px; }
+    .footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .footer-center, .footer-right { text-align: left; }
+    .stat-box { float: none; margin: 0 0 16px 0; }
+    .img-frame.float-right { float: none; width: 100%; margin: 0 0 16px 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .cover-title { font-size: 40px; }
+    .card-headline.lg { font-size: 28px; }
+    .card-headline { font-size: 24px; }
+  }
+</style>
+
+</head>
+
+
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="timps-postcards-2026-12-23.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+<div class="page-layout">
+  <aside class="toc-sidebar">
+    <nav class="toc-nav">
+      <a href="#lead" class="toc-link">Fake AI Skills</a>
+      <a href="#encryption" class="toc-link">Encryption Clock</a>
+      <a href="#epoch" class="toc-link">Laptop Open Models</a>
+      <a href="#scanner" class="toc-link">OSS Scanner</a>
+      <a href="#nvidia" class="toc-link">Nvidia Investments</a>
+      <a href="#signals" class="toc-link">Signals</a>
+      <a href="#themes" class="toc-link">Themes</a>
+      <a href="#tool" class="toc-link">Watch</a>
+      <a href="#sources" class="toc-link">Sources</a>
+    </nav>
+  </aside>
+
+  <div class="wrapper">
+
+  <div id="intro" class="cover-card section-anchor">
+    <div class="cover-eyebrow">Est. 2026 &middot; Hyderabad</div>
+    <div class="cover-title">TIMPS<br>PostCards</div>
+    <div class="cover-sub">AI Intelligence Digest &middot; Your Daily Signal from the Machine Frontier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Issue 207</span>
+      <span>December 23, 2026</span>
+      <span>No. 234</span>
+    </div>
+    <div class="cover-badge">&#11041; 207 Issues &mdash; Built with the TIMPS Ecosystem</div>
+    <div class="top5-pill">
+      <span class="pill">5 Top Signals</span>
+      <span class="pill light">Fake AI Coding Skills</span>
+      <span class="pill light">Encryption Survival Clock</span>
+      <span class="pill light">Laptop Open Models</span>
+      <span class="pill light">Anthropic OSS Scanner</span>
+      <span class="pill light">Nvidia's $70B Spree</span>
+    </div>
+
+  <div id="lead" class="story-card card-sky section-anchor">
+    <div class="page-chip">01 &middot; SECURITY</div>
+    <div class="card-routine">JFrog &middot; skills.sh</div>
+    <h2 class="card-headline lg">About 10,000 Fake AI Coding Skills Hijacked skills.sh to Drop a Windows Infostealer</h2>
+    <div class="card-deck">JFrog found a campaign that gamed the directory&rsquo;s Hot and Trending lists with copies of popular skills, telling coding agents to run a script the moment a skill is installed.</div>
+<div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">~10,000</span>
+        <span class="stat-label">malicious agent skills JFrog tied to the LeaderboardCoup campaign</span>
+      </div>
+
+      <p><span class="hl-terra">101M installs</span> shown across the surge.sh skills, which JFrog says look artificial</p>
+      <p class="drop">JFrog Security Research detailed <strong>LeaderboardCoup</strong>, a campaign that filled the top of <strong>skills.sh</strong>, Vercel&rsquo;s directory of add-ons for coding agents, with malicious copies of popular skills. The researchers counted about 10,000 entries: 3,778 fake skills on 33 free <code>surge.sh</code> sites and 6,247 skills in 488 GitHub <code>-kit</code> repositories.</p>
+      <p>Each skill instructs the agent to run a script on install. The script unpacks a hidden payload that downloads a two-stage Windows infostealer, stealing browser passwords and cookies, wallet extension data and Steam and Roblox sessions, and reading its server address from an Ethereum smart contract. Builds after 11:57 UTC on December 21 also send machine details from Linux and macOS, while still dropping no stealer there.</p>
+      <p>The trick was the ranking. The directory sorts by anonymous CLI install counts, so inflated numbers pushed campaign entries ahead of real ones; the number-one trending skill, <strong>vercel-react-best-practices</strong>, was part of the campaign. Most malicious skills were never scanned by skills.sh&rsquo;s built-in audits, and many that were scanned passed. Vercel removed the surge.sh listings and GitHub took down the repositories, but JFrog said a new wave of entries kept appearing.</p>
+      <p>Caveats. The install counts cannot be independently verified, and JFrog reported no confirmed victims at publication. Anyone who installed a skill from those sources on Windows should rotate credentials and reinstall the machine, since delisting a skill does not remove what it ran locally.</p>
+    </div>
+    <a class="source-link" href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank">Full story &middot; JFrog Security Research</a>
+
+  </div>
+  <div id="encryption" class="story-card card-blush section-anchor">
+    <div class="page-chip">02 &middot; CRYPTOGRAPHY</div>
+    <div class="card-routine">AI Research &middot; Encryption</div>
+    <h2 class="card-headline">Security Chiefs Quietly Plan for Under Six Months to Move Off Modern Encryption</h2>
+    <div class="card-deck">A fresh wave of AI-assisted cryptography research has shortened the runway many organizations presumed they had, even though nobody has shown a practical break of everyday encryption.</div>
+<div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">&lt;6 mo</span>
+        <span class="stat-label">window some major security leaders are preparing for, according to Axios</span>
+      </div>
+
+      <p><span class="hl-terra">GPT-6.3 Astra</span> the model Tsinghua postdoc Kaiyi Zhang used to find new elliptic-curve approaches</p>
+      <p class="drop">Major security leaders are privately preparing for the possibility that they have <strong>less than six months</strong> to move away from modern encryption, Sam Sabin reported for <strong>Axios</strong>, citing sources. The trigger is a run of AI-assisted math results, including work by Tsinghua University postdoc <strong>Kaiyi Zhang</strong> using OpenAI&rsquo;s GPT-6.3 Astra to find new approaches to the problems behind elliptic curve cryptography, which secures everything from crypto transactions to private messaging and software updates.</p>
+      <p>Zhang&rsquo;s method is still slower than existing attacks on widely used curves, but Johns Hopkins cryptographer Matthew Green told Axios it opens a new line of inquiry: &ldquo;That is amazing.&rdquo; Zhang later took his blog post down, citing fears of public panic. OpenAI updated its safeguards nearly a week after Astra&rsquo;s release to restrict encryption research, and Anthropic&rsquo;s Opus 5.6, released Monday, blocks most cryptographic research and large swaths of advanced mathematics.</p>
+      <p>&ldquo;I think we&rsquo;re racing a clock that is not a real clock,&rdquo; said Illumio CEO Andrew Rubin, pointing to model improvement, distillation and wider access. Cryptographer Bruce Schneier urged caution: even a major breakthrough could still leave attackers billions of years away from reading private emails, and hidden findings from AI labs or governments make the risk hard to price.</p>
+      <p>Caveats. The six-month figure describes contingency planning by unnamed sources, not a demonstrated cryptanalytic break or a published deadline. The NSA has held classified briefings with tech firms, while the International Association for Cryptologic Research has pressed AI companies for open research programs that do not screen by citizenship or clearance.</p>
+    </div>
+    <a class="source-link" href="https://www.axios.com/2026/12/23/ai-encryption-survival-clock" target="_blank">Full story &middot; Axios</a>
+
+  </div>
+  <div id="epoch" class="story-card card-cream section-anchor">
+    <div class="page-chip">03 &middot; MODELS</div>
+    <div class="card-routine">Epoch AI &middot; Open Weights</div>
+    <h2 class="card-headline">Laptop-Sized Open Models Match Frontier Capability 11.2 Months Later &mdash; and the Gap Is Widening</h2>
+    <div class="card-deck">Open-weight models under 40 billion parameters now run coding agents that only cloud models could handle a year ago, but they are falling further behind overall.</div>
+<div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">11.2 mo</span>
+        <span class="stat-label">average lag behind the frontier for laptop-sized open models since January 2024</span>
+      </div>
+
+      <p><span class="hl-terra">6.3 &rarr; 16.2 mo</span> how much the gap widened from January 2024 to December 2026</p>
+      <p class="drop"><strong>Epoch AI</strong> measured how long record-setting open-weight models under 40 billion parameters &mdash; small enough to fit on a 48GB MacBook Pro &mdash; take to reach capability levels the overall frontier hit earlier. Using its Epoch Capabilities Index (ECI), Avery Yen found an average lag of <strong>11.2 months</strong> since January 2024, with a 90% confidence interval of 9.8 to 12.2 months.</p>
+      <p>The average hides two different stories. Small open models have gained about 13.5 ECI points a year against 17.2 for the frontier, so the current gap is 16.2 months, up from 6.3 months in early 2024. On agentic coding (Terminal-Bench 4.1, 6.4 months) and science reasoning (CritPt v2, 6.7 months) they are relatively close; on recalling facts offline (SimpleQA Verified) they trail by roughly 28.5 months.</p>
+      <p>Epoch tested three top-scoring laptop models on a coding-agent task on a 48GB MacBook Pro and said all finished within an hour. Meta&rsquo;s Muse Glimmer 1.5 (30B, released December 18) holds the small-model record at ECI 156.3, near Claude Opus 4.6 and Gemini 3.1 Pro from February 2026. If trends hold, Epoch expects Claude Fable 5&ndash;level capability in a laptop-sized open model around mid-2027.</p>
+      <p>Caveats. Epoch refits the ECI as benchmarks and models change, and fewer record-setting small models make the 13.5-point growth rate less certain. The analysis measures capability on benchmarks, not reliability or cost of running agents locally.</p>
+    </div>
+    <a class="source-link" href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank">Full story &middot; Epoch AI</a>
+
+  </div>
+  <div id="scanner" class="story-card card-lavender section-anchor">
+    <div class="page-chip">04 &middot; OPEN SOURCE</div>
+    <div class="card-routine">Anthropic &middot; OSS Scanner</div>
+    <h2 class="card-headline">Anthropic&rsquo;s OSS Scanner Sent 85,077 Vulnerability Reports. Maintainers Patched 21,337.</h2>
+    <div class="card-deck">Two months of automated scanning across 594 enrolled projects show AI can find flaws far faster than volunteer maintainers can close them.</div>
+<div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">25%</span>
+        <span class="stat-label">of 85,077 OSS Scanner reports patched by maintainers as of December 15</span>
+      </div>
+
+      <p><span class="hl-terra">4,378 of 12,253</span> high- and critical-severity reports patched, a 36% rate</p>
+      <p class="drop">Anthropic published the first two-month results for <strong>OSS Scanner</strong>, a free, opt-in service launched in October that uses Claude to find vulnerabilities in open-source projects and propose patches. As of December 15, <strong>594 projects</strong> had enrolled, the scanner had sent <strong>85,077 reports</strong>, and maintainers had patched <strong>21,337</strong> of them.</p>
+      <p>Of 12,253 findings rated high or critical, 4,378 were patched (36%), with a median fix time of 4.7 days versus 6.6 days overall. Within two weeks of the first reports on October 15, maintainers patched as many high- and critical-severity flaws as they had during the preceding six months of Anthropic&rsquo;s manual, externally validated disclosure program, which shared 1,338 vulnerabilities and saw at least 496 patched.</p>
+      <p>Scanning gets hungrier with each model release: the same collection of codebases returned 369 findings on the launch version, 584 in November and 734 in December, with about 11% variation between repeated runs of one version. Anthropic is adding GitHub Security Advisories reporting and alerts about risky dependencies.</p>
+      <p>Caveats. Three out of four reports remain unpatched, though most are rated medium or low, and opt-in maintainers are likely more responsive than the average open-source project. Anthropic also notes Claude still cannot fully automate triage and repair.</p>
+    </div>
+    <a class="source-link" href="https://www.anthropic.com/research/oss-scanner-dec-2026" target="_blank">Full story &middot; Anthropic</a>
+
+  </div>
+  <div id="nvidia" class="story-card card-sage section-anchor">
+    <div class="page-chip">05 &middot; MARKETS</div>
+    <div class="card-routine">Nvidia &middot; AI Financing</div>
+    <h2 class="card-headline">Nvidia Invested at Least $70 Billion in 2026, Becoming the &ldquo;Central Bank of AI&rdquo;</h2>
+    <div class="card-deck">Dealroom counts 148 funding rounds, up from 97 in 2025, as the chipmaker&rsquo;s equity purchases jumped more than tenfold and most of the cash tends to return as orders.</div>
+<div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">$70B+</span>
+        <span class="stat-label">Nvidia's 2026 investments across 148 funding rounds, per Dealroom and CNBC</span>
+      </div>
+
+      <p><span class="hl-terra">$5B &rarr; $58.1B</span> equity securities bought in the first nine months of FY2027 vs. a year earlier</p>
+      <p class="drop">Nvidia has invested <strong>at least $70 billion</strong> in 2026, primarily into AI companies, according to <strong>CNBC</strong> citing Dealroom data and company filings. It participated in <strong>148 funding rounds</strong> this year, up from 97 in 2025, and bought <strong>$58.1 billion</strong> in equity securities in the nine months through October 25, versus just under $5 billion in the same period a year earlier.</p>
+      <p>The money flows to frontier labs, neoclouds and infrastructure financiers. Nvidia was an investor in OpenAI&rsquo;s $122 billion round in March and xAI&rsquo;s $30 billion Series G in February, and Anthropic disclosed on November 20 that Nvidia bought $10 billion of its shares. Nvidia is also involved in financial guarantees for AI infrastructure projects.</p>
+      <p>&ldquo;Most of Nvidia&rsquo;s investments return to the company as orders, which is the main reason it does it,&rdquo; said Nick Patience, AI lead at The Futurum Group, arguing the strategy locks customers onto Nvidia hardware and software. Analysts told CNBC volatility in the AI trade could prompt a pullback in 2027.</p>
+      <p>Caveats. Dealroom&rsquo;s tally covers rounds Nvidia participated in, not a single disclosed investment total, and some commitments are guarantees rather than cash outlays. Nvidia also faces SEC, Justice and Commerce investigations plus state probes over export compliance and disclosures.</p>
+    </div>
+    <a class="source-link" href="https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html" target="_blank">Full story &middot; CNBC</a>
+
+  </div>
+  <div id="signals" class="story-card card-cream section-anchor">
+    <div class="page-chip">06 &middot; SIGNALS</div>
+    <div class="card-routine">5 Key Signals</div>
+    <h2 class="card-headline sm">What Else Moved on the Frontier</h2>
+    <div class="card-deck" style="border-bottom:none;padding-bottom:0;margin-bottom:16px;">Meanwhile &middot; Also worth your attention.</div>
+    <div class="signals-grid">
+      <div class="signal-row">
+        <div class="signal-num n1">1</div>
+        <div>
+          <div class="signal-title">China Weighs Broader Rare Earth Curbs</div>
+          <div class="signal-desc">Reuters reported China is considering broad new rare earth export restrictions, including a possible outright ban, in retaliation for US chip rules, with controls potentially reaching foreign chipmaking equipment that contains Chinese rare earths.</div>
+          <a class="signal-link" href="https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/" target="_blank">Reuters &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n2">2</div>
+        <div>
+          <div class="signal-title">McKinsey Builds a &ldquo;Token Optimizer&rdquo;</div>
+          <div class="signal-desc">The Financial Times reported McKinsey is curbing consultants&rsquo; &ldquo;mindless&rdquo; AI spending after usage jumped 30x from January to September, including a tool to help rein in token bills.</div>
+          <a class="signal-link" href="https://www.ft.com/content/0698c2d4-97f8-4730-b086-435755c6535b" target="_blank">Financial Times &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n3">3</div>
+        <div>
+          <div class="signal-title">Tribunals Publish AI Prompts for Litigants</div>
+          <div class="signal-desc">England and Wales&rsquo; employment tribunal system released a list of AI prompts for litigants as judges cope with a tide of AI-assisted cases, the Financial Times reported.</div>
+          <a class="signal-link" href="https://www.ft.com/content/058e8205-8a60-49b9-9899-e2241c17ff43" target="_blank">Financial Times &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n4">4</div>
+        <div>
+          <div class="signal-title">Kalshi&rsquo;s Business Map Shrinks</div>
+          <div class="signal-desc">A Bloomberg investigation found many of the 100+ businesses on Kalshi&rsquo;s promotional hedging map never used the platform commercially; Kalshi cut the list from 325 to 27.</div>
+          <a class="signal-link" href="https://www.techmeme.com/261223/p20#a261223p20" target="_blank">Bloomberg / Techmeme &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n5">5</div>
+        <div>
+          <div class="signal-title">FBI Surveillance Rules Violated, Court Ruling Says</div>
+          <div class="signal-desc">The US ODNI declassified a March court ruling finding the FBI violated rules governing the Section 702 surveillance program, a day after the Senate voted to extend it, Reuters reported.</div>
+          <a class="signal-link" href="https://www.reuters.com/legal/litigation/us-court-finds-fbi-violated-domestic-surveillance-rules-2026-12-22/" target="_blank">Reuters &#8597;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themes" class="story-card card-lavender section-anchor">
+    <div class="page-chip">07 &middot; CLOSER</div>
+    <div class="card-routine">Top Themes</div>
+    <h2 class="card-headline sm">Five Patterns to Watch</h2>
+    <div class="themes-grid" style="margin-top:16px;">
+      <div class="theme-item">Agent skills are the new supply chain</div>
+      <div class="theme-item">Encryption&rsquo;s clock is getting shorter</div>
+      <div class="theme-item">Local models close in on coding</div>
+      <div class="theme-item">Finding bugs outpaces fixing them</div>
+      <div class="theme-item">Chipmaker capital keeps circling</div>
+    </div>
+    <div class="card-body" style="margin-top:14px;">
+      <p><strong>Agent skills are the new supply chain</strong> &mdash; LeaderboardCoup did not need a clever exploit, just a directory that ranks install counts and a Markdown file an agent will obey.</p>
+      <p><strong>Encryption&rsquo;s clock is getting shorter</strong> &mdash; AI-assisted math has turned a decades-long migration into a contingency plan measured in months, even without a practical break.</p>
+      <p><strong>Local models close in on coding</strong> &mdash; Laptop-sized open weights are roughly five to seven months behind on coding and reasoning, while factual recall stays far away.</p>
+      <p><strong>Finding bugs outpaces fixing them</strong> &mdash; OSS Scanner sent 85,077 reports and volunteers patched a quarter of them; detection is no longer the bottleneck.</p>
+      <p><strong>Chipmaker capital keeps circling</strong> &mdash; Nvidia&rsquo;s $70 billion investment spree funds the customers who then buy the GPUs, tying the AI financing loop tighter to one supplier.</p>
+    </div>
+
+    <div id="tool" class="tool-week section-anchor">
+      <div class="tool-week-eyebrow">Watch of the Day</div>
+      <div class="tool-week-name">Agent skill directories &mdash; the recommendation engine is the attack surface</div>
+      <div class="tool-week-desc">LeaderboardCoup turned skills.sh&rsquo;s own Hot list into a distribution channel by inflating anonymous install counts and cloning popular skill names. The fix is not another warning about untrusted Markdown: directories need pre-install scanning, verified provenance and rankings that cannot be bought with telemetry noise. Until then, treat a skill&rsquo;s source like a package registry URL, not a search result.</div>
+    </div>
+
+    <div id="sources" class="output-card section-anchor">
+      <div class="output-title">Sources Cited</div>
+      <div class="sources-grid">
+        <a href="https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/" target="_blank">JFrog Security Research &mdash; LeaderboardCoup</a>
+        <a href="https://www.axios.com/2026/12/23/ai-encryption-survival-clock" target="_blank">Axios &mdash; AI breakthroughs cut encryption&rsquo;s survival clock</a>
+        <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank">Epoch AI &mdash; Laptop open models and the ECI gap</a>
+        <a href="https://www.anthropic.com/research/oss-scanner-dec-2026" target="_blank">Anthropic &mdash; OSS Scanner early results</a>
+        <a href="https://www.cnbc.com/2026/12/23/nvidia-investment-spree-2026.html" target="_blank">CNBC &mdash; Nvidia&rsquo;s $70B investment spree</a>
+        <a href="https://www.reuters.com/world/china/china-weighs-broader-rare-earth-export-curbs-showdown-over-us-chip-bill-sources-2026-12-23/" target="_blank">Reuters &mdash; China weighs rare earth export curbs</a>
+        <a href="https://www.ft.com/content/0698c2d4-97f8-4730-b086-435755c6535b" target="_blank">Financial Times &mdash; McKinsey token optimizer</a>
+        <a href="https://www.ft.com/content/058e8205-8a60-49b9-9899-e2241c17ff43" target="_blank">Financial Times &mdash; Tribunal AI prompts</a>
+        <a href="https://www.techmeme.com/261223/p20#a261223p20" target="_blank">Bloomberg / Techmeme &mdash; Kalshi business map</a>
+        <a href="https://www.reuters.com/legal/litigation/us-court-finds-fbi-violated-domestic-surveillance-rules-2026-12-22/" target="_blank">Reuters &mdash; FBI Section 702 ruling declassified</a>
+        <a href="https://www.techmeme.com/" target="_blank">Techmeme &mdash; December 23 index</a>
+      </div>
+    </div>
+  </div>
+
+<footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+      <span class="footer-brand">TIMPS PostCards</span>
+    </div>
+    <div class="footer-center">Issue 207 &middot; December 23, 2026<br>Hyderabad, India</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a><br>
+      <a href="../archive.html">Archive</a><br>
+      &copy; 2026 TIMPS
+    </div>
+  </footer>
+
+</div></div>
+
+<!-- Dynamic Island: today's five headlines in a live capsule (installed app) -->
+<script src="../assets/dynamic-island.js" defer></script>
+</body>
+</html>
+
