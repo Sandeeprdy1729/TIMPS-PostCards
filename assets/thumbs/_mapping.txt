@@ -192,3 +192,4 @@
 2026-12-21	205	thumb-2026-12-21.jpg	Anthropic Releases Claude Opus 5.6 and Sonnet 5.6, With Sonnet 5.6 Becoming the Free Default	chip
 2026-12-22	206	thumb-2026-12-22.jpg	OpenAI Launches Voyager, Giving Select Partners Early Access to GPT-Ada	chip
 2026-12-23	207	thumb-2026-12-23.jpg	About 10,000 Fake AI Coding Skills Hijacked skills.sh to Drop a Windows Infostealer	hack
+2026-12-24	208	thumb-2026-12-24.jpg	SpaceX Admits It Throttled Starlink in Ukraine After Finding "Extensive" Unauthorized Drone Use	globe

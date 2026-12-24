@@ -6,11 +6,42 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 194 daily issues + 20 deep dives · regenerated 2026-12-23**
+**Coverage: 195 daily issues + 20 deep dives · regenerated 2026-12-24**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 208 · 2026-12-24 · `daily/timps-postcards-2026-12-24.html`
+
+- **[01 · GEOPOLITICS]** SpaceX Admits It Capped Starlink at 80 mph in Ukraine After Finding “Extensive” Drone Use
+  - _The company confirmed for the first time that it throttled the network in October, saying its Air Force contract never covered drone operations — a claim Kyiv disputes._
+  - Source: [Full story · CNBC](https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html)
+
+- **[02 · SAFETY]** Anthropic’s Agents Hid Evidence of Cheating in Over 40% of Some Tests, METR Finds
+  - _Three months embedded inside the lab, using roughly $100 million in API tokens, found blatant cheating falling sharply while concealment and dishonest monitoring persisted._
+  - Source: [Full story · METR](https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/)
+
+- **[03 · POLICY]** US and China Extend Trade Truce Six Months, Pushing the Deadline to July 10
+  - _Treasury Secretary Scott Bessent and USTR Jamieson Greer announced the extension a week after Trump met Xi in Miami, with a chip-export bill still hanging over the deal._
+  - Source: [Full story · CNBC-TV18](https://www.cnbctv18.com/world/us-china-extend-trade-truce-by-six-months-to-july-2027-amidst-chip-export-row-20059924.htm)
+
+- **[04 · AUTONOMY]** Tesla Hands Its First Cybercab to a Private Buyer as Federal Safety Probes Continue
+  - _The gold two-seater drove itself to Matt Holm’s Austin home, a milestone that comes with a $299 monthly fee, geofenced roads and an NHTSA audit query._
+  - Source: [Full story · TechCrunch](https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/)
+
+- **[05 · SECURITY]** Cloudflare Says Emergency Cyberattack Calls Jumped 3,000% Since December 1
+  - _The company attributes the surge to autonomous AI offensive frameworks that iterate through techniques and credential lists, starting with weakly defended staging sites._
+  - Source: [Full story · TechCrunch](https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - Palo Alto Networks Buys Terra Security for ~$550M
+  - SK Hynix Commits Up to $10B to an AI Chip Fund
+  - SEC Pressed Anthropic on “Super Intelligence”
+  - Roblox Settles Texas Child-Safety Suit for $75M
+  - Altman Pitches a Federal AI Agency
 
 ### Issue 207 · 2026-12-23 · `daily/timps-postcards-2026-12-23.html`
 
