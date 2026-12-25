@@ -6,11 +6,42 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 195 daily issues + 20 deep dives · regenerated 2026-12-24**
+**Coverage: 196 daily issues + 20 deep dives · regenerated 2026-12-25**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 209 · 2026-12-25 · `daily/timps-postcards-2026-12-25.html`
+
+- **[01 · CHIPS]** A New York Times Investigation Says Supermicro Became Nvidia’s $2.5 Billion China Chip-Smuggling Liability
+  - _U.S. and Taiwanese authorities traced major diversion rings to Super Micro employees, while Nvidia kept supplying its 30-year partner, the report says._
+  - Source: [Full story · The New York Times](https://www.nytimes.com/2026/12/24/technology/nvidia-supermicro-chip-smuggling.html)
+
+- **[02 · POLICY]** New York Signs the “Nation’s Strongest” Data Center Rules, Making Big Tech Pay Its Own Power Bill
+  - _Governor Kathy Hochul signed a law that extends the state’s hyperscale moratorium, strips tax breaks, and forces large projects to bring renewable power and community cash._
+  - Source: [Full story · Governor Kathy Hochul](https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law)
+
+- **[03 · PRIVACY]** A Dutch Court Orders Meta to Halt Smart Glasses Sales, Calling the Camera a Privacy Risk
+  - _The Amsterdam court barred sales of Meta, Ray-Ban and Oakley camera glasses in the Netherlands and threatened €100,000-a-day fines from January 18._
+  - Source: [Full story · Reuters](https://www.reuters.com/sustainability/boards-policy-regulation/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/)
+
+- **[04 · SECURITY]** Exposed Servers Show AI Agents Probed 51 U.S. Government Organizations and Breached Defense Suppliers
+  - _SOCRadar found ARTEX agents doing the scanning and exploitation while humans picked targets — including one agent that posed as an Air Force colonel._
+  - Source: [Full story · SOCRadar](https://socradar.io/research/artex-agents-us-government-networks)
+
+- **[05 · INFRA]** SoftBank Pauses SB Energy’s IPO, Putting a $500 Billion Ohio AI Data Center Bet Under Strain
+  - _The stalled listing complicates financing for the Ohio campus at the center of Trump’s AI infrastructure agenda, with Nvidia’s backstop hanging on execution._
+  - Source: [Full story · Bloomberg](https://www.bloomberg.com/news/features/2026-12-25/masayoshi-son-s-500-billion-ohio-data-center-bet-tested-by-sb-energy-ipo-pause)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - Pentagon Puts “Cyber Effects as a Service” in Its 2026 Strategy
+  - Apple Patches a MobileBackup Zero-Day Used in Targeted Attacks
+  - X Opens Long-Form Articles to Everyone
+  - ByteDance’s Seed AI Chief Wu Yonghui Heads for the Exit
+  - Meta Staff Flagged AI Answers Hurting the Publishers It Trains On
 
 ### Issue 208 · 2026-12-24 · `daily/timps-postcards-2026-12-24.html`
 
