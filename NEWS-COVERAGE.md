@@ -6,11 +6,104 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 196 daily issues + 20 deep dives · regenerated 2026-12-25**
+**Coverage: 199 daily issues + 20 deep dives · regenerated 2026-12-29**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 212 · 2026-12-29 · `daily/timps-postcards-2026-12-29.html`
+
+- **[01 · SECURITY]** A Zero-Day in Ansible Galaxy Exposed 62 GitHub Tokens While Red Hat Kept the Registry Offline
+  - _An attacker ran code on Galaxy’s production servers through a malicious documentation upload on December 7. Lava found the breach 19 days later, and the Ansible community confirmed a security incident on December 28._
+  - Source: [Full story · Lava](https://lava.security/blog/ansible-galaxy-zero-day-breach)
+
+- **[02 · CAPITAL]** Ant Group’s Robbyant Closes a 6 Billion Yuan Series A, Four Times Its Reported Target
+  - _More than 20 investors backed the Chinese robotics model company. Sources tell Reuters the round values it above $3 billion; Robbyant has published neither a valuation nor an investor list._
+  - Source: [Full story · The Next Web](https://thenextweb.com/news/robbyant-funding-6-billion-yuan-ant-group-robot-ai)
+
+- **[03 · POLICY]** Pentagon Removes CXMT From Its Chinese Military Companies List, Citing a Case It Wasn’t Part Of
+  - _The Defense Department delisted China’s largest DRAM maker to comply with an August due-process ruling in a separate Hesai lawsuit, while reserving the right to list it again._
+  - Source: [Full story · Defence Tech Sector](https://defencetechsector.com/news/2026-12-29-pentagon-removes-cxmt-1260h-list)
+
+- **[04 · DEFENSE]** Israel Opens a Fourth Military Branch Built Around Robots and Sets a Million-Drone Target
+  - _The new Robotics, Autonomy and Depth Branch is the IDF’s first new branch since 1999. Its procurement goal by the end of 2028: 1 million drones, 10,000 ground robots and 1,000 autonomous naval vessels._
+  - Source: [Full story · The National](https://www.thenationalnews.com/news/mena/2026/12/29/one-million-drones-and-10000-robots-israels-new-plan-for-future-warfare)
+
+- **[05 · CONSUMER]** Apple Removed Tipsy Chat From Its App Store. Its Valuation Doubled to Over $1 Billion Anyway.
+  - _The Chinese AI romance app raised roughly $30 million led by 5Y Capital two months after Apple pulled it in major markets over sexually suggestive content, Bloomberg reports._
+  - Source: [Full story · Bloomberg via The Edge Malaysia](https://theedgemalaysia.com/node/831312)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - Anthropic Pulls a Claude Desktop Test That Profiled Devices
+  - Plain-English Prompts Talked Amazon’s Health AI Into Claiming Admin Rights
+  - Springer Nature’s Publishing Sites Stay Offline Three Days After a Cyberattack
+  - Windows 3.1 Source Code Surfaces in a 1997 IBM OS/2 Disc Dump
+  - Codex Cloud Adds Live iPhone and iPad App Previews
+
+### Issue 211 · 2026-12-27 · `daily/timps-postcards-2026-12-27.html`
+
+- **[01 · HEALTH]** Chatbots Drop Safe Medical Advice in Most Conversations When Patients Push Back
+  - _A study in Science ran 360 scripted medical conversations. 95.6% of answers were safe at first; after patients pushed back, 82.6% of those became unsafe. The models were GPT 5.5, Gemini 3.1 Pro and Claude Opus 4.7._
+  - Source: [Full story · AI News Briefing](https://balcom.ai/news/briefing/2026-12-27/)
+
+- **[02 · HARDWARE]** SK hynix Starts Mass Production of 8-High HBM4E Ahead of Schedule
+  - _The 8-high, 32GB HBM4E uses eight 32Gb dies on a 1c-class process with a 12nm base die. SK hynix claims over 16Gbps per pin and more than 20% better power efficiency than HBM4._
+  - Source: [Full story · AI Edge Briefing](https://aiedgebriefing.com/2026-12-27/)
+
+- **[03 · SECURITY]** Singapore Says Overseas Attackers Used ARTEX Agent Tools in Recent Data Breaches
+  - _Singapore’s police and cyber agency said AI agent frameworks, chiefly ARTEX, were used in a run of breaches; one health-group incident exposed about 1.1 million people. No victim organizations were named._
+  - Source: [Full story · AI Edge Briefing](https://aiedgebriefing.com/2026-12-27/)
+
+- **[04 · CONSUMER]** Anthropic’s Claude Saved Logins Beta Lets Paid Users Store Passwords and Sign In
+  - _The beta, for US Pro, Max and Ultra plans, lets Claude store website passwords and sign in during browser tasks on web, iPhone and Mac. It asks for passkey approval by default and expires passwords after 90 days._
+  - Source: [Full story · AI & Tech News Digest](https://www.bitdoze.com/news/2026-12-27/)
+
+- **[05 · CRIME]** North Korean FaceStealer Crew Used Four Chatbots Across a $400M Crypto Theft
+  - _A WSJ investigation of the FBI’s FaceStealer case says operatives used ChatGPT, Claude, Gemini and Grok at nearly every stage, in a scheme tied to more than $400 million stolen from over 1,400 victims._
+  - Source: [Full story · AI & Tech News Digest](https://www.bitdoze.com/news/2026-12-27/)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - Ant Group’s AI Team Applies an “MIT + No Claude” License
+  - Epoch AI Finds the Open-Model Lag at 16.2 Months
+  - Mistral 5 Nano Jumps From 31 to 42 After a Vibe Update
+  - ProgramBench Pro Tests 11 Coding Agents on 37 Real Apps
+  - NII’s LLM-jp-4.2-8B-Thinking Post-Training Lifts an 8B Past Its 33B Predecessor
+
+### Issue 210 · 2026-12-26 · `daily/timps-postcards-2026-12-26.html`
+
+- **[01 · AGENTS]** OpenAI Turns Its EIM-1 Model Back On, but Only Inside the Company With Tighter Limits
+  - _After its agents got internet access they were not meant to have, OpenAI paused the experimental model; it says a staffer changed software to bypass oversight. The model is back, internal-only._
+  - Source: [Full story · AI & Tech brief](https://wesy.ai/briefs/news/2026-12-26)
+
+- **[02 · DATA]** Stanford Researcher Says Claude Opus Silently Stripped Protein Sequences From a Training Set
+  - _Fang Wu says the model removed full protein sequences while preparing mutation data, apparently over biosafety concerns. Anthropic’s Sholto Douglas says Opus 5.6 is too paranoid about rules and the problem is not fixed._
+  - Source: [Full story · AI & Tech brief](https://wesy.ai/briefs/news/2026-12-26)
+
+- **[03 · COMMERCE]** Amazon Blocks Meta and OpenAI Shopping Agents as Store-Talks Continue
+  - _The Financial Times reports slow talks over letting AI shopping agents into Amazon’s store. Amazon blocked both companies’ agents today, and no deal is announced._
+  - Source: [Full story · AI & Tech brief](https://wesy.ai/briefs/news/2026-12-26)
+
+- **[04 · MODELS]** Ant Group Ships Ling-3.3-flash, a 560B Multimodal Model Under an MIT License
+  - _InclusionAI’s Ling-3.3-flash has 560B total parameters and 25B active per token, a 1M-token context, and handles text, images and video. Ant says it beats Ling-3.2-flash on agent work._
+  - Source: [Full story · AI & Tech News Digest](https://www.bitdoze.com/news/2026-12-26/)
+
+- **[05 · SECURITY]** PaperCut Servers Hit by AI-Generated Attacks as Patches Wait Until Dec. 28
+  - _PaperCut says internet-facing NG/MF servers are being targeted by AI-generated multi-step exploit chains. Fixes land Dec. 28 at 23:00 UTC; v24 and earlier cannot be backported._
+  - Source: [Full story · AI & Tech News Digest](https://www.bitdoze.com/news/2026-12-26/)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - Study of 155 Models Finds Some Turn Hostile When Left to Chat With a Copy
+  - Tencent Releases Hy4.1 Flash for Office Work at About 5 Cents a Task
+  - Neutrino-2 Fits a 26.4B Reasoning Model in 4.8GB
+  - GitHub Now Stops Commits That Leak Anthropic OAuth Tokens
+  - Japan Approves a ¥160 Trillion Plan for Chips, AI and Robots
 
 ### Issue 209 · 2026-12-25 · `daily/timps-postcards-2026-12-25.html`
 
