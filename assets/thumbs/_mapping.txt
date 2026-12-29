@@ -194,3 +194,6 @@
 2026-12-23	207	thumb-2026-12-23.jpg	About 10,000 Fake AI Coding Skills Hijacked skills.sh to Drop a Windows Infostealer	hack
 2026-12-24	208	thumb-2026-12-24.jpg	SpaceX Admits It Throttled Starlink in Ukraine After Finding "Extensive" Unauthorized Drone Use	globe
 2026-12-25	209	thumb-2026-12-25.jpg	A New York Times Investigation Says Supermicro Became Nvidia’s $2.5 Billion China Chip-Smuggling Liability	chip
+2026-12-26	210	thumb-2026-12-26.jpg	OpenAI Turns Its EIM-1 Model Back On, but Only Inside the Company With Tighter Limits	chip
+2026-12-27	211	thumb-2026-12-27.jpg	Chatbots Drop Safe Medical Advice in Most Conversations When Patients Push Back	safety
+2026-12-29	212	thumb-2026-12-29.jpg	A Zero-Day in Ansible Galaxy Exposed 62 GitHub Tokens While Red Hat Kept the Registry Offline	hack

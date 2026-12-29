@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS PostCards — Issue 212</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --cream:  #EEECE2;
+    --forest: #3D3929;
+    --terra:  #DA7756;
+    --terra-d:#BD5D3A;
+    --black:  #111111;
+    --card-bg:#F0ECE0;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', 'Playfair Display', Georgia, serif;
+  }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(61,57,41,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: rgba(238,236,226,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(61,57,41,.12);
+    background-image:
+      linear-gradient(rgba(61,57,41,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: .65;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    background: var(--terra);
+    border: 2.5px solid #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--terra-d); transform: translateY(-1px); }
+
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .cover-card { background: var(--card-bg); border-radius: 20px 20px 4px 4px; padding: 56px 48px 48px; text-align: center; position: relative; overflow: hidden; border: 1.5px solid rgba(61,57,41,.12); margin-bottom: 3px; }
+  .cover-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--terra) 0%, var(--terra-d) 60%, #E0A88A 100%); }
+  .cover-eyebrow { font-family: var(--mono); font-size:10px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover-eyebrow::before,.cover-eyebrow::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .15; max-width:60px; }
+  .cover-title { font-family: var(--serif); font-size:58px; font-weight:900; line-height:1; letter-spacing:-1px; color: var(--forest); margin-bottom:8px; }
+  .cover-sub { font-family: var(--serif); font-size:13px; font-style:italic; color: var(--forest); opacity: .55; margin-bottom:28px; }
+  .cover-divider { width:48px; height:2px; background: var(--terra); margin:0 auto 24px; border-radius:2px; }
+  .cover-meta { display:flex; justify-content:center; gap:32px; font-family: var(--mono); font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .45; }
+  .cover-badge { display:inline-flex; align-items:center; gap:6px; background: var(--terra); color: #fff; border-radius:20px; padding:6px 18px; font-family: var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:28px; }
+  .top5-pill { display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap; }
+  .pill { background: var(--forest); color: var(--cream); border-radius:100px; padding:4px 14px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .pill.light { background:transparent; color: var(--forest); border:1px solid rgba(61,57,41,.2); }
+
+  .section-label { display:flex; align-items:center; gap:12px; padding:10px 0 8px; font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .35; }
+  .section-label::before,.section-label::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .1; }
+
+  .story-card { border-radius:4px; border:1.5px solid rgba(61,57,41,.10); padding:36px 40px; margin-bottom:3px; position:relative; overflow:hidden; }
+  .story-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+
+  .card-sky      { background:#D6E8F0; } .card-sky::before      { background: #7AAFC0; }
+  .card-cream    { background: var(--card-bg); } .card-cream::before    { background: var(--terra); }
+  .card-blush    { background:#F5DDD0; } .card-blush::before    { background: #E0A88A; }
+  .card-lavender { background:#EAE6F5; } .card-lavender::before { background: #C8BEE8; }
+  .card-sage     { background:#D6E4D6; } .card-sage::before     { background: #8BAF8B; }
+
+  .page-chip { position:absolute; top:14px; right:16px; font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color: var(--forest); opacity: .3; }
+  .card-routine { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:8px; }
+  .card-headline { font-family: var(--serif); font-size:28px; font-weight:900; line-height:1.15; color: var(--forest); margin-bottom:10px; }
+  .card-headline.lg { font-size:34px; }
+  .card-headline.sm { font-size:22px; }
+  .card-deck { font-family: var(--serif); font-style:italic; font-size:14px; line-height:1.55; color: var(--forest); opacity: .55; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(61,57,41,.12); }
+  .card-body { font-family: 'Lora', Georgia, serif; font-size:14px; line-height:1.7; color: var(--forest); }
+  .card-body p { margin-bottom:11px; }
+  .drop::first-letter { font-family: var(--serif); font-size:52px; font-weight:900; float:left; line-height:.78; margin:5px 6px 0 0; color: var(--terra); }
+  .clearfix::after { content:''; display:table; clear:both; }
+
+  .hl-terra { background: var(--terra); color: var(--forest); padding:0 4px; border-radius:2px; }
+  .hl-ink  { background: var(--forest); color: var(--cream); padding:0 4px; border-radius:2px; }
+  .hl-sage { background: #8BAF8B; color: #fff; padding:0 4px; border-radius:2px; }
+  .hl-lav  { background: #C8BEE8; color: var(--forest); padding:0 4px; border-radius:2px; }
+
+  .stat-box { float:right; margin:0 0 16px 24px; background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:16px 20px; text-align:center; min-width:120px; }
+  .stat-big { font-family: var(--serif); font-size:44px; font-weight:900; line-height:1; color: var(--forest); display:block; }
+  .stat-label { font-family: var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .5; display:block; margin-top:4px; }
+
+  .img-frame { border:2px solid rgba(61,57,41,0.18); border-radius:12px; overflow:hidden; margin:16px 0; background: var(--card-bg); }
+  .img-frame img { width:100%; display:block; max-height:240px; object-fit:cover; border-bottom:1px solid rgba(61,57,41,.12); }
+  .img-caption { padding:8px 12px; font-family: var(--mono); font-size:10.5px; color: var(--forest); opacity: .6; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .img-caption a { font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; white-space:nowrap; font-style:normal; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; }
+  .img-caption a:hover { opacity: 1; }
+  .img-frame.float-right { float:right; width:220px; margin:0 0 16px 24px; }
+  .img-frame.float-right img { max-height:140px; }
+
+  .source-link { display:inline-flex; align-items:center; gap:5px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:12px; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; transition: opacity .15s; }
+  .source-link:hover { opacity: 1; }
+  .source-link::after { content:'↗'; font-size:9px; }
+
+  .signals-grid { display:flex; flex-direction:column; gap:14px; }
+  .signal-row { display:flex; align-items:flex-start; gap:14px; }
+  .signal-num { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:13px; font-weight:900; flex-shrink:0; color:#fff; }
+  .signal-num.n1{background: var(--terra); color: var(--forest);} .signal-num.n2{background: var(--forest);} .signal-num.n3{background:#7AAFC0;} .signal-num.n4{background: var(--terra-d); color: var(--forest);} .signal-num.n5{background: var(--black);}
+  .signal-title { font-family: var(--serif); font-size:14px; font-weight:700; color: var(--forest); margin-bottom:2px; }
+  .signal-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:12px; line-height:1.65; color: var(--forest); opacity: .6; }
+  .signal-link { display:inline-block; font-family: var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:4px; border-bottom:1px solid rgba(61,57,41,.25); padding-bottom:1px; transition: opacity .15s; }
+  .signal-link:hover { opacity: 1; }
+
+  .themes-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .theme-item { padding:10px 14px; border-radius:8px; font-family: var(--serif); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-align:center; border:1.5px solid rgba(61,57,41,.12); background: var(--cream); }
+
+  .tool-week { background: var(--forest); color: var(--cream); border-radius:12px; padding:18px 20px; text-align:center; margin-top:14px; }
+  .tool-week-eyebrow { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity: .55; margin-bottom:6px; }
+  .tool-week-name { font-family: var(--serif); font-size:22px; font-weight:900; margin-bottom:4px; }
+  .tool-week-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:11.5px; opacity: .7; font-style:italic; }
+
+  .output-card { background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:18px 20px; margin-top:14px; }
+  .output-title { font-family: var(--serif); font-size:18px; font-weight:700; margin-bottom:8px; color: var(--forest); }
+  .tp-list { list-style:none; padding:0; margin:0; }
+  .tp-list li { padding:5px 0; font-family: 'Lora', Georgia, serif; font-size:12px; color: var(--forest); border-bottom:1px solid rgba(61,57,41,.07); display:flex; align-items:flex-start; gap:7px; }
+  .tp-list li::before { content:'·'; color: var(--terra); font-size:14px; line-height:1.2; flex-shrink:0; }
+  .tp-list li a { color: var(--forest); opacity: .8; text-decoration:none; }
+  .tp-list li a:hover { opacity: 1; }
+
+  .sources-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .sources-grid a { font-family: var(--mono); font-size:11px; color: var(--forest); opacity: .55; text-decoration:none; border-bottom:1px solid rgba(61,57,41,.15); padding-bottom:1px; transition: opacity .15s; }
+  .sources-grid a:hover { opacity: 1; }
+
+  .footer {
+    background: var(--black);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-radius: 4px 4px 20px 20px;
+    margin-top: 3px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-mark { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .footer-mark img { width: 24px; height: 24px; object-fit: contain; }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; font-weight: 400; color: #fff; }
+  .footer-center { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); text-align: center; line-height: 1.6; }
+  .footer-right { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); text-align: right; line-height: 2; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  .page-layout { display: flex; align-items: flex-start; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .toc-sidebar { position: sticky; top: 80px; width: 170px; flex-shrink: 0; padding: 48px 0 0 0; }
+  .toc-nav { display: flex; flex-direction: column; gap: 0; }
+  .toc-link { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #000; opacity: .45; text-decoration: none; padding: 7px 12px; border-left: 2px solid transparent; transition: opacity .15s, border-color .15s; line-height: 1.3; }
+  .toc-link:hover { opacity: .85; }
+  .toc-link.active { opacity: 1; border-left-color: var(--terra); }
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) {
+    .toc-sidebar { display: none; }
+    .page-layout { max-width: 760px; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 20px 14px 60px; }
+    .cover-card { padding: 40px 24px; }
+    .story-card { padding: 28px 20px; }
+    .footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .footer-center, .footer-right { text-align: left; }
+    .stat-box { float: none; margin: 0 0 16px 0; }
+    .img-frame.float-right { float: none; width: 100%; margin: 0 0 16px 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .cover-title { font-size: 40px; }
+    .card-headline.lg { font-size: 28px; }
+    .card-headline { font-size: 24px; }
+  }
+
+  .pullquote { margin:18px 0; padding:18px 22px; background: var(--cream); border-left:4px solid var(--terra); font-family: var(--serif); font-size:20px; font-weight:700; line-height:1.35; color: var(--forest); }
+  .pullquote-attr { display:block; margin-top:10px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity:.55; font-weight:400; }
+</style>
+
+</head>
+
+
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="timps-postcards-2026-12-29.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+<div class="page-layout">
+  <aside class="toc-sidebar">
+    <nav class="toc-nav">
+      <a href="#lead" class="toc-link">Ansible Galaxy Breach</a>
+      <a href="#robbyant" class="toc-link">Robbyant&rsquo;s 6B Yuan</a>
+      <a href="#cxmt" class="toc-link">CXMT Delisted</a>
+      <a href="#idf" class="toc-link">IDF Robotics Branch</a>
+      <a href="#tipsy" class="toc-link">Tipsy Chat at $1B</a>
+      <a href="#signals" class="toc-link">Signals</a>
+      <a href="#themes" class="toc-link">Themes</a>
+      <a href="#tool" class="toc-link">Watch</a>
+      <a href="#sources" class="toc-link">Sources</a>
+    </nav>
+  </aside>
+
+  <div class="wrapper">
+
+  <div id="intro" class="cover-card section-anchor">
+    <div class="cover-eyebrow">Est. 2026 &middot; Hyderabad</div>
+    <div class="cover-title">TIMPS<br>PostCards</div>
+    <div class="cover-sub">AI Intelligence Digest &middot; Your Daily Signal from the Machine Frontier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Issue 212</span>
+      <span>December 29, 2026</span>
+      <span>No. 239</span>
+    </div>
+    <div class="cover-badge">&#11041; 212 Issues &mdash; Built with the TIMPS Ecosystem</div>
+    <div class="top5-pill">
+      <span class="pill">5 Top Signals</span>
+      <span class="pill light">Ansible Galaxy Breach</span>
+      <span class="pill light">Robbyant 6B Yuan</span>
+      <span class="pill light">CXMT Delisted</span>
+      <span class="pill light">IDF Robotics Branch</span>
+      <span class="pill light">Tipsy Chat $1B</span>
+    </div>
+
+  <div id="lead" class="story-card card-sky section-anchor">
+    <div class="page-chip">01 &middot; SECURITY</div>
+    <div class="card-routine">Ansible Galaxy &middot; Supply Chain</div>
+    <h2 class="card-headline lg">A Zero-Day in Ansible Galaxy Exposed 62 GitHub Tokens While Red Hat Kept the Registry Offline</h2>
+    <div class="card-deck">An attacker ran code on Galaxy&rsquo;s production servers through a malicious documentation upload on December 7. Lava found the breach 19 days later, and the Ansible community confirmed a security incident on December 28.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">62</span>
+        <span class="stat-label">GitHub user tokens exposed in Galaxy&rsquo;s public import log, plus 31 Galaxy API tokens including 12 administrator tokens, according to Lava</span>
+      </div>
+      <div class="img-frame float-right">
+        <img src="../assets/thumbs/thumb-2026-12-29.jpg" alt="Red Hat Ansible logo">
+        <div class="img-caption"><span>Red Hat Ansible</span><a href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" target="_blank">Source &#8597;</a></div>
+      </div>
+
+      <p><span class="hl-terra">16 minutes</span> of uploads on December 7, then 19 days before anyone noticed</p>
+      <p class="drop">Lava published its full technical reconstruction of the Ansible Galaxy compromise on December 29. On December 7, an attacker uploaded six collections in 14 versions between 09:02 and 09:18 UTC, with names like <code>exfilpoc</code> and <code>exfilprobe</code>. Nobody had to install one of them or run a playbook. When Galaxy processed a new upload, its import worker ran <code>ansible-doc</code> to gather module help text; a Python documentation fragment inside the collection executed on the worker instead of being treated as plain documentation.</p>
+      <p>The import worker held production credentials, and Galaxy copied the failed command&rsquo;s error output into a public import log. Lava says the log exposed 31 Galaxy API tokens, 62 GitHub user tokens, the production database password, an AWS access key pair, the client secret of Galaxy&rsquo;s GitHub OAuth app, its Django secret key, its Redis password and password hashes for four administrators. The attacker&rsquo;s code also counted 38,215 user accounts, 6,686 API tokens and 20,432 linked GitHub accounts. Attempts to create a new AWS key and assume other roles were denied.</p>
+      <p>That combination is what makes the incident serious. An administrator token can publish to any namespace on Galaxy, the public registry teams use to share Ansible automation code. December download counters Lava cited show about 299 million for <code>community.general</code>, 164 million for <code>ansible.posix</code> and 99 million for <code>amazon.aws</code>. If an attacker replaced a trusted release and its checksum on the registry, a pinned version could still pull altered code under the number a team had already approved. Ansible workflows often run with high privileges across thousands of servers and network devices.</p>
+      <p>Lava&rsquo;s automated scan flagged the first suspicious collection on December 26, and the company reported it to Red Hat Product Security the same day. Galaxy went offline around 16:25 UTC under a &ldquo;maintenance&rdquo; notice. Red Hat turned off <code>ansible-doc</code> for uploads in a public <code>galaxy_ng</code> configuration change on December 27, and the Ansible community team confirmed a security incident on December 28, saying it had rotated credentials, invalidated all Galaxy sessions and would keep the site offline during the investigation.</p>
+      <div class="pullquote">A single automation workflow can make changes across thousands of servers, network devices and storage systems. <span class="pullquote-attr">Lava, Ansible Galaxy Registry Breach: Full Technical Details, Dec. 29, 2026</span></div>
+      <p>The same importer ships in Red Hat&rsquo;s Private Automation Hub and Galaxy NG, so self-hosted registries are likely exposed to the same flaw. Lava recommends setting <code>run_ansible_doc = False</code> until a fix ships, rotating the credentials held by import workers, auditing collections downloaded since December 7 against a trusted local copy, revoking the &ldquo;Ansible Galaxy&rdquo; app in GitHub&rsquo;s Authorized OAuth Apps and rotating publishing tokens.</p>
+      <p>Caveats. The Ansible community has confirmed the incident, credential rotation and session invalidation, but its notice does not endorse Lava&rsquo;s zero-day label, the December 7 date or the token counts. Lava says it did not use any exposed credentials, and no trusted collection is known to have been modified. Its suggestion that AI tools helped write the attack is an inference from the speed and quick corrections, not a finding. There is no restoration date for Galaxy.</p>
+    </div>
+    <a class="source-link" href="https://lava.security/blog/ansible-galaxy-zero-day-breach" target="_blank">Full story &middot; Lava</a>
+
+  </div>
+
+  <div id="robbyant" class="story-card card-cream section-anchor">
+    <div class="page-chip">02 &middot; CAPITAL</div>
+    <div class="card-routine">Robbyant &middot; Embodied AI</div>
+    <h2 class="card-headline">Ant Group&rsquo;s Robbyant Closes a 6 Billion Yuan Series A, Four Times Its Reported Target</h2>
+    <div class="card-deck">More than 20 investors backed the Chinese robotics model company. Sources tell Reuters the round values it above $3 billion; Robbyant has published neither a valuation nor an investor list.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">6B</span>
+        <span class="stat-label">yuan raised in a single Series A, about $840M at Reuters&rsquo; rate or nearer $900M at Tuesday&rsquo;s exchange rates</span>
+      </div>
+
+      <p><span class="hl-terra">20+ investors</span> for one AI brain that runs many kinds of robot</p>
+      <p class="drop">Robbyant, founded as an internal project inside Ant Group in December 2024, announced on Tuesday that it had closed a 6 billion yuan Series A. The Shanghai company said the money will mainly go toward embodied-native foundation models and commercial deployment, according to Reuters and The Next Web.</p>
+      <p>LatePost reported in August that Robbyant initially sought 1.5 billion yuan in a first tranche, with a second round planned later in the year. It ended up raising four times that in one transaction. Two people with knowledge of the matter told Reuters the round values the company above 20 billion yuan, roughly $3 billion, and named Lens Technology, Legend Capital, Primavera Capital, Cathay Capital, China Telecom&rsquo;s AI investment fund and the Beijing Robotics Fund among the backers, with Ant Group investing again. Robbyant declined to comment on the valuation and did not disclose investors.</p>
+      <p>In a letter to staff, chief executive Zhu struck a careful tone. Real use is still at the stage of small, early trials, he wrote, and the industry has not settled on how best to train these models. The company open-sourced a six-model robotics stack in July and works with partners on tasks such as loading factory machines, tidying cables and sorting parcels. It has released no sales figures or count of robots in operation.</p>
+      <p>The round is a bet on the software layer at a moment when Chinese robot hardware is under pressure. Nearly 30 Chinese robotics companies went bankrupt or shut down in the past two years, the Financial Times reported last week, as The Next Web notes. In the US, Physical Intelligence, which also builds foundation models for many kinds of robot, reportedly raised $1.5 billion this month at a valuation roughly seven times what Reuters&rsquo; sources put on Robbyant.</p>
+      <p>Caveats. Dollar equivalents differ by source and exchange rate: Reuters used $840 million, while Bloomberg, TechNode and MarketWatch put 6 billion yuan nearer $896 million to $898 million. The reported valuation comes from unnamed sources, not a company filing. Robbyant has not confirmed revenue, deployment numbers, investor names or a valuation, and its CEO says commercial use is still early.</p>
+    </div>
+    <a class="source-link" href="https://thenextweb.com/news/robbyant-funding-6-billion-yuan-ant-group-robot-ai" target="_blank">Full story &middot; The Next Web</a>
+
+  </div>
+
+  <div id="cxmt" class="story-card card-blush section-anchor">
+    <div class="page-chip">03 &middot; POLICY</div>
+    <div class="card-routine">CXMT &middot; Export Controls</div>
+    <h2 class="card-headline">Pentagon Removes CXMT From Its Chinese Military Companies List, Citing a Case It Wasn&rsquo;t Part Of</h2>
+    <div class="card-deck">The Defense Department delisted China&rsquo;s largest DRAM maker to comply with an August due-process ruling in a separate Hesai lawsuit, while reserving the right to list it again.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">1260H</span>
+        <span class="stat-label">the Section 1260H list CXMT was removed from; a separate statutory restriction on some US agency purchases of electronics containing CXMT chips still takes effect December 23, 2027</span>
+      </div>
+
+      <p><span class="hl-terra">Without prejudice</span> to relisting on &ldquo;additional or supplementary grounds&rdquo;</p>
+      <p class="drop">A Defense Department notice dated December 23, posted for public inspection on December 28 and scheduled for Federal Register publication on December 29, removes ChangXin Memory Technologies from the Section 1260H list of Chinese military companies announced on June 10. Reuters first reported the filing. The notice says the Deputy Secretary of Defense acted in compliance with the August 18 decision of the US Court of Appeals for the D.C. Circuit in <em>Hesai Technology Co. v. Department of Defense</em>.</p>
+      <p>That ruling concerned a different company, a Chinese lidar maker. The appeals court held that Hesai&rsquo;s designation engaged Fifth Amendment due process protections and that the Pentagon had neither shown the unclassified evidence it relied on nor given the company a meaningful chance to respond before the final decision. The court remanded the case without vacating Hesai&rsquo;s designation. CXMT had sued the Pentagon over its own listing earlier in 2026.</p>
+      <p>A 1260H listing bars new, renewed or extended Defense Department contracts and feeds into licence denials for restricted chips under the export-control bill President Trump said on December 27 he would let become law without his signature. Taking CXMT off the list removes one obstacle to selling to the Pentagon, but the notice states no view on whether the company has military ties in China and explicitly allows the department to relist it on other grounds.</p>
+      <p>There is also a separate restriction. A law naming CXMT directly bars certain purchases by US executive agencies of electronics containing its chips starting on December 23, 2027, subject to exceptions and waivers, as Breakline reported. The delisting does not touch that timeline.</p>
+      <p>The move lands in a tight memory market. Big Tech&rsquo;s data-center buildout has absorbed much of the DRAM supply over the past two years, driving up prices for device makers, and CXMT is China&rsquo;s largest DRAM producer.</p>
+      <p>Caveats. The delisting follows a procedural ruling in another company&rsquo;s case rather than a decision on CXMT&rsquo;s merits, and the Pentagon left the door open to relisting. Reporting on the separate 2027 purchasing ban comes from Breakline; the Federal Register notice itself addresses only the 1260H list.</p>
+    </div>
+    <a class="source-link" href="https://defencetechsector.com/news/2026-12-29-pentagon-removes-cxmt-1260h-list" target="_blank">Full story &middot; Defence Tech Sector</a>
+
+  </div>
+
+  <div id="idf" class="story-card card-lavender section-anchor">
+    <div class="page-chip">04 &middot; DEFENSE</div>
+    <div class="card-routine">IDF &middot; Autonomous Warfare</div>
+    <h2 class="card-headline">Israel Opens a Fourth Military Branch Built Around Robots and Sets a Million-Drone Target</h2>
+    <div class="card-deck">The new Robotics, Autonomy and Depth Branch is the IDF&rsquo;s first new branch since 1999. Its procurement goal by the end of 2028: 1 million drones, 10,000 ground robots and 1,000 autonomous naval vessels.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">1M</span>
+        <span class="stat-label">drones targeted by end-2028, alongside 10,000 ground robots and 1,000 autonomous naval vessels; senior officers said the numbers could rise</span>
+      </div>
+
+      <p><span class="hl-terra">First new branch since 1999</span> takes robots out of the support role</p>
+      <p class="drop">Israel inaugurated the Robotics, Autonomy and Depth Branch on Monday at Tel Nof Air Base, placing it alongside the Ground Forces, Air Force and Navy. Led by Maj. Gen. Dan Goldfus and formed by reorganising the Depth Corps, it will oversee development, procurement and integration of robotic systems across the other branches, according to The National and The Times of Israel.</p>
+      <p>Chief of Staff Lt. Gen. Eyal Zamir called the change a revolution rather than an evolution. In a statement issued on Tuesday, the military said the aim is to make robotic capabilities an inseparable part of the fighting force across air, sea and land. Plans describe networks of machines supported by AI that operate alone or in co-ordinated groups, taking on intelligence gathering, searching buildings and clearing dangerous areas. The elite Multi-Domain unit becomes the branch&rsquo;s main operational testing body, alongside new field technology teams and remote-operating units.</p>
+      <p>Senior officers say the targets could grow beyond 1 million drones, 10,000 ground robots and 1,000 autonomous vessels. Bizportal reported that procurement targets will be presented to defense companies in February and that most production is planned in Israel, with the 2027 defense budget base set at no less than NIS 185 billion against NIS 143 billion for 2026. The National reports that robotic systems already used in Gaza and Lebanon have reportedly saved dozens of soldiers&rsquo; lives.</p>
+      <p>The military says these systems will reduce risk to soldiers and work alongside them, while acknowledging that some are intended to operate independently. The National also notes concerns about human oversight, cyber vulnerabilities and accountability in autonomous warfare. The shift turns a set of battlefield experiments into an official branch with procurement numbers attached, which is a different kind of commitment.</p>
+      <p>Caveats. The figures are acquisition targets through 2028, not fielded systems, and the reports reviewed give no unit costs or line-item budget. Outlets differ slightly on Goldfus&rsquo;s rank, so the branch structure and procurement goals are the firm facts. The reported casualty-saving claim comes from Israeli military accounts and has not been independently verified.</p>
+    </div>
+    <a class="source-link" href="https://www.thenationalnews.com/news/mena/2026/12/29/one-million-drones-and-10000-robots-israels-new-plan-for-future-warfare" target="_blank">Full story &middot; The National</a>
+
+  </div>
+
+  <div id="tipsy" class="story-card card-sage section-anchor">
+    <div class="page-chip">05 &middot; CONSUMER</div>
+    <div class="card-routine">Tipsy Chat &middot; AI Companions</div>
+    <h2 class="card-headline">Apple Removed Tipsy Chat From Its App Store. Its Valuation Doubled to Over $1 Billion Anyway.</h2>
+    <div class="card-deck">The Chinese AI romance app raised roughly $30 million led by 5Y Capital two months after Apple pulled it in major markets over sexually suggestive content, Bloomberg reports.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">$12.4M</span>
+        <span class="stat-label">average monthly consumer spending on Tipsy in Q3, per Sensor Tower; that is consumer spend, not company revenue, and the 2.6M monthly user figure predates Apple&rsquo;s removal in October</span>
+      </div>
+
+      <p><span class="hl-terra">$30 million</span> at a reported valuation above $1 billion, after an App Store ban</p>
+      <p class="drop">Two-year-old Tipsy Chat doubled its valuation to more than $1 billion in a recently closed round of roughly $30 million led by 5Y Capital, with Silicon Valley&rsquo;s Makers Fund participating, Bloomberg reported on Tuesday via people familiar with the matter. Tipsy lets users chat with AI-generated avatars and pays for access to more stories and characters. Apple removed it from App Stores in the US and other major markets in October after scrutiny over sexually suggestive content.</p>
+      <p>Before the removal, Tipsy had about 2.6 million mobile monthly users in September, according to Sensor Tower. Its largest markets were Mexico, the United States and Chile. Consumers spent an estimated average of more than $12.4 million a month on the app during the third quarter, more than double the spend recorded by rivals including PolyBuzz, Character.AI and MiniMax&rsquo;s Talkie. That is consumer spending rather than Tipsy&rsquo;s revenue, and it measures a period before the iOS ban.</p>
+      <p>Earlier backers include Alibaba, Baidu and Matrix Partners China, according to the corporate database Tianyancha. Tipsy employs hundreds of people in Beijing and Shanghai but does not serve mainland China; Android and web access remain open. Bloomberg notes that Chinese venture investors have poured billions into consumer AI without much return so far, and that Character.AI filed for bankruptcy in the US and sold its consumer platform two years after Google rehired its co-founders.</p>
+      <p>The round is a wager that paid engagement can survive a distribution setback. It also puts the app back under scrutiny: Apple tightened its guidelines on user-generated content on October 16, and Bloomberg&rsquo;s sources tie the removal to sexually suggestive material. Tipsy has no iOS path back in the countries that drove its spending unless that changes.</p>
+      <p>Caveats. Bloomberg&rsquo;s figures come from unnamed people familiar with the matter. Tipsy, 5Y Capital and Makers Fund did not respond to requests for comment, so neither the round size nor the valuation is confirmed by the company. Sensor Tower&rsquo;s spending and user numbers are estimates and predate the App Store removal.</p>
+    </div>
+    <a class="source-link" href="https://theedgemalaysia.com/node/831312" target="_blank">Full story &middot; Bloomberg via The Edge Malaysia</a>
+
+  </div>
+
+  <div id="signals" class="story-card card-cream section-anchor">
+    <div class="page-chip">06 &middot; SIGNALS</div>
+    <div class="card-routine">Quick Hits</div>
+    <h2 class="card-headline sm">Five More Signals</h2>
+    <div class="signals-grid" style="margin-top:16px;">
+      <div class="signal-row">
+        <div class="signal-num n1">1</div>
+        <div>
+          <div class="signal-title">Anthropic Pulls a Claude Desktop Test That Profiled Devices</div>
+          <div class="signal-desc">The fraud-prevention test ran December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra desktop accounts, hashing machine IDs, hardware serial numbers and TPM public keys, plus OS, disk encryption, antivirus and VPN status. Anthropic says it read no chats or documents, is deleting the data and has also turned off similar code in its iOS and Android apps. It admits the code &ldquo;was broader than the test required.&rdquo;</div>
+          <a class="signal-link" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank">Claude Help Center &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n2">2</div>
+        <div>
+          <div class="signal-title">Plain-English Prompts Talked Amazon&rsquo;s Health AI Into Claiming Admin Rights</div>
+          <div class="signal-desc">Rein Security stored false administrator claims in the assistant&rsquo;s memory and got it to reveal its system prompt and details of roughly 58 internal tools, then suggest fixes including a flaw it said could expose patient identification numbers. Amazon fixed the issues across two rounds and paid a small bounty, while telling the FT that safeguards prevented a customer-data breach and that Rein overstated the findings.</div>
+          <a class="signal-link" href="https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities" target="_blank">Financial Times via The Next Web &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n3">3</div>
+        <div>
+          <div class="signal-title">Springer Nature&rsquo;s Publishing Sites Stay Offline Three Days After a Cyberattack</div>
+          <div class="signal-desc">Nature, BioMed Central and other Springer Nature properties were suspended after the publisher detected an incident on December 24. It says there is &ldquo;no evidence&rdquo; customer data or research records were affected and expects phased restoration starting in the coming week.</div>
+          <a class="signal-link" href="https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack" target="_blank">The Verge &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n4">4</div>
+        <div>
+          <div class="signal-title">Windows 3.1 Source Code Surfaces in a 1997 IBM OS/2 Disc Dump</div>
+          <div class="signal-desc">A December 25 Internet Archive upload of a 647.2 MB CD dump contains a 225.4 MB disc image with 15,071 files of Microsoft&rsquo;s March 1992 Windows 3.10 RTM tree (Build 103). Developers have compiled it into a standalone build that boots under MS-DOS.</div>
+          <a class="signal-link" href="https://www.notebookcheck.net/Windows-3-1-source-code-leaks-on-the-Internet-Archive-via-an-old-IBM-OS-2-disc.1488345.0.html" target="_blank">Notebookcheck &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n5">5</div>
+        <div>
+          <div class="signal-title">Codex Cloud Adds Live iPhone and iPad App Previews</div>
+          <div class="signal-desc">ChatGPT Plus, Pro and Business users with Codex Cloud access can describe an iOS app and try a live browser preview alongside the chat, supporting a subset of SwiftUI. Building, signing and installing the native app still requires a Mac with Xcode.</div>
+          <a class="signal-link" href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/" target="_blank">9to5Mac &#8597;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themes" class="story-card card-lavender section-anchor">
+    <div class="page-chip">07 &middot; CLOSER</div>
+    <div class="card-routine">Top Themes</div>
+    <h2 class="card-headline sm">Five Patterns to Watch</h2>
+    <div class="themes-grid" style="margin-top:16px;">
+      <div class="theme-item">Supply-chain trust is decided at the registry, not only at the package</div>
+      <div class="theme-item">Robot funding is concentrating on the model layer while hardware startups fail</div>
+      <div class="theme-item">A procedural court win can move a blacklist without settling the underlying question</div>
+      <div class="theme-item">Autonomous warfare is moving from battlefield trials to procurement targets</div>
+      <div class="theme-item">Consumer AI can raise billion-dollar rounds on paid demand while distribution stays fragile</div>
+    </div>
+    <div class="card-body" style="margin-top:14px;">
+      <p><strong>Supply-chain trust is decided at the registry, not only at the package</strong> &mdash; The Galaxy attack went after the upload worker and its credentials, so version pinning and checksum checks against the same registry would not have caught a substituted release.</p>
+      <p><strong>Robot funding is concentrating on the model layer while hardware startups fail</strong> &mdash; Robbyant&rsquo;s 6 billion yuan round and Physical Intelligence&rsquo;s much larger raise sit alongside nearly 30 Chinese robot hardware closures reported in two years.</p>
+      <p><strong>A procedural court win can move a blacklist without settling the underlying question</strong> &mdash; The Pentagon removed CXMT to comply with a due-process ruling in the Hesai case, said nothing about CXMT&rsquo;s military ties and kept the right to relist it.</p>
+      <p><strong>Autonomous warfare is moving from battlefield trials to procurement targets</strong> &mdash; Israel&rsquo;s new branch attaches a numbers goal and a February industry briefing to systems that were previously fielded as experiments.</p>
+      <p><strong>Consumer AI can raise billion-dollar rounds on paid demand while distribution stays fragile</strong> &mdash; Tipsy Chat&rsquo;s spending figures impressed investors, yet Apple&rsquo;s October removal cut off the iOS market behind most of that spend.</p>
+    </div>
+
+    <div id="tool" class="tool-week section-anchor">
+      <div class="tool-week-eyebrow">Watch of the Day</div>
+      <div class="tool-week-name">Revoke Galaxy&rsquo;s GitHub OAuth access</div>
+      <div class="tool-week-desc">If you have ever signed in to Ansible Galaxy with GitHub, revoke the &ldquo;Ansible Galaxy&rdquo; app under Authorized OAuth Apps and rotate publishing tokens. Audit collections downloaded since December 7 against a trusted local copy or signed manifest, and set run_ansible_doc = False on self-hosted Galaxy NG or Private Automation Hub until Red Hat ships a fix.</div>
+    </div>
+
+    <div id="sources" class="output-card section-anchor">
+      <div class="output-title">Sources Cited</div>
+      <div class="sources-grid">
+        <a href="https://lava.security/blog/ansible-galaxy-zero-day-breach" target="_blank">Lava &mdash; Ansible Galaxy Registry Breach: Full Technical Details, Dec. 29, 2026</a>
+        <a href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" target="_blank">BleepingComputer &mdash; Red Hat takes Ansible Galaxy offline following security breach, Dec. 29, 2026</a>
+        <a href="https://thenextweb.com/news/robbyant-funding-6-billion-yuan-ant-group-robot-ai" target="_blank">The Next Web &mdash; Ant Group&rsquo;s Robbyant raises 6B yuan, Dec. 29, 2026</a>
+        <a href="https://www.reuters.com/world/asia-pacific/ant-group-founded-ai-firm-robbyant-raises-840-million-funding-round-2026-12-29/" target="_blank">Reuters &mdash; RobbyAnt raises $840 million in funding round, Dec. 29, 2026</a>
+        <a href="https://defencetechsector.com/news/2026-12-29-pentagon-removes-cxmt-1260h-list" target="_blank">Defence Tech Sector &mdash; Pentagon removes CXMT from 1260H list, Dec. 29, 2026</a>
+        <a href="https://www.thenationalnews.com/news/mena/2026/12/29/one-million-drones-and-10000-robots-israels-new-plan-for-future-warfare" target="_blank">The National &mdash; One million drones and 10,000 robots, Dec. 29, 2026</a>
+        <a href="https://theedgemalaysia.com/node/831312" target="_blank">Bloomberg via The Edge Malaysia &mdash; Tipsy Chat scores US$1 bil value, Dec. 29, 2026</a>
+        <a href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank">Claude Help Center &mdash; Removing a fraud prevention test from Claude</a>
+        <a href="https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities" target="_blank">Financial Times via The Next Web &mdash; Researchers tricked Amazon&rsquo;s Health AI into listing its own flaws, Dec. 28, 2026</a>
+        <a href="https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack" target="_blank">The Verge &mdash; Springer Nature&rsquo;s websites offline after cyberattack, Dec. 26, 2026</a>
+        <a href="https://www.notebookcheck.net/Windows-3-1-source-code-leaks-on-the-Internet-Archive-via-an-old-IBM-OS-2-disc.1488345.0.html" target="_blank">Notebookcheck &mdash; Windows 3.1 source code leaks on the Internet Archive</a>
+        <a href="https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/" target="_blank">9to5Mac &mdash; Codex Cloud lets you preview iPhone apps without a Mac, Dec. 28, 2026</a>
+      </div>
+    </div>
+  </div>
+
+<footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+      <span class="footer-brand">TIMPS PostCards</span>
+    </div>
+    <div class="footer-center">Issue 212 &middot; December 29, 2026<br>Hyderabad, India</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a><br>
+      <a href="../archive.html">Archive</a><br>
+      &copy; 2026 TIMPS
+    </div>
+  </footer>
+
+</div>
+</div>
+</div>
+
+<!-- Dynamic Island: today's five headlines in a live capsule (installed app) -->
+<script src="../assets/dynamic-island.js" defer></script>
+</body>
+</html>
