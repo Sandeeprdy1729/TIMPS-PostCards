@@ -197,3 +197,4 @@
 2026-12-26	210	thumb-2026-12-26.jpg	OpenAI Turns Its EIM-1 Model Back On, but Only Inside the Company With Tighter Limits	chip
 2026-12-27	211	thumb-2026-12-27.jpg	Chatbots Drop Safe Medical Advice in Most Conversations When Patients Push Back	safety
 2026-12-29	212	thumb-2026-12-29.jpg	A Zero-Day in Ansible Galaxy Exposed 62 GitHub Tokens While Red Hat Kept the Registry Offline	hack
+2026-12-30	213	thumb-2026-12-30.jpg	The NSA Names P-256 and Ed25519 as Algorithms at Risk From AI-Assisted Codebreaking	hack
