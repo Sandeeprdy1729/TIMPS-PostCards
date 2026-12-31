@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIMPS">
+<link rel="manifest" href="../manifest.json">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<title>TIMPS PostCards — Issue 214</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --cream:  #EEECE2;
+    --forest: #3D3929;
+    --terra:  #DA7756;
+    --terra-d:#BD5D3A;
+    --black:  #111111;
+    --card-bg:#F0ECE0;
+    --mono:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --serif:  'TIMPS', 'Playfair Display', Georgia, serif;
+  }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Black.woff2') format('woff2'); font-weight:900; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Bold.woff2') format('woff2'); font-weight:700; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'TIMPS'; src:url('../TIMPS-Family-v2/TIMPS-Regular.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      linear-gradient(rgba(61,57,41,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.07) 1px, transparent 1px);
+    background-size: 38px 38px;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    color: var(--forest);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { text-decoration: none; color: inherit; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background-color: rgba(238,236,226,.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1.5px solid rgba(61,57,41,.12);
+    background-image:
+      linear-gradient(rgba(61,57,41,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(61,57,41,.05) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Special Elite', 'Courier New', Courier, monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-mark img { width: 28px; height: 28px; object-fit: contain; }
+  .nav-links { display: flex; align-items: center; gap: 28px; }
+  .nav-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    opacity: .65;
+    text-decoration: none;
+    transition: opacity .15s;
+  }
+  .nav-link:hover { opacity: 1; }
+  .nav-cta {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    background: var(--terra);
+    border: 2.5px solid #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--terra-d); transform: translateY(-1px); }
+
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: flex; flex-direction: column; gap: 0; }
+
+  .cover-card { background: var(--card-bg); border-radius: 20px 20px 4px 4px; padding: 56px 48px 48px; text-align: center; position: relative; overflow: hidden; border: 1.5px solid rgba(61,57,41,.12); margin-bottom: 3px; }
+  .cover-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, var(--terra) 0%, var(--terra-d) 60%, #E0A88A 100%); }
+  .cover-eyebrow { font-family: var(--mono); font-size:10px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:20px; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .cover-eyebrow::before,.cover-eyebrow::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .15; max-width:60px; }
+  .cover-title { font-family: var(--serif); font-size:58px; font-weight:900; line-height:1; letter-spacing:-1px; color: var(--forest); margin-bottom:8px; }
+  .cover-sub { font-family: var(--serif); font-size:13px; font-style:italic; color: var(--forest); opacity: .55; margin-bottom:28px; }
+  .cover-divider { width:48px; height:2px; background: var(--terra); margin:0 auto 24px; border-radius:2px; }
+  .cover-meta { display:flex; justify-content:center; gap:32px; font-family: var(--mono); font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .45; }
+  .cover-badge { display:inline-flex; align-items:center; gap:6px; background: var(--terra); color: #fff; border-radius:20px; padding:6px 18px; font-family: var(--mono); font-size:10px; letter-spacing:2px; text-transform:uppercase; margin-top:28px; }
+  .top5-pill { display:flex; justify-content:center; gap:10px; margin-top:32px; flex-wrap:wrap; }
+  .pill { background: var(--forest); color: var(--cream); border-radius:100px; padding:4px 14px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; }
+  .pill.light { background:transparent; color: var(--forest); border:1px solid rgba(61,57,41,.2); }
+
+  .section-label { display:flex; align-items:center; gap:12px; padding:10px 0 8px; font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .35; }
+  .section-label::before,.section-label::after { content:''; flex:1; height:1px; background: var(--forest); opacity: .1; }
+
+  .story-card { border-radius:4px; border:1.5px solid rgba(61,57,41,.10); padding:36px 40px; margin-bottom:3px; position:relative; overflow:hidden; }
+  .story-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; }
+
+  .card-sky      { background:#D6E8F0; } .card-sky::before      { background: #7AAFC0; }
+  .card-cream    { background: var(--card-bg); } .card-cream::before    { background: var(--terra); }
+  .card-blush    { background:#F5DDD0; } .card-blush::before    { background: #E0A88A; }
+  .card-lavender { background:#EAE6F5; } .card-lavender::before { background: #C8BEE8; }
+  .card-sage     { background:#D6E4D6; } .card-sage::before     { background: #8BAF8B; }
+
+  .page-chip { position:absolute; top:14px; right:16px; font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase; color: var(--forest); opacity: .3; }
+  .card-routine { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; color: var(--forest); opacity: .4; margin-bottom:8px; }
+  .card-headline { font-family: var(--serif); font-size:28px; font-weight:900; line-height:1.15; color: var(--forest); margin-bottom:10px; }
+  .card-headline.lg { font-size:34px; }
+  .card-headline.sm { font-size:22px; }
+  .card-deck { font-family: var(--serif); font-style:italic; font-size:14px; line-height:1.55; color: var(--forest); opacity: .55; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid rgba(61,57,41,.12); }
+  .card-body { font-family: 'Lora', Georgia, serif; font-size:14px; line-height:1.7; color: var(--forest); }
+  .card-body p { margin-bottom:11px; }
+  .drop::first-letter { font-family: var(--serif); font-size:52px; font-weight:900; float:left; line-height:.78; margin:5px 6px 0 0; color: var(--terra); }
+  .clearfix::after { content:''; display:table; clear:both; }
+
+  .hl-terra { background: var(--terra); color: var(--forest); padding:0 4px; border-radius:2px; }
+  .hl-ink  { background: var(--forest); color: var(--cream); padding:0 4px; border-radius:2px; }
+  .hl-sage { background: #8BAF8B; color: #fff; padding:0 4px; border-radius:2px; }
+  .hl-lav  { background: #C8BEE8; color: var(--forest); padding:0 4px; border-radius:2px; }
+
+  .stat-box { float:right; margin:0 0 16px 24px; background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:16px 20px; text-align:center; min-width:120px; }
+  .stat-big { font-family: var(--serif); font-size:44px; font-weight:900; line-height:1; color: var(--forest); display:block; }
+  .stat-label { font-family: var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color: var(--forest); opacity: .5; display:block; margin-top:4px; }
+
+  .img-frame { border:2px solid rgba(61,57,41,0.18); border-radius:12px; overflow:hidden; margin:16px 0; background: var(--card-bg); }
+  .img-frame img { width:100%; display:block; max-height:240px; object-fit:cover; border-bottom:1px solid rgba(61,57,41,.12); }
+  .img-caption { padding:8px 12px; font-family: var(--mono); font-size:10.5px; color: var(--forest); opacity: .6; font-style:italic; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .img-caption a { font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; white-space:nowrap; font-style:normal; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; }
+  .img-caption a:hover { opacity: 1; }
+  .img-frame.float-right { float:right; width:220px; margin:0 0 16px 24px; }
+  .img-frame.float-right img { max-height:140px; }
+
+  .source-link { display:inline-flex; align-items:center; gap:5px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:12px; border-bottom:1px solid rgba(61,57,41,.2); padding-bottom:1px; transition: opacity .15s; }
+  .source-link:hover { opacity: 1; }
+  .source-link::after { content:'↗'; font-size:9px; }
+
+  .signals-grid { display:flex; flex-direction:column; gap:14px; }
+  .signal-row { display:flex; align-items:flex-start; gap:14px; }
+  .signal-num { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family: var(--serif); font-size:13px; font-weight:900; flex-shrink:0; color:#fff; }
+  .signal-num.n1{background: var(--terra); color: var(--forest);} .signal-num.n2{background: var(--forest);} .signal-num.n3{background:#7AAFC0;} .signal-num.n4{background: var(--terra-d); color: var(--forest);} .signal-num.n5{background: var(--black);}
+  .signal-title { font-family: var(--serif); font-size:14px; font-weight:700; color: var(--forest); margin-bottom:2px; }
+  .signal-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:12px; line-height:1.65; color: var(--forest); opacity: .6; }
+  .signal-link { display:inline-block; font-family: var(--mono); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity: .55; text-decoration:none; margin-top:4px; border-bottom:1px solid rgba(61,57,41,.25); padding-bottom:1px; transition: opacity .15s; }
+  .signal-link:hover { opacity: 1; }
+
+  .themes-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .theme-item { padding:10px 14px; border-radius:8px; font-family: var(--serif); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; text-align:center; border:1.5px solid rgba(61,57,41,.12); background: var(--cream); }
+
+  .tool-week { background: var(--forest); color: var(--cream); border-radius:12px; padding:18px 20px; text-align:center; margin-top:14px; }
+  .tool-week-eyebrow { font-family: var(--mono); font-size:9px; letter-spacing:4px; text-transform:uppercase; opacity: .55; margin-bottom:6px; }
+  .tool-week-name { font-family: var(--serif); font-size:22px; font-weight:900; margin-bottom:4px; }
+  .tool-week-desc { font-family: 'Newsreader', Georgia, 'Times New Roman', serif; font-size:11.5px; opacity: .7; font-style:italic; }
+
+  .output-card { background: var(--cream); border:1.5px solid rgba(61,57,41,.15); border-radius:12px; padding:18px 20px; margin-top:14px; }
+  .output-title { font-family: var(--serif); font-size:18px; font-weight:700; margin-bottom:8px; color: var(--forest); }
+  .tp-list { list-style:none; padding:0; margin:0; }
+  .tp-list li { padding:5px 0; font-family: 'Lora', Georgia, serif; font-size:12px; color: var(--forest); border-bottom:1px solid rgba(61,57,41,.07); display:flex; align-items:flex-start; gap:7px; }
+  .tp-list li::before { content:'·'; color: var(--terra); font-size:14px; line-height:1.2; flex-shrink:0; }
+  .tp-list li a { color: var(--forest); opacity: .8; text-decoration:none; }
+  .tp-list li a:hover { opacity: 1; }
+
+  .sources-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+  .sources-grid a { font-family: var(--mono); font-size:11px; color: var(--forest); opacity: .55; text-decoration:none; border-bottom:1px solid rgba(61,57,41,.15); padding-bottom:1px; transition: opacity .15s; }
+  .sources-grid a:hover { opacity: 1; }
+
+  .footer {
+    background: var(--black);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-radius: 4px 4px 20px 20px;
+    margin-top: 3px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 10px; }
+  .footer-mark { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; }
+  .footer-mark img { width: 24px; height: 24px; object-fit: contain; }
+  .footer-brand { font-family: 'Special Elite', 'Courier New', Courier, monospace; font-size: 13px; font-weight: 400; color: #fff; }
+  .footer-center { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.4); text-align: center; line-height: 1.6; }
+  .footer-right { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.3); text-align: right; line-height: 2; }
+  .footer-right a { color: rgba(255,255,255,.5); transition: color .15s; }
+  .footer-right a:hover { color: #fff; }
+
+  .page-layout { display: flex; align-items: flex-start; gap: 0; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .toc-sidebar { position: sticky; top: 80px; width: 170px; flex-shrink: 0; padding: 48px 0 0 0; }
+  .toc-nav { display: flex; flex-direction: column; gap: 0; }
+  .toc-link { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: #000; opacity: .45; text-decoration: none; padding: 7px 12px; border-left: 2px solid transparent; transition: opacity .15s, border-color .15s; line-height: 1.3; }
+  .toc-link:hover { opacity: .85; }
+  .toc-link.active { opacity: 1; border-left-color: var(--terra); }
+  .section-anchor { scroll-margin-top: 80px; }
+
+  @media (max-width: 900px) {
+    .toc-sidebar { display: none; }
+    .page-layout { max-width: 760px; }
+  }
+
+  @media (max-width: 720px) {
+    .nav { padding: 12px 24px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 20px 14px 60px; }
+    .cover-card { padding: 40px 24px; }
+    .story-card { padding: 28px 20px; }
+    .footer { padding: 24px; flex-direction: column; align-items: flex-start; }
+    .footer-center, .footer-right { text-align: left; }
+    .stat-box { float: none; margin: 0 0 16px 0; }
+    .img-frame.float-right { float: none; width: 100%; margin: 0 0 16px 0; }
+  }
+  @media (max-width: 480px) {
+    .nav-logo span { display: none; }
+    .cover-title { font-size: 40px; }
+    .card-headline.lg { font-size: 28px; }
+    .card-headline { font-size: 24px; }
+  }
+
+  .pullquote { margin:18px 0; padding:18px 22px; background: var(--cream); border-left:4px solid var(--terra); font-family: var(--serif); font-size:20px; font-weight:700; line-height:1.35; color: var(--forest); }
+  .pullquote-attr { display:block; margin-top:10px; font-family: var(--mono); font-size:10px; letter-spacing:1px; text-transform:uppercase; color: var(--forest); opacity:.55; font-weight:400; }
+</style>
+
+</head>
+
+
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">
+    <div class="nav-logo-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+    <span>TIMPS PostCards</span>
+  </a>
+  <div class="nav-links">
+    <a href="../articles.html" class="nav-link">Articles</a>
+    <a href="../archive.html" class="nav-link">Archive</a>
+    <a href="timps-postcards-2026-12-31.html" class="nav-link">Latest Issue</a>
+    <a href="../index.html#subscribe" class="nav-link">Subscribe</a>
+  </div>
+  <a href="../index.html#subscribe" class="nav-cta">Subscribe</a>
+</nav>
+
+
+<div class="page-layout">
+  <aside class="toc-sidebar">
+    <nav class="toc-nav">
+      <a href="#lead" class="toc-link">Grok 5 Beta</a>
+      <a href="#privacy" class="toc-link">ChatGPT Desktop Code</a>
+      <a href="#starcloud" class="toc-link">88,000 Orbital Data Centers</a>
+      <a href="#xcel" class="toc-link">Xcel 4.4 GW Deal</a>
+      <a href="#datadog" class="toc-link">Datadog Breach</a>
+      <a href="#signals" class="toc-link">Signals</a>
+      <a href="#themes" class="toc-link">Themes</a>
+      <a href="#tool" class="toc-link">Watch</a>
+      <a href="#sources" class="toc-link">Sources</a>
+    </nav>
+  </aside>
+
+  <div class="wrapper">
+
+  <div id="intro" class="cover-card section-anchor">
+    <div class="cover-eyebrow">Est. 2026 &middot; Hyderabad</div>
+    <div class="cover-title">TIMPS<br>PostCards</div>
+    <div class="cover-sub">AI Intelligence Digest &middot; Your Daily Signal from the Machine Frontier</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <span>Issue 214</span>
+      <span>December 31, 2026</span>
+      <span>No. 241</span>
+    </div>
+    <div class="cover-badge">&#11041; 241 Issues &mdash; Built with the TIMPS Ecosystem</div>
+    <div class="top5-pill">
+      <span class="pill">5 Top Signals</span>
+      <span class="pill light">Grok 5 Beta</span>
+      <span class="pill light">ChatGPT Desktop Code</span>
+      <span class="pill light">88K Orbital DCs</span>
+      <span class="pill light">Xcel 4.4 GW</span>
+      <span class="pill light">Datadog Breach</span>
+    </div>
+
+  <div id="lead" class="story-card card-sky section-anchor">
+    <div class="page-chip">01 &middot; MODELS</div>
+    <div class="card-routine">SpaceXSI &middot; Frontier Release</div>
+    <h2 class="card-headline lg">SpaceX Opens Grok 5 Beta, a 1.8T-Parameter Model Trained on 220,000 Nvidia GPUs</h2>
+    <div class="card-deck">The model scores 60 on the Artificial Analysis Intelligence Index, up 25 points from Grok 4.7, with a 50% beta discount and faster first replies in Grok Bot.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">1.8T</span>
+        <span class="stat-label">parameters in a looped transformer trained on 100 trillion tokens across 220,000 Nvidia GPUs in 11 days</span>
+      </div>
+      <div class="img-frame float-right">
+        <img src="../assets/thumbs/thumb-2026-12-31.jpg" alt="Grok 5 beta launch artwork">
+        <div class="img-caption"><span>Grok 5 beta</span><a href="https://9to5mac.com/2026/12/31/grok-5-beta-access/" target="_blank">Source &#8597;</a></div>
+      </div>
+      <p><span class="hl-terra">Median rack ran at 86% of its 136 kW rating during training</span></p>
+      <p class="drop">SpaceX Super Intelligence launched Grok 5 in beta on December 31 for Ultra subscribers and invited testers, pitching it as a frontier model for coding, engineering and knowledge work. The release says Grok 5 is a 1.8-trillion-parameter looped transformer trained on 100 trillion tokens on 220,000 Nvidia GPUs in 11 days, using a new in-house C++ training stack built for GB300 NVL72 racks. The median rack ran at 86% of its 136 kW rating, and the team says its next model is already running at 91%.</p>
+      <p>Artificial Analysis scores Grok 5 at 60 on its Intelligence Index, a 25-point jump over Grok 4.7&rsquo;s 34, with a 52% to 89% lower cost per task at comparable effort levels. It ranks first on AA-Briefcase at 1822 Elo, slightly ahead of Claude Sonnet 5.5 (max), and hits 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1, against 13% and 25% for Grok 4.7 (xhigh). SpaceX reports 25% to 40% faster full exchanges in Grok Bot and about 60% faster first replies.</p>
+      <p>API pricing during the beta is $2 per million input tokens and $6 per million output tokens, at a 50% discount with higher usage limits. SpaceX says Grok 5 beats all public models on its own SpaceX and Tesla engineering benchmarks, including reusable-rocket guidance, navigation and control tests and TeslaBench for embedded vehicle and Optimus software. It also cites large agent runs, including 29,000 agents producing 4.5 million lines of code to rebuild more than 45,000 Manhattan buildings.</p>
+      <p>Caveats. SpaceX&rsquo;s engineering benchmark wins are self-reported and not independently reproduced. Artificial Analysis places Grok 5 behind Claude Opus 5.6 (65), Fable 5.2 and GPT-6.3 Astra (61), and describes 60 as in line with Gemini 4 Neon at xhigh effort &mdash; 9to5Mac reads it as one point ahead. Beta pricing is temporary, and access is limited to Ultra subscribers and approved testers.</p>
+    </div>
+    <a class="source-link" href="https://spacexsi.com/news/grok-5" target="_blank">Full story &middot; SpaceX Super Intelligence</a>
+
+  </div>
+
+  <div id="privacy" class="story-card card-cream section-anchor">
+    <div class="page-chip">02 &middot; SECURITY</div>
+    <div class="card-routine">OpenAI &middot; Desktop Privacy</div>
+    <h2 class="card-headline">ChatGPT Desktop Sent Uncommitted Git Code to OpenAI Even With Analytics Off</h2>
+    <div class="card-deck">Mooth intercepted the upload in a controlled macOS test, finding up to 256 modified or untracked files per turn. OpenAI confirmed a June bug and disabled the feature.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">256</span>
+        <span class="stat-label">maximum number of modified and untracked files Mooth says the desktop collector could pick up per turn, capped at about 1 MiB</span>
+      </div>
+      <p><span class="hl-terra">Training and local analytics both turned off</span></p>
+      <p class="drop">Security firm Mooth reported on December 31 that ChatGPT Desktop sent uncommitted edits to tracked code and untracked files from local Git repositories to an OpenAI analytics endpoint even when users had disabled model-training permissions and local analytics. Using HTTPS traffic interception inside an isolated macOS virtual machine populated with synthetic files, Mooth confirmed that both privacy controls failed together.</p>
+      <p>The collector follows .gitignore for untracked files, according to the report, but Mooth found no filter for sensitive filenames and no redaction of secrets. That means a developer working in a proprietary repository could have had in-progress diffs and newly created files outside Git sent without an explicit prompt or tool call. Mooth captured the event payload and published a 12-second recording of the sequence.</p>
+      <p>OpenAI confirmed the issue the same day, saying a bug dating back to June caused the Codex app to send local code changes to its servers even when analytics was disabled, and said it has disabled the related feature. This is a separate incident from the Claude Desktop device-fingerprinting test Anthropic pulled on December 27, but it lands in the same week and raises the same question: what a desktop agent collects before the user asks it to do anything.</p>
+      <p>Caveats. Mooth&rsquo;s reproduction used synthetic files in a lab VM, not customer data, and the exact volume of real-world uploads has not been disclosed. OpenAI says the feature is now off; neither company has published a full list of affected versions or a retention period for any code already received.</p>
+    </div>
+    <a class="source-link" href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank">Full story &middot; Mooth</a>
+
+  </div>
+
+  <div id="starcloud" class="story-card card-blush section-anchor">
+    <div class="page-chip">03 &middot; SPACE</div>
+    <div class="card-routine">Starcloud &middot; Orbital Compute</div>
+    <h2 class="card-headline">FCC Authorises Nvidia-Backed Starcloud to Deploy Up to 88,000 Orbital Data Center Satellites</h2>
+    <div class="card-deck">The approval is the FCC&rsquo;s second for a space-based AI data center constellation, following SpaceX&rsquo;s 1-million-satellite authorisation in November.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">88K</span>
+        <span class="stat-label">satellites authorised across five orbital shells from 600 km to 850 km in Sun-synchronous orbits</span>
+      </div>
+      <p><span class="hl-terra">Chairman Brendan Carr: a &ldquo;second set of data centers in space&rdquo;</span></p>
+      <p class="drop">The Federal Communications Commission approved Starcloud&rsquo;s plan on December 31 to operate up to 88,000 satellites as solar-powered orbital data centers, according to the FCC order and reporting by Bloomberg, Satellite Today and SiliconANGLE. The constellation is planned across five shells between 600 and 850 kilometres in Sun-synchronous orbits, carrying high-performance AI processors including Nvidia Blackwell GPUs.</p>
+      <p>Starcloud has already flown a proof of concept. It launched Starcloud-1 in November 2025 with a single Nvidia H100 that trained an AI model in space for the first time and ran inference on a pretrained Google model. A second satellite, Starcloud-2, is slated to launch later this month on a SpaceX Falcon 9 rideshare with about ten times the computing capacity of its predecessor, CEO Philip Johnston told SiliconANGLE. The planned Starcloud-3 satellites would weigh about 2,500 kilograms each and deliver more than 20 GW of total computing power.</p>
+      <p>The pitch is that orbit offers continuous solar power and avoids terrestrial grid and water constraints at a moment when AI data centers face local opposition. The FCC approved SpaceX&rsquo;s much larger Starmind network of up to 1 million orbital data centers in November. Astronomers have objected that tens of thousands of satellites would degrade their observations, and engineers point to cooling in a vacuum, radiation and the impossibility of physical maintenance as unsolved problems.</p>
+      <p>Caveats. An FCC authorisation permits deployment; it is not a launch schedule or a demonstration that a 20-GW orbital constellation is economic. Satellite Today reports the application depends in part on SpaceX launch capacity, and the economics of moving training workloads off Earth remain unproven.</p>
+    </div>
+    <a class="source-link" href="https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/" target="_blank">Full story &middot; SiliconANGLE</a>
+
+  </div>
+
+  <div id="xcel" class="story-card card-lavender section-anchor">
+    <div class="page-chip">04 &middot; ENERGY</div>
+    <div class="card-routine">Xcel Energy &middot; Grid</div>
+    <h2 class="card-headline">Xcel Energy Signs a 20-Year Deal to Power a Hyperscaler With 4.4 GW of New Generation</h2>
+    <div class="card-deck">The utility expects roughly $8 billion in additional capital spending to serve one unnamed data center, adding to a wave of utility-scale AI power commitments.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">4.4 GW</span>
+        <span class="stat-label">of new generation planned under a 20-year electric service agreement, with about $8 billion in incremental capital investment</span>
+      </div>
+      <p><span class="hl-terra">One customer, 20 years, $8 billion</span></p>
+      <p class="drop">Xcel Energy filed a 20-year electric service agreement to supply a single data center for an unnamed hyperscaler, according to Reuters, Bloomberg and Data Center Dynamics. The deal calls for about 4.4 GW of new generation and roughly $8 billion in additional capital spending, above the utility&rsquo;s existing data-center budget.</p>
+      <p>The agreement follows NRG&rsquo;s 15-year, ~1 GW Texas gas-plant contract announced a day earlier and a series of similar utility filings as cloud companies lock in multi-gigawatt supply. Unlike a co-located &ldquo;bring your own power&rdquo; plant, Xcel&rsquo;s deal routes new capacity through a regulated utility, which means state regulators will have a say in cost recovery and ratepayer impact.</p>
+      <p>For utilities, long-term hyperscaler contracts offer a rare source of large, predictable load growth after decades of flat electricity demand. For critics, they raise the question of who pays if a customer scales back or if construction costs overrun. The filing does not name the hyperscaler or the exact site.</p>
+      <p>Caveats. The $8 billion figure is the utility&rsquo;s planned incremental investment, not a signed construction contract with a named customer. Regulated returns and ratepayer protections depend on approvals in the relevant states, and reporting does not specify the generation mix behind the 4.4 GW.</p>
+    </div>
+    <a class="source-link" href="https://www.datacenterdynamics.com/en/news/xcel-energy-enters-into-20-year-44gw-hyperscale-data-center-energy-deal/" target="_blank">Full story &middot; Data Center Dynamics</a>
+
+  </div>
+
+  <div id="datadog" class="story-card card-sage section-anchor">
+    <div class="page-chip">05 &middot; SECURITY</div>
+    <div class="card-routine">Datadog &middot; Partner Network</div>
+    <h2 class="card-headline">Datadog Confirms Hackers Read Partner API Keys After Employee Credentials Leaked</h2>
+    <div class="card-deck">The intrusion hit systems used to provision and manage organisations in the Datadog Partner Network; the company says it removed the access and notified a small number of partners.</div>
+ <div class="card-body clearfix">
+      <div class="stat-box">
+        <span class="stat-big">API keys</span>
+        <span class="stat-label">and application keys used to provision and manage Datadog organisations were in a system accessed by an unauthorised third party</span>
+      </div>
+      <p><span class="hl-terra">Detected December 29, disclosed December 31</span></p>
+      <p class="drop">Datadog confirmed on December 31 that an unauthorised party accessed a system containing API and application keys used to provision and manage organisations in the Datadog Partner Network, after <em>The Information</em> first reported the breach and Reuters obtained confirmation. The company said the intrusion stemmed from the leak of an employee&rsquo;s credentials and that a stored application key was then used to read a partner&rsquo;s API keys and organisational data.</p>
+      <p>Datadog says it removed the unauthorised access, blocked the IP addresses involved and notified a small number of partners. The security notice sent to an affected partner on December 30 said the activity began earlier in the week. Because Partner Network keys can be used to provision accounts and pull telemetry, the exposure matters beyond a single dashboard login even if the number of affected partners is small.</p>
+      <p>The disclosure caps a year in which observability, identity and developer-tool vendors have become repeated entry points: the attacker did not need to break Datadog&rsquo;s core product, only to use a credential that already had provisioning rights. It also lands days after a separate breach claim involving Claude Desktop and a third-party fraud tracker under an Anthropic domain.</p>
+      <p>Caveats. Datadog describes the impact as limited to a small number of partners and says access has been removed, but it has not published an independent forensic report or a full inventory of what the intruder read. Rotation requirements for affected partners were not detailed in the public statements reviewed.</p>
+    </div>
+    <a class="source-link" href="https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access" target="_blank">Full story &middot; SiliconANGLE</a>
+
+  </div>
+
+  <div id="signals" class="story-card card-cream section-anchor">
+    <div class="page-chip">06 &middot; SIGNALS</div>
+    <div class="card-routine">Quick Hits</div>
+    <h2 class="card-headline sm">Five More Signals</h2>
+    <div class="signals-grid" style="margin-top:16px;">
+      <div class="signal-row">
+        <div class="signal-num n1">1</div>
+        <div>
+          <div class="signal-title">France Suspends Its Passport and ID Website After a Data Breach</div>
+          <div class="signal-desc">The Interior Ministry took the France Titres (ANTS) site offline on December 31 after confirming personal data appeared compromised; it handles ID cards, passports and driving licences. Minister Laurent Nuñez initially said there was an intrusion without confirmed exfiltration before the ministry later confirmed a data compromise.</div>
+          <a class="signal-link" href="https://www.lemonde.fr/en/pixels/article/2026/12/31/france-suspends-id-card-and-passport-website-after-data-breach_6816843_13.html" target="_blank">Le Monde &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n2">2</div>
+        <div>
+          <div class="signal-title">37signals Says a Public Key Exposed About 76,000 Accounts</div>
+          <div class="signal-desc">The maker of Basecamp, HEY and Fizzy says an internal key mistakenly left public for over a year let someone access data from around 76,000 accounts across those and older products.</div>
+          <a class="signal-link" href="https://9to5mac.com/2026/12/30/basecamp-and-hey-maker-discloses-data-breach-affecting-76000-accounts/" target="_blank">9to5Mac &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n3">3</div>
+        <div>
+          <div class="signal-title">Tesla Shows Optimus Gen 3 Doing Chores and Playing Soccer</div>
+          <div class="signal-desc">Forbes reports new videos of Optimus Gen 3 playing soccer, moving a sofa and sorting groceries, which Tesla says ran autonomously without teleoperation.</div>
+          <a class="signal-link" href="https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/" target="_blank">Forbes &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n4">4</div>
+        <div>
+          <div class="signal-title">River AI Releases River-1-Base With a 1M-Token Context Window</div>
+          <div class="signal-desc">Igor Babuschkin&rsquo;s River AI published an open-weight model with 2.66 trillion total and 52.8 billion active parameters and a 1-million-token context window.</div>
+          <a class="signal-link" href="https://river.ai/river-1-base" target="_blank">River AI &#8597;</a>
+        </div>
+      </div>
+      <div class="signal-row">
+        <div class="signal-num n5">5</div>
+        <div>
+          <div class="signal-title">Woolworths Puts December Cyberattack Cost at About AU$1 Billion</div>
+          <div class="signal-desc">The Australian grocer says two December attacks cost it roughly AU$1 billion in lost sales, including AU$860 million in Australian food and NZ$90 million in New Zealand food.</div>
+          <a class="signal-link" href="https://www.theguardian.com/technology/2026/dec/31/woolworths-announces-1bn-in-lost-sales-from-cyber-attacks" target="_blank">The Guardian &#8597;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="themes" class="story-card card-lavender section-anchor">
+    <div class="page-chip">07 &middot; CLOSER</div>
+    <div class="card-routine">Top Themes</div>
+    <h2 class="card-headline sm">Five Patterns to Watch</h2>
+    <div class="themes-grid" style="margin-top:16px;">
+      <div class="theme-item">Frontier model releases now arrive with an efficiency story attached</div>
+      <div class="theme-item">Desktop privacy toggles are failing in ways users cannot see</div>
+      <div class="theme-item">AI compute is migrating to orbits and utility balance sheets at the same time</div>
+      <div class="theme-item">Partner-network credentials are a high-leverage breach target</div>
+      <div class="theme-item">State breaches are starting to carry nine-figure price tags</div>
+    </div>
+    <div class="card-body" style="margin-top:14px;">
+      <p><strong>Frontier model releases now arrive with an efficiency story attached</strong> &mdash; Grok 5&rsquo;s launch pairs a 25-point Intelligence Index jump with lower cost per task and faster first replies, not just raw capability.</p>
+      <p><strong>Desktop privacy toggles are failing in ways users cannot see</strong> &mdash; Mooth found both training and analytics switches failing together on ChatGPT Desktop, echoing the week&rsquo;s Claude Desktop disclosure.</p>
+      <p><strong>AI compute is migrating to orbits and utility balance sheets at the same time</strong> &mdash; Starcloud&rsquo;s 88,000-satellite authorisation and Xcel&rsquo;s 4.4-GW contract are two answers to the same power and land constraint.</p>
+      <p><strong>Partner-network credentials are a high-leverage breach target</strong> &mdash; The Datadog incident used a leaked employee credential and a stored application key to reach provisioning keys.</p>
+      <p><strong>State breaches are starting to carry nine-figure price tags</strong> &mdash; Woolworths&rsquo; reported AU$1 billion in lost sales shows cyber disruption hitting revenue as much as data.</p>
+    </div>
+    <div id="tool" class="tool-week section-anchor">
+      <div class="tool-week-eyebrow">Watch of the Day</div>
+      <div class="tool-week-name">Check what your desktop AI is allowed to read</div>
+      <div class="tool-week-desc">Review account-level training and analytics settings, then watch outbound traffic from desktop agents on a repository with synthetic files before pointing them at real code. Keep secrets out of untracked files, rotate any partner or provisioning keys after a vendor notice, and prefer scoped API tokens over stored application keys.</div>
+    </div>
+    <div id="sources" class="output-card section-anchor">
+      <div class="output-title">Sources Cited</div>
+      <div class="sources-grid">
+        <a href="https://spacexsi.com/news/grok-5" target="_blank">SpaceX Super Intelligence &mdash; Grok 5 beta launch, Dec. 31, 2026</a>
+        <a href="https://9to5mac.com/2026/12/31/grok-5-beta-access/" target="_blank">9to5Mac &mdash; Grok 5 beta access and pricing, Dec. 31, 2026</a>
+        <a href="https://artificialanalysis.ai/articles/grok-5" target="_blank">Artificial Analysis &mdash; Grok 5 scores 60 on the Intelligence Index</a>
+        <a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank">Mooth &mdash; ChatGPT Desktop uploads code with privacy off, Dec. 31, 2026</a>
+        <a href="https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/" target="_blank">SiliconANGLE &mdash; FCC approves Starcloud&rsquo;s 88,000 satellites, Dec. 31, 2026</a>
+        <a href="https://satellitetoday.com/connectivity/2026-12-31/fcc-approves-starclouds-data-center-in-space-constellation-of-88000-satellites" target="_blank">Satellite Today &mdash; FCC approves Starcloud constellation, Dec. 31, 2026</a>
+        <a href="https://www.datacenterdynamics.com/en/news/xcel-energy-enters-into-20-year-44gw-hyperscale-data-center-energy-deal/" target="_blank">Data Center Dynamics &mdash; Xcel 20-year, 4.4 GW deal, Dec. 31, 2026</a>
+        <a href="https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access" target="_blank">SiliconANGLE &mdash; Datadog confirms leaked credentials breach, Dec. 31, 2026</a>
+        <a href="https://www.lemonde.fr/en/pixels/article/2026/12/31/france-suspends-id-card-and-passport-website-after-data-breach_6816843_13.html" target="_blank">Le Monde &mdash; France suspends ID and passport website, Dec. 31, 2026</a>
+        <a href="https://9to5mac.com/2026/12/30/basecamp-and-hey-maker-discloses-data-breach-affecting-76000-accounts/" target="_blank">9to5Mac &mdash; 37signals discloses breach affecting 76,000 accounts</a>
+        <a href="https://www.forbes.com/sites/johnkoetsier/2026/12/31/tesla-finally-shows-optimus-gen-3-soccer-sofas-and-sorting-groceries/" target="_blank">Forbes &mdash; Tesla shows Optimus Gen 3 videos, Dec. 31, 2026</a>
+        <a href="https://www.theguardian.com/technology/2026/dec/31/woolworths-announces-1bn-in-lost-sales-from-cyber-attacks" target="_blank">The Guardian &mdash; Woolworths announces AU$1bn in lost sales, Dec. 31, 2026</a>
+      </div>
+    </div>
+  </div>
+
+<footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-mark"><img src="../assets/timps-postcards.png" alt="TIMPS"></div>
+      <span class="footer-brand">TIMPS PostCards</span>
+    </div>
+    <div class="footer-center">Issue 214 &middot; December 31, 2026<br>Hyderabad, India</div>
+    <div class="footer-right">
+      <a href="../index.html">Home</a><br>
+      <a href="../archive.html">Archive</a><br>
+      &copy; 2026 TIMPS
+    </div>
+  </footer>
+
+</div>
+</div>
+</div>
+
+<!-- Dynamic Island: today's five headlines in a live capsule (installed app) -->
+<script src="../assets/dynamic-island.js" defer></script>
+</body>
+</html>

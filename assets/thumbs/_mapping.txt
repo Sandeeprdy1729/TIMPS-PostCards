@@ -198,3 +198,4 @@
 2026-12-27	211	thumb-2026-12-27.jpg	Chatbots Drop Safe Medical Advice in Most Conversations When Patients Push Back	safety
 2026-12-29	212	thumb-2026-12-29.jpg	A Zero-Day in Ansible Galaxy Exposed 62 GitHub Tokens While Red Hat Kept the Registry Offline	hack
 2026-12-30	213	thumb-2026-12-30.jpg	The NSA Names P-256 and Ed25519 as Algorithms at Risk From AI-Assisted Codebreaking	hack
+2026-12-31	214	thumb-2026-12-31.jpg	SpaceX Opens Grok 5 Beta, a 1.8T-Parameter Model Trained on 220,000 Nvidia GPUs	chip
