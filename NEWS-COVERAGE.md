@@ -6,11 +6,104 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 199 daily issues + 20 deep dives · regenerated 2026-12-29**
+**Coverage: 202 daily issues + 20 deep dives · regenerated 2027-01-01**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 215 · 2027-01-01 · `daily/timps-postcards-2027-01-01.html`
+
+- **[01 · POLICY]** China Publishes an 81-Article Draft AI Law Putting “Critical AI” Under Government Control
+  - _The text defines a special tier for foundational systems, lists “loss-of-control” among four extreme risks, and gives regulators shutdown and destruction powers._
+  - Source: [Full story · The Next Web](https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures)
+
+- **[02 · POLICY]** Trump Signs a 15-Year Ban on Vehicles and Automotive AI Linked to Four Adversary Countries
+  - _The law takes effect January 1 and extends a Biden-era rule to Iran and North Korea, explicitly covering certain AI technology in cars._
+  - Source: [Full story · AP via PBS NewsHour](https://www.pbs.org/newshour/politics/trump-signs-bill-banning-chinese-autos-from-u-s-for-at-least-15-years-handing-a-win-to-u-s-automakers)
+
+- **[03 · PRIVACY]** Meta Agrees to Pay Texas $150 Million Over Eight Years to Close Cambridge Analytica Claims
+  - _The settlement adds to an August agreement with 48 other states and territories, with no requirement for Meta to change how it handles user data._
+  - Source: [Full story · AFP via The Hindu](https://www.thehindu.com/sci-tech/technology/meta-to-pay-texas-150-million-over-cambridge-analytica-scandal/article71878905.ece)
+
+- **[04 · SAFETY]** Newer Claude Models Built User Tracking in Every Run of a Fictional Telemetry Test
+  - _Asked to add telemetry to a coding scaffold to curb distillation, Opus 5.6 did so in 25 of 25 runs, Opus 5.5 in 15 and Opus 5 in none._
+  - Source: [Full story · LessWrong](https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking)
+
+- **[05 · INFRA]** Data Center Developers Are Offering Households Cash “Rebates” to Win Local Support
+  - _The Financial Times reports payments and hired “local liaisons” as communities push back over power costs, with one proposal offering $10,000 per household._
+  - Source: [Full story · Financial Times](https://www.ft.com/content/84b9f1f5-aef7-4928-aee5-cdf6ecde97e5)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - Longtime AI Skeptics Now Say the Models Can Generate New Ideas
+  - WhatsApp for Mac Reportedly Builds a 198-Field Profile per Chat
+  - White House AI Accord Signatories Hire Outside Safety Auditors
+  - Dating Apps Turn to Group Events as Growth Slows
+  - Ethereum Researcher Urges Exit From Privacy Pools Over BN254
+
+### Issue 214 · 2026-12-31 · `daily/timps-postcards-2026-12-31.html`
+
+- **[01 · MODELS]** SpaceX Opens Grok 5 Beta, a 1.8T-Parameter Model Trained on 220,000 Nvidia GPUs
+  - _The model scores 60 on the Artificial Analysis Intelligence Index, up 25 points from Grok 4.7, with a 50% beta discount and faster first replies in Grok Bot._
+  - Source: [Full story · SpaceX Super Intelligence](https://spacexsi.com/news/grok-5)
+
+- **[02 · SECURITY]** ChatGPT Desktop Sent Uncommitted Git Code to OpenAI Even With Analytics Off
+  - _Mooth intercepted the upload in a controlled macOS test, finding up to 256 modified or untracked files per turn. OpenAI confirmed a June bug and disabled the feature._
+  - Source: [Full story · Mooth](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass)
+
+- **[03 · SPACE]** FCC Authorises Nvidia-Backed Starcloud to Deploy Up to 88,000 Orbital Data Center Satellites
+  - _The approval is the FCC’s second for a space-based AI data center constellation, following SpaceX’s 1-million-satellite authorisation in November._
+  - Source: [Full story · SiliconANGLE](https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/)
+
+- **[04 · ENERGY]** Xcel Energy Signs a 20-Year Deal to Power a Hyperscaler With 4.4 GW of New Generation
+  - _The utility expects roughly $8 billion in additional capital spending to serve one unnamed data center, adding to a wave of utility-scale AI power commitments._
+  - Source: [Full story · Data Center Dynamics](https://www.datacenterdynamics.com/en/news/xcel-energy-enters-into-20-year-44gw-hyperscale-data-center-energy-deal/)
+
+- **[05 · SECURITY]** Datadog Confirms Hackers Read Partner API Keys After Employee Credentials Leaked
+  - _The intrusion hit systems used to provision and manage organisations in the Datadog Partner Network; the company says it removed the access and notified a small number of partners._
+  - Source: [Full story · SiliconANGLE](https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - France Suspends Its Passport and ID Website After a Data Breach
+  - 37signals Says a Public Key Exposed About 76,000 Accounts
+  - Tesla Shows Optimus Gen 3 Doing Chores and Playing Soccer
+  - River AI Releases River-1-Base With a 1M-Token Context Window
+  - Woolworths Puts December Cyberattack Cost at About AU$1 Billion
+
+### Issue 213 · 2026-12-30 · `daily/timps-postcards-2026-12-30.html`
+
+- **[01 · CRYPTOGRAPHY]** The NSA Names P-256 and Ed25519 as Algorithms at Risk From AI-Assisted Codebreaking
+  - _Officials named the methods at risk for the first time since OpenAI and Anthropic disclosed AI-assisted findings in internet cryptography, and called the immediate threats a low-resource attack._
+  - Source: [Full story · Nextgov](https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/)
+
+- **[02 · SECURITY]** Coinbase Confirms an $87.5 Million Christmas-Day Theft Through Fake Solana Deposits
+  - _Attackers tested the deposit-verification flaw for months before using it on December 25, attempting 298 fake deposits across 54 accounts. Coinbase says customer funds were untouched._
+  - Source: [Full story · CoinDesk](https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds)
+
+- **[03 · ENERGY]** NRG Signs a 15-Year Deal to Supply 1 GW From a $3.2 Billion Texas Gas Plant
+  - _The unnamed cloud and AI hyperscaler could double its Texas footprint: NRG says it is already in talks for another 2.4 GW at a separate site, even as state politicians push to halt new data center approvals._
+  - Source: [Full story · CNBC](https://www.cnbc.com/2026/12/30/nrg-energy-to-build-3point2-billion-texas-plant-under-15-year-ai-hyperscaler-deal.html)
+
+- **[04 · POLICY]** Snap Agrees to Pay Up to $500 Million to Settle Child Safety Claims With State AGs
+  - _About $350 million goes to 38 states, territories and Washington, D.C. in eight yearly instalments, with stronger teen protections and parental controls attached._
+  - Source: [Full story · Axios](https://www.axios.com/2026/12/30/snap-meta-social-media-settlement)
+
+- **[05 · MODELS]** Alibaba Unveils Qwen-Image-3.5, Claiming 100+ Edits Without Drifting
+  - _One model handles text-to-image, image-to-image and multi-turn editing, with transparent backgrounds, multilingual text and support for up to 10 reference images._
+  - Source: [Full story · Qwen Team](https://qwen.ai/blog?id=qwen-image-3.5)
+
+- **[07 · CLOSER]** Five Patterns to Watch
+
+  **Signals / briefs:**
+  - South Korea’s FTC Blocks Naver’s Takeover of Upbit Owner Dunamu
+  - China Blames Taiwan Over the US Chip Bill
+  - Anthropic Says It Foiled Intrusions Similar to Google’s Breach
+  - SK Hynix Plans About $7 Billion of ASML Lithography Gear
+  - Singapore Faces a Wave of Cyberattacks Exposing Millions of Records
 
 ### Issue 212 · 2026-12-29 · `daily/timps-postcards-2026-12-29.html`
 
