@@ -1,0 +1,167 @@
+{
+  "date": "2027-01-02",
+  "generated_at_utc": "2027-01-02T14:41:03.956026Z",
+  "status": "ok",
+  "selected_story_count": 10,
+  "feeds": [
+    {
+      "source": "Techmeme",
+      "url": "https://www.techmeme.com/feed.xml",
+      "ok": true,
+      "count": 15,
+      "status": "ok"
+    },
+    {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+      "ok": true,
+      "count": 60,
+      "status": "ok"
+    },
+    {
+      "source": "The Hindu",
+      "url": "https://www.thehindu.com/sci-tech/science/feeder/default.rss",
+      "ok": true,
+      "count": 60,
+      "status": "ok"
+    },
+    {
+      "source": "Mint",
+      "url": "https://www.livemint.com/rss/technology",
+      "ok": true,
+      "count": 35,
+      "status": "ok"
+    },
+    {
+      "source": "NDTV",
+      "url": "https://feeds.feedburner.com/NDTV-LatestNews",
+      "ok": true,
+      "count": 20,
+      "status": "ok"
+    },
+    {
+      "source": "India Today",
+      "url": "https://www.indiatoday.in/rss/home",
+      "ok": true,
+      "count": 133,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "artificial intelligence OR AI models when:1d",
+      "url": "https://news.google.com/rss/search?q=artificial%20intelligence%20OR%20AI%20models%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 70,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "OpenAI OR Anthropic OR DeepMind OR Claude OR GPT when:1d",
+      "url": "https://news.google.com/rss/search?q=OpenAI%20OR%20Anthropic%20OR%20DeepMind%20OR%20Claude%20OR%20GPT%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 100,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "AI chips OR Nvidia OR GPUs OR data centers when:1d",
+      "url": "https://news.google.com/rss/search?q=AI%20chips%20OR%20Nvidia%20OR%20GPUs%20OR%20data%20centers%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 100,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "AI safety OR AI regulation OR AI policy when:1d",
+      "url": "https://news.google.com/rss/search?q=AI%20safety%20OR%20AI%20regulation%20OR%20AI%20policy%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 100,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "AI research OR machine learning breakthrough when:1d",
+      "url": "https://news.google.com/rss/search?q=AI%20research%20OR%20machine%20learning%20breakthrough%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 4,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "cybersecurity OR AI breach OR zero-day when:1d",
+      "url": "https://news.google.com/rss/search?q=cybersecurity%20OR%20AI%20breach%20OR%20zero-day%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 95,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "robotics OR quantum computing OR autonomous when:1d",
+      "url": "https://news.google.com/rss/search?q=robotics%20OR%20quantum%20computing%20OR%20autonomous%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 74,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "AI startup funding OR AI infrastructure when:1d",
+      "url": "https://news.google.com/rss/search?q=AI%20startup%20funding%20OR%20AI%20infrastructure%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 59,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "site:thehindu.com AI OR technology OR science when:1d",
+      "url": "https://news.google.com/rss/search?q=site%3Athehindu.com%20AI%20OR%20technology%20OR%20science%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 100,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "site:livemint.com AI OR technology when:1d",
+      "url": "https://news.google.com/rss/search?q=site%3Alivemint.com%20AI%20OR%20technology%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 100,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "site:business-standard.com AI OR technology when:1d",
+      "url": "https://news.google.com/rss/search?q=site%3Abusiness-standard.com%20AI%20OR%20technology%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 96,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "site:ndtv.com AI OR technology when:1d",
+      "url": "https://news.google.com/rss/search?q=site%3Andtv.com%20AI%20OR%20technology%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 100,
+      "status": "ok"
+    },
+    {
+      "source": "Google News",
+      "query": "site:indiatoday.in AI OR technology OR science when:1d",
+      "url": "https://news.google.com/rss/search?q=site%3Aindiatoday.in%20AI%20OR%20technology%20OR%20science%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
+      "ok": true,
+      "count": 100,
+      "status": "ok"
+    },
+    {
+      "source": "Hacker News",
+      "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=20",
+      "ok": true,
+      "count": 20,
+      "status": "ok"
+    }
+  ],
+  "summary": {
+    "ok": 20,
+    "failed": 0,
+    "empty": 0,
+    "total_items": 1441
+  }
+}

@@ -6,11 +6,40 @@
 
 **How to use:** search this file for a candidate's keywords before finalising a future issue. A match on headline angle, central fact, or company-story means it is already covered — skip it.
 
-**Coverage: 202 daily issues + 20 deep dives · regenerated 2027-01-01**
+**Coverage: 203 daily issues + 20 deep dives · regenerated 2027-01-02**
 
 ---
 
 ## Daily PostCards — already covered (newest first)
+
+### Issue 216 · 2027-01-02 · `daily/timps-postcards-2027-01-02.html`
+
+- **[01 · SAFETY]** New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours
+  - _AI-NEW YORK/:New York’s AI safety law takes effect, requiring developers to report critical incidents within 72_
+  - Source: [Full story · Google News](https://www.thehindu.com/sci-tech/technology/new-yorks-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours/article71882555.ece)
+
+- **[02 · SIGNAL]** China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks
+  - _The Guardian : China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks — Draft legislation would give Beijing powers to shut down AI systems,..._
+  - Source: [Full story · Techmeme](https://www.techmeme.com/270101/p15#a270101p15)
+
+- **[03 · CHIP]** A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York
+  - _The Verge : A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York — As of today, AI and social media users in many states are..._
+  - Source: [Full story · Techmeme](https://www.techmeme.com/270101/p12#a270101p12)
+
+- **[04 · SAFETY]** EU officials say they are seeking ways to adapt copyright laws to strengthen rights holders' bargaining power in negotiations with AI labs over training data
+  - _Barbara Moens / Financial Times : EU officials say they are seeking ways to adapt copyright laws to strengthen rights holders' bargaining power in negotiations with AI labs over training data — The European Commission is planning a..._
+  - Source: [Full story · Techmeme](https://www.techmeme.com/270102/p2#a270102p2)
+
+- **[05 · HACK]** Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security
+  - _Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security_
+  - Source: [Full story · Mint](https://www.livemint.com/technology/amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai-tech-information-security-11798814639399.html)
+
+  **Signals / briefs:**
+  - US approves plan to launch 88,000 satellites to power AI from space - The Morning
+  - PitchBook: US startups raised a record $618.5B in 2026, over 40% of it in Q1 and nearly double the 2025 total, with AI startups accounting for 80% of funding (Todd Bishop/GeekWire
+  - 10 Rising South Korean AI Companies to Watch in 2027: FuriosaAI, Rebellions, Upstage and the Robot Makers - International Business Times Australia
+  - AI-driven cyber threats, DPDP compliance deadline to accelerate Indias cybersecurity spending in 2027
+  - Do you own AI, or does it own you? Replit CEO raises a big question after Claude row
 
 ### Issue 215 · 2027-01-01 · `daily/timps-postcards-2027-01-01.html`
 
