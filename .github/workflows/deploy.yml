@@ -16,14 +16,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Inject Beehiiv Publication ID from secret
-        # Reads BEEHIIV_PUB_ID from GitHub repo secrets and writes config.js
-        # so the real ID is never stored in the repo source code.
+      - name: Generate config.js from secrets
+        # Generates runtime config; keep secrets out of the repo source.
         run: |
-          echo "window.BEEHIIV_PUB_ID = '${{ secrets.BEEHIIV_PUB_ID }}';" > config.js
-          echo "window.GOATCOUNTER_CODE = '${{ secrets.GOATCOUNTER_CODE }}';" >> config.js
+          echo "window.GOATCOUNTER_CODE = '${{ secrets.GOATCOUNTER_CODE }}';" > config.js
           echo "window.PUSH_API = '${{ secrets.PUSH_API }}';" >> config.js
           echo "window.VAPID_PUBLIC_KEY = '${{ secrets.VAPID_PUBLIC_KEY }}';" >> config.js
+          echo "window.SUBSTACK_PUBLICATION_URL = '${{ vars.SUBSTACK_PUBLICATION_URL || 'https://sandeepthummala.substack.com' }}';" >> config.js
           echo "config.js generated for deployment"
 
       - name: Setup Pages

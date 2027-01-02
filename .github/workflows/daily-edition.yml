@@ -1,0 +1,101 @@
+name: Daily TIMPS PostCards Edition
+
+# Runs daily and generates an issue following the daily-html-creator workflow:
+# fetch news, dedupe against NEWS-COVERAGE.md, real lead thumbnail, issue HTML,
+# wire index/archive/articles, regenerate coverage, then commit and push.
+#
+# Commits use the repo owner's git identity so the daily commit appears in the
+# repository history AND on the GitHub contribution graph (green square),
+# provided the email is verified on the GitHub account and main is the default branch.
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # 02:30 UTC daily
+  workflow_dispatch:
+    inputs:
+      issue_date:
+        description: "Override issue date (YYYY-MM-DD), blank = today UTC"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-edition
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: python -m pip install --quiet Pillow
+
+      - name: Generate daily issue
+        env:
+          ISSUE_DATE: ${{ inputs.issue_date }}
+          MIN_STORIES: "10"
+        run: python3 scripts/generate_daily_issue.py
+
+      - name: Validate generated outputs
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET, sys
+          root = pathlib.Path('.')
+          # latest.json must parse cleanly when present
+          p = root / 'latest.json'
+          if p.exists():
+              json.loads(p.read_text(encoding='utf-8'))
+              print('[validate] latest.json OK')
+          else:
+              print('[validate] latest.json not present (skipped)')
+          # rss.xml must be valid XML when present
+          r = root / 'rss.xml'
+          if r.exists():
+              ET.fromstring(r.read_text(encoding='utf-8', errors='ignore'))
+              print('[validate] rss.xml OK')
+          else:
+              print('[validate] rss.xml not present (skipped)')
+          # feed health log must exist and show enough selected stories
+          h = root / 'data/source-health.json'
+          if not h.exists():
+              print('[validate] ERROR: data/source-health.json missing')
+              sys.exit(1)
+          health = json.loads(h.read_text(encoding='utf-8'))
+          count = int(health.get('selected_story_count') or 0)
+          if count < 10 or health.get('status') != 'ok':
+              print(f'[validate] ERROR: unhealthy feed/status: {health.get("status")} count={count}')
+              sys.exit(1)
+          print(f'[validate] source-health.json OK (count={count}, status={health.get("status")})')
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "Sandeeprdy1729"
+          git config user.email "sandeepreddythummala1729@gmail.com"
+          git add daily/timps-postcards-*.html \
+                  assets/thumbs/thumb-*.jpg \
+                  assets/thumbs/_mapping.txt \
+                  index.html archive.html articles.html \
+                  articles/article-*.html \
+                  NEWS-COVERAGE.md \
+                  data/source-health.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Add Issue $(date -u +%F): automated daily PostCards edition"
+          git push origin main

@@ -1,4 +1,4 @@
-const { list, del } = require("@vercel/blob");
+const { list, del, get } = require("@vercel/blob");
 const webpush = require("web-push");
 
 const SUBS_PREFIX = "subs/";
@@ -55,8 +55,17 @@ module.exports = async function handler(req, res) {
       blobs.map(async (blob) => {
         let subscription;
         try {
-          const resp = await fetch(blob.url);
-          subscription = await resp.json();
+          // Private blob stores require authenticated access; use the SDK (BLOB_READ_WRITE_TOKEN / OIDC).
+          // Fallback to blob.url fetch for legacy public blobs.
+          try {
+            const result = await get(blob.url, { access: "private" });
+            if (!result || !result.stream) throw new Error("private blob not readable");
+            subscription = JSON.parse(await new Response(result.stream).text());
+          } catch (privateErr) {
+            const resp = await fetch(blob.url);
+            if (!resp.ok) throw privateErr;
+            subscription = await resp.json();
+          }
         } catch (err) {
           throw err;
         }

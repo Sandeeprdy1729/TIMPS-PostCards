@@ -2,6 +2,7 @@ const crypto = require("crypto");
 const { put, del } = require("@vercel/blob");
 
 const SUBS_PREFIX = "subs/";
+const ALLOWED_ORIGIN = (process.env.ALLOWED_ORIGIN || "https://sandeeprdy1729.github.io").replace(/\/$/, "");
 
 function idFor(endpoint) {
   return crypto.createHash("sha256").update(endpoint).digest("hex").slice(0, 32);
@@ -19,10 +20,26 @@ function parseBody(body) {
   return body;
 }
 
-module.exports = async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+function setCors(req, res) {
+  const origin = req.headers.origin || "";
+  // Allow only the configured production origin (and same-origin/non-browser requests).
+  if (origin && origin === ALLOWED_ORIGIN) {
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+  } else if (!origin) {
+    // Non-browser/server calls (no Origin header) are not CORS-restricted.
+    res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
+  }
   res.setHeader("Access-Control-Allow-Methods", "POST, DELETE, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+}
+
+module.exports = async function handler(req, res) {
+  setCors(req, res);
+  const origin = req.headers.origin || "";
+  if (origin && origin !== ALLOWED_ORIGIN) {
+    return res.status(403).json({ error: "origin not allowed" });
+  }
   if (req.method === "OPTIONS") return res.status(204).end();
 
   const subscription = parseBody(req.body);
@@ -34,7 +51,7 @@ module.exports = async function handler(req, res) {
       }
       const pathname = SUBS_PREFIX + idFor(subscription.endpoint) + ".json";
       await put(pathname, JSON.stringify(subscription), {
-        access: "public",
+        access: "private",
         addRandomSuffix: false,
         allowOverwrite: true,
         contentType: "application/json",
