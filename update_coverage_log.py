@@ -9,8 +9,9 @@ import datetime
 import glob
 import html
 import re
+from pathlib import Path
 
-ROOT = "/Users/sandeepreddy/timps-newsletter"
+ROOT = str(Path(__file__).resolve().parent)
 OUT = f"{ROOT}/NEWS-COVERAGE.md"
 
 TAG = re.compile(r"<[^>]+>")
