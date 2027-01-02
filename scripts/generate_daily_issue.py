@@ -11,6 +11,7 @@ Designed to run in GitHub Actions (daily cron) or locally.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import datetime as dt
 import email.utils
 import html
@@ -75,22 +76,81 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-OUTLET_TAIL = re.compile(
-    r"\s*(?:[-–|]|\()\s*(?:[A-Za-z .'/&-]{1,45}/)?"
-    r"(?:The Times of India|Times of India|Yahoo News(?: Canada)?|The Hindu|Mint|"
+OUTLET_NAMES = (
+    r"The Times of India|Times of India|Yahoo News(?: Canada)?|The Hindu|Mint|Livemint|"
     r"Business Standard|NDTV|India Today|TechGig|Inc42|Forbes|Bloomberg|Reuters|"
     r"AFP|AP|CNBC|TechCrunch|The Verge|Wired|Financial Times|The Guardian|"
     r"Tom's Hardware|Ars Technica|WSJ|Wall Street Journal|Artificial Analysis|"
-    r"The Next Web|TNW|STAT|Science|Nature|MIT Technology Review|The Information)\s*\)?\s*$",
-    re.I,
+    r"The Next Web|TNW|STAT|Science|Nature|MIT Technology Review|The Information|"
+    r"The Morning|Techmeme|Hacker News|GeekWire|International Business Times(?: Australia)?|"
+    r"BW Disrupt|The Hans India|Claude Support|Vietnam\.vn|New York Post"
 )
+
+
+def outlet_pattern(names: str) -> re.Pattern:
+    return re.compile(
+        r"\s*(?:\(\s*(?:[A-Za-z .'/&-]{1,45}/)?(?:" + names + r")\s*\)"
+        r"|[-–|—]\s*(?:[A-Za-z .'/&-]{1,45}/)?(?:" + names + r"))\s*$",
+        re.I,
+    )
+
+
+OUTLET_TAIL = outlet_pattern(OUTLET_NAMES)
+OUTLET_SUFFIX_RE = outlet_pattern(OUTLET_NAMES)
+BARE_OUTLET_RE = re.compile(r"\s+(?:" + OUTLET_NAMES + r")\s*$", re.I)
+OUTLET_MENTION_RE = re.compile(r"\b(?:" + OUTLET_NAMES + r"|FT)\b", re.I)
+BYLINE_PREFIX_RE = re.compile(
+    r"^(?:[A-Z][A-Z0-9 .'-]{1,25}/:\s*|"
+    r"(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,3}\s*/\s*)?[A-Z][A-Za-z .'/-]{1,45}\s*:\s*)"
+)
+BOILERPLATE_RE = re.compile(
+    r"(?i)\b(subscribe|sign up|newsletter|cookie|privacy policy|terms of use|"
+    r"advertisement|sponsored|share this|follow us|read more|continue reading|"
+    r"all rights reserved|get the latest|download the app|enable javascript|"
+    r"skip to content|sign in|log in|comment now|post a comment|"
+    r"photo credit|subscription benefits|unlock these|this is a techmeme archive page|"
+    r"comprehensive, up-to-date news coverage|aggregated from sources all over the world|"
+    r"latest news from|view the full context on techmeme)\b"
+)
+ROUNDUP_RE = re.compile(
+    r"(?i)\b(a look at|roundup|round-up|laws taking effect|state tech laws|"
+    r"what to watch|best .* of|top \d+|things to know)\b"
+)
+PROPER_PHRASE_RE = re.compile(r"\b(?:[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)\b")
+TECHMEME_OUTBOUND_RE = re.compile(r'<A\s+CLASS="ourh"\s+HREF="(https?://[^"]+)"', re.I)
+
+PUBLISHER_NAMES = {
+    "thehindu.com": "The Hindu", "livemint.com": "Mint", "theguardian.com": "The Guardian",
+    "theverge.com": "The Verge", "techcrunch.com": "TechCrunch", "reuters.com": "Reuters",
+    "bloomberg.com": "Bloomberg", "ft.com": "Financial Times", "wired.com": "Wired",
+    "arstechnica.com": "Ars Technica", "cnbc.com": "CNBC", "nytimes.com": "The New York Times",
+    "indiatoday.in": "India Today", "ndtv.com": "NDTV", "business-standard.com": "Business Standard",
+    "geekwire.com": "GeekWire", "thenextweb.com": "The Next Web", "statnews.com": "STAT",
+    "nature.com": "Nature", "science.org": "Science", "technologyreview.com": "MIT Technology Review",
+    "theinformation.com": "The Information", "forbes.com": "Forbes", "apnews.com": "AP",
+    "claude.com": "Anthropic Support",
+}
+
+
+def publisher_from_url(url: str) -> str:
+    try:
+        host = urllib.parse.urlparse(url).netloc.lower().replace("www.", "")
+    except Exception:
+        return ""
+    for domain, name in PUBLISHER_NAMES.items():
+        if host == domain or host.endswith("." + domain):
+            return name
+    return ""
 
 
 def clean_title(raw: str) -> str:
     t = clean(raw or "")
     t = re.sub(r"\s*\|\s*Explained\s*$", "", t, flags=re.I)
     t = OUTLET_TAIL.sub("", t)
-    t = re.sub(r"\s*[-–|]\s+[A-Za-z][A-Za-z0-9 .&']{2,35}$", "", t) if len(t) > 90 else t
+    t = OUTLET_SUFFIX_RE.sub("", t)
+    t = re.sub(r"\s+[-|]\s+(?:[A-Z][A-Za-z0-9.&'-]*\s*){1,4}(?:\.(?:com|in|vn|org|net|io|ai))?$", "", t) if len(t) > 70 else t
+    t = re.sub(r"\s*\([^)]*/[^)]*$", "", t)
+    t = re.sub(r"\s*\([^)]*$", "", t)
     return t.strip(" -–|()")
 
 
@@ -189,6 +249,48 @@ def title_sim(a: str, b: str) -> float:
     return len(sa & sb) / max(1, len(sa | sb))
 
 
+ENTITIES_STOP = {"the", "of", "for", "and", "in", "on", "to", "a", "an", "by", "with", "at", "from"}
+NAMED_STOP = {
+    "ai", "us", "eu", "uk", "un", "the", "new", "top", "ceo", "and", "of", "for", "in", "on",
+    "to", "a", "an", "government", "report", "reports", "says", "say", "law", "laws", "tech",
+    "data", "model", "models", "chip", "chips", "space", "cyber", "security", "startups",
+}
+
+
+def salient_entities(title: str) -> set[str]:
+    """Multiword proper nouns that pin a story to a specific place, body or event."""
+    out = set()
+    for m in PROPER_PHRASE_RE.finditer(title or ""):
+        words = [w for w in m.group(0).split() if w.lower() not in ENTITIES_STOP]
+        if len(words) >= 2:
+            out.add(" ".join(words).lower())
+    return out
+
+
+def named_tokens(title: str) -> set[str]:
+    return {
+        w.lower().strip(".,'’\"()")
+        for w in (title or "").split()
+        if w[:1].isupper() and len(w) > 2 and w.lower().strip(".,'’\"()") not in NAMED_STOP
+    }
+
+
+def same_event(a: str, b: str) -> bool:
+    """Catch roundups and alternate takes on a story already selected."""
+    shared_multi = salient_entities(a) & salient_entities(b)
+    shared_names = named_tokens(a) & named_tokens(b)
+    nums = {n for n in re.findall(r"\b\d[\d,.]*\b", a or "") if len(n) >= 4} & {
+        n for n in re.findall(r"\b\d[\d,.]*\b", b or "") if len(n) >= 4
+    }
+    if bool(ROUNDUP_RE.search(a) or ROUNDUP_RE.search(b)) and (shared_multi or shared_names or nums):
+        return True
+    if shared_multi or len(shared_names) >= 2:
+        return True
+    if (shared_names or nums) and title_sim(a, b) >= 0.11:
+        return True
+    return False
+
+
 def load_coverage_text() -> str:
     return COVERAGE.read_text(encoding="utf-8", errors="ignore").lower() if COVERAGE.exists() else ""
 
@@ -254,6 +356,9 @@ HARD_EXCLUDE = {
     "sexual", "abuse", "rape", "murdered", "celebrity", "cricket match", "ipl",
     "train", "railways", "metro", "road", "highway", "airport", "tourism", "hotel",
     "share price", "sensex", "nifty", "gold price", "petrol", "diesel", "auction",
+    "prank", "custody", "detained", "sweet shop", "food safety", "poses as", "posed as",
+    "fake identity", "cheated", "scam", "fraud case", "cop", "police",
+    "exam questions", "tgt-pgt", "protests in", "aspirant", "viral for",
 }
 
 
@@ -291,19 +396,26 @@ def cluster_and_rank(items: list[dict], phrases: list[set[str]]) -> list[dict]:
             continue
         found = None
         for c in clusters:
-            if title_sim(it["title"], c["title"]) >= 0.58:
+            if title_sim(it["title"], c["title"]) >= 0.58 or same_event(it["title"], c["title"]):
                 found = c
                 break
         if found:
             found["dupes"] += 1
             found["sources"].add(it.get("source", ""))
-            # prefer richer summary / non-google link
-            if len(it.get("summary", "")) > len(found.get("summary", "")):
+            found.setdefault("all_summaries", [found.get("summary", "")]).append(it.get("summary", ""))
+            # prefer a specific story title over a generic roundup, plus richer copy
+            it_roundup = bool(ROUNDUP_RE.search(it["title"]))
+            c_roundup = bool(ROUNDUP_RE.search(found["title"]))
+            if c_roundup and not it_roundup:
+                found["title"] = it["title"]
+                found["link"] = it["link"]
+            if len(it.get("summary", "")) > len(found.get("summary", "")) and not it_roundup:
                 found["summary"] = it["summary"]
             if "news.google.com" in found.get("link", "") and "news.google.com" not in it.get("link", ""):
                 found["link"] = it["link"]
         else:
-            clusters.append({**it, "dupes": 1, "sources": {it.get("source", "")}})
+            clusters.append({**it, "dupes": 1, "sources": {it.get("source", "")},
+                             "all_summaries": [it.get("summary", "")]})
     def score(c: dict) -> float:
         s = relevance(c["title"]) * 1.5
         srcs = c.get("sources", set())
@@ -315,7 +427,7 @@ def cluster_and_rank(items: list[dict], phrases: list[set[str]]) -> list[dict]:
         if srcs & {"Techmeme", "Hacker News", "The Hindu", "Mint"}:
             s += 1.0
         if "news.google.com" in c.get("link", ""):
-            s -= 0.5
+            s -= 3.0
         # freshness hint
         pub = c.get("published", "")
         try:
@@ -359,9 +471,10 @@ def select_diverse(pool: list[dict], n: int, already: list[dict] | None = None, 
     seen_topics = {topic_bucket(x["title"]) for x in baseline}
     for c in pool:
         b = topic_bucket(c["title"])
-        if b in seen_topics or b == "other":
+        if b in seen_topics or b == "other" or "news.google.com" in c.get("link", ""):
             continue
-        if any(title_sim(c["title"], x["title"]) >= threshold for x in chosen + baseline):
+        if any(title_sim(c["title"], x["title"]) >= threshold or same_event(c["title"], x["title"])
+               for x in chosen + baseline):
             continue
         chosen.append(c)
         seen_topics.add(b)
@@ -369,9 +482,10 @@ def select_diverse(pool: list[dict], n: int, already: list[dict] | None = None, 
             return chosen
     # Pass 2: relax topic constraint, keep lexical dissimilarity
     for c in pool:
-        if c in chosen:
+        if c in chosen or "news.google.com" in c.get("link", ""):
             continue
-        if any(title_sim(c["title"], x["title"]) >= threshold for x in chosen + baseline):
+        if any(title_sim(c["title"], x["title"]) >= threshold or same_event(c["title"], x["title"])
+               for x in chosen + baseline):
             continue
         chosen.append(c)
         if len(chosen) == n:
@@ -457,10 +571,229 @@ CARD_CLASSES = ["card-sky", "card-cream", "card-lavender", "card-sky", "card-cre
 def clean_summary(raw: str) -> str:
     """Strip RSS boilerplate, trailing outlet tags and 'read more' noise."""
     s = clean(raw or "")
+    s = BYLINE_PREFIX_RE.sub("", s)
+    s = OUTLET_TAIL.sub("", s)
+    s = OUTLET_SUFFIX_RE.sub("", s)
     s = re.sub(r"(?i)\s*(?:read more|continue reading|full story|click here|article)\s*$", "", s)
     s = re.sub(r"(?i)\s+[-|–]\s+[A-Za-z0-9 .&']{2,45}$", "", s)
     s = re.sub(r"(?i)^getty images\s*", "", s)
-    return s.strip() or "Developing story. See source for full details."
+    s = BARE_OUTLET_RE.sub("", s)
+    return s.strip(" -–|—:()")
+
+
+_PAGE_CACHE: dict[str, str] = {}
+_RESOLVED_CACHE: dict[str, str] = {}
+
+META_DESCRIPTION_PATTERNS = [
+    r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\']([^"\']+)["\']',
+    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:description["\']',
+    r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)["\']',
+    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']description["\']',
+    r'<meta[^>]+name=["\']twitter:description["\'][^>]+content=["\']([^"\']+)["\']',
+]
+
+
+def fetch_page_cached(url: str, timeout: int = 20) -> str | None:
+    if not url:
+        return None
+    if url in _PAGE_CACHE:
+        return _PAGE_CACHE[url]
+    try:
+        raw = fetch(url, timeout=timeout)
+    except Exception as e:
+        print(f"[warn] article {url}: {e}")
+        _PAGE_CACHE[url] = ""
+        return None
+    _PAGE_CACHE[url] = raw
+    return raw
+
+
+def extract_article_copy(url: str) -> dict:
+    """Pull meta description and opening article paragraphs for a real 4-5 line brief."""
+    raw = fetch_page_cached(url, timeout=15)
+    if not raw:
+        return {"meta": "", "paragraphs": [], "publisher_url": ""}
+    publisher_url = ""
+    if "techmeme.com" in url:
+        # Scope to the specific item on the Techmeme archive page, not its lead story.
+        frag = re.search(r"#a?(\d{6}p\d+)", url)
+        scope = raw
+        if frag:
+            pos = raw.find(f'ID="{frag.group(1)}"')
+            if pos >= 0:
+                scope = raw[pos:pos + 6000]
+        m = TECHMEME_OUTBOUND_RE.search(scope)
+        if m:
+            publisher_url = html.unescape(m.group(1))
+            pub_raw = fetch_page_cached(publisher_url, timeout=15)
+            if not pub_raw:
+                return {"meta": "", "paragraphs": [], "publisher_url": publisher_url}
+            raw = pub_raw
+    meta = ""
+    for pat in META_DESCRIPTION_PATTERNS:
+        m = re.search(pat, raw, re.I)
+        if m:
+            candidate = clean(m.group(1))
+            if len(candidate) > 40 and not re.search(r"(?i)view the full context on techmeme", candidate):
+                meta = candidate
+                break
+    body = re.search(r"<article\b[^>]*>(.*?)</article>", raw, re.S | re.I)
+    scope = body.group(1) if body else raw
+    scope = re.sub(r"(?is)<(script|style|nav|footer|aside|form|header)\b[^>]*>.*?</\1>", " ", scope)
+    paragraphs = []
+    for m in re.finditer(r"<p\b[^>]*>(.*?)</p>", scope, re.S | re.I):
+        text = clean(m.group(1))
+        if 70 <= len(text) <= 1200 and not BOILERPLATE_RE.search(text):
+            paragraphs.append(text)
+        if len(paragraphs) >= 6:
+            break
+    return {"meta": meta, "paragraphs": paragraphs, "publisher_url": publisher_url}
+
+
+def split_sentences(text: str) -> list[str]:
+    text = re.sub(r"(?<=[.!?])\s+(?=[A-Z\"“])", "\n", text)
+    return [s.strip() for s in text.split("\n") if len(s.strip()) >= 30]
+
+
+def is_headline_echo(text: str, title: str) -> bool:
+    a, b = normalize_title(text), normalize_title(title)
+    if not a or not b:
+        return False
+    if b and (b in a or (len(a) > 30 and a in b)):
+        return True
+    return title_sim(text, title) >= 0.5
+
+
+def build_rich_description(story: dict, target: int = 420, minimum: int = 330) -> str:
+    """Assemble a clear 4-5 line description from real article copy, never a headline echo."""
+    title = story["title"]
+    art = story.get("article") or {}
+    pools = []
+    if art.get("meta"):
+        pools.append(clean_summary(art["meta"]))
+    pools.extend(clean_summary(p) for p in art.get("paragraphs", []))
+    pools.extend(clean_summary(s) for s in story.get("all_summaries", []))
+    pools.append(clean_summary(story.get("summary", "")))
+
+    sentences: list[str] = []
+    seen: set[str] = set()
+    for pool in pools:
+        for sent in split_sentences(pool):
+            if (BOILERPLATE_RE.search(sent) or is_headline_echo(sent, title)
+                    or len(sent) > 380 or len(OUTLET_MENTION_RE.findall(sent)) >= 2):
+                continue
+            key = normalize_title(sent)[:120]
+            if key in seen:
+                continue
+            seen.add(key)
+            sentences.append(sent)
+
+    out: list[str] = []
+    total = 0
+    for sent in sentences:
+        if total >= minimum and len(out) >= 2:
+            break
+        if out and total + len(sent) > target + 90:
+            continue
+        out.append(sent)
+        total += len(sent) + 1
+        if total >= target:
+            break
+    desc = " ".join(out).strip()
+
+    if len(desc) < minimum:
+        # Fallback: cleaned feed text with any exact headline prefix removed.
+        feed = clean_summary(story.get("summary", ""))
+        if feed.lower().startswith(title.lower()[:50]):
+            feed = feed[len(title):].strip(" -–—:|")
+        if len(feed) >= 60 and not is_headline_echo(feed, title) and feed not in desc:
+            desc = (desc + " " + feed).strip()
+    return desc or "See the linked report for full details."
+
+
+def build_story_copy(story: dict) -> tuple[str, str]:
+    """Return (deck, 4-5 line body description) from real publisher copy."""
+    title = story["title"]
+    art = story.get("article") or {}
+    pools = []
+    if art.get("meta"):
+        pools.append(clean_summary(art["meta"]))
+    pools.extend(clean_summary(p) for p in art.get("paragraphs", []))
+    pools.extend(clean_summary(s) for s in story.get("all_summaries", []))
+    pools.append(clean_summary(story.get("summary", "")))
+
+    sentences: list[str] = []
+    for pool in pools:
+        for sent in split_sentences(pool):
+            if (BOILERPLATE_RE.search(sent) or is_headline_echo(sent, title)
+                    or len(sent) > 380 or len(OUTLET_MENTION_RE.findall(sent)) >= 2):
+                continue
+            if any(title_sim(sent, prev) >= 0.55 for prev in sentences):
+                continue
+            sentences.append(sent)
+
+    body: list[str] = []
+    total = 0
+    for sent in sentences:
+        if total >= 330 and len(body) >= 2:
+            break
+        if body and total + len(sent) > 510:
+            continue
+        body.append(sent)
+        total += len(sent) + 1
+    desc = " ".join(body).strip()
+
+    # Deck is a distinct one-sentence angle, never an echo of the headline.
+    deck = ""
+    deck_pools = ([clean_summary(art["meta"])] if art.get("meta") else []) + [
+        clean_summary(s) for s in story.get("all_summaries", [])
+    ]
+    first_sent = split_sentences(desc)[0] if split_sentences(desc) else desc[:220]
+    for pool in deck_pools:
+        for sent in split_sentences(pool):
+            if 45 <= len(sent) <= 230 and not BOILERPLATE_RE.search(sent) and not is_headline_echo(sent, title):
+                if title_sim(sent, first_sent) >= 0.55:
+                    continue
+                deck = sent
+                break
+        if deck:
+            break
+    if not deck and desc:
+        first = split_sentences(desc)
+        deck = first[0] if first else desc[:220]
+    if len(deck) > 230:
+        deck = deck[:227].rsplit(" ", 1)[0] + "..."
+    return deck, (desc or "See the linked report for full details.")
+
+
+def enrich_stories(stories: list[dict], limit: int = 24) -> None:
+    """Fetch publisher copy concurrently so every card has a real 4-5 line brief."""
+    def one(c: dict) -> None:
+        try:
+            url = resolve_real_url(c.get("link", ""))
+            c["resolved_link"] = url
+            if "news.google.com" in url:
+                # Google News article pages are JS shells; never use their boilerplate as copy.
+                summ = clean_summary(c.get("summary", ""))
+                c["article"] = {"meta": "", "paragraphs": [], "publisher_url": ""}
+                c["deck"], c["description"] = summ, summ
+                return
+            c["article"] = extract_article_copy(url)
+            pub = (publisher_from_url(c["article"].get("publisher_url") or "") or
+                   publisher_from_url(url))
+            if pub:
+                c["primary_source"] = pub
+            elif c.get("primary_source") == "Google News" and len(c.get("sources") or []) > 1:
+                others = sorted(set(c["sources"]) - {"Google News"})
+                if others:
+                    c["primary_source"] = others[0]
+            c["deck"], c["description"] = build_story_copy(c)
+        except Exception as e:
+            print(f"[warn] enrich {c['title'][:60]}: {e}")
+            c["deck"], c["description"] = clean_summary(c.get("summary", "")), clean_summary(c.get("summary", ""))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        list(ex.map(one, stories[:limit]))
 
 
 def short_label(title: str, maxlen: int = 26) -> str:
@@ -478,17 +811,17 @@ def build_story_card(idx: int, story: dict) -> str:
     n = idx + 1
     source = html.escape(story.get("primary_source") or next(iter(story.get("sources") or ["Web"])))
     title = html.escape(story["title"])
-    summary = html.escape(clean_summary(story.get("summary") or ""))
+    desc = html.escape(story.get("description") or clean_summary(story.get("summary") or ""))
+    card_deck = html.escape(story.get("deck") or desc[:230])
     link = html.escape(story.get("resolved_link") or story.get("link") or "#")
-    deck = summary[:240].rsplit(" ", 1)[0] + ("..." if len(summary) > 240 else "")
     tag = html.escape(pick_icon(story["title"]).upper())
     return f"""  <div id="s{n}" class="story-card {CARD_CLASSES[idx % len(CARD_CLASSES)]} section-anchor">
     <div class="page-chip">{n:02d} &middot; {tag}</div>
     <div class="card-routine">{source}</div>
     <h2 class="card-headline {'lg' if idx == 0 else ''}">{title}</h2>
-    <div class="card-deck">{deck}</div>
+    <div class="card-deck">{card_deck}</div>
     <div class="card-body clearfix">
-      <p>{summary}</p>
+      <p>{desc}</p>
     </div>
     <a class="source-link" href="{link}" target="_blank">Full story &middot; {source}</a>
 
@@ -499,10 +832,9 @@ def build_story_card(idx: int, story: dict) -> str:
 def build_signal(story: dict, i: int) -> str:
     source = html.escape(story.get("primary_source") or next(iter(story.get("sources") or ["Web"])))
     title = html.escape(story["title"])
-    summ = clean_summary(story.get("summary") or "")
-    desc = summ.split(". ")[0].strip()
-    if len(desc) > 190:
-        desc = desc[:187].rsplit(" ", 1)[0] + "..."
+    desc = story.get("description") or clean_summary(story.get("summary") or "")
+    if len(desc) > 285:
+        desc = desc[:285].rsplit(" ", 1)[0] + "..."
     if not desc:
         desc = "See source for details."
     link = html.escape(story.get("resolved_link") or story.get("link") or "#")
@@ -520,12 +852,16 @@ def resolve_real_url(url: str) -> str:
     # Google News RSS links redirect; try to resolve to publisher URL.
     if "news.google.com" not in url:
         return url
+    if url in _RESOLVED_CACHE:
+        return _RESOLVED_CACHE[url]
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=20) as r:
-            return r.geturl()
+        with urllib.request.urlopen(req, timeout=15) as r:
+            out = r.geturl()
     except Exception:
-        return url
+        out = url
+    _RESOLVED_CACHE[url] = out
+    return out
 
 
 def extract_og_image(page_url: str) -> str | None:
@@ -618,7 +954,7 @@ def build_issue_html(date: dt.date, issue: int, publication_no: int, stories: li
     d_long = format_date_long(date)
     d_short = format_date_human(date)
     headline = html.escape(stories[0]["title"])
-    lead_deck = clean_summary(stories[0]["summary"])
+    lead_deck = stories[0].get("description") or clean_summary(stories[0]["summary"])
     deck = html.escape(lead_deck[:300].rsplit(" ", 1)[0] + ("..." if len(lead_deck) > 300 else ""))
     style = template_style(latest)
     toc = "\n".join(
@@ -929,11 +1265,14 @@ def main() -> None:
         write_source_health(date, feed_health, len(clusters), status="aborted_insufficient_stories")
         print(f"[error] Only {len(clusters)} unique stories after dedupe; aborting to avoid a thin issue.")
         sys.exit(1)
-    for c in clusters[:10]:
+    for c in clusters[:24]:
         c["primary_source"] = sorted(c["sources"])[0]
-
-    stories = select_diverse(clusters, 5)
-    signals = select_diverse([c for c in clusters if c not in stories], 5, already=stories)
+    enrich_stories(clusters[:24], limit=24)
+    # Only publish stories backed by real 4-5 line publisher prose.
+    usable = [c for c in clusters[:24] if len(c.get("description") or "") >= 280]
+    pool = usable if len(usable) >= 10 else clusters[:24]
+    stories = select_diverse(pool, 5)
+    signals = select_diverse([c for c in pool if c not in stories], 5, already=stories)
     thumb_name = f"thumb-{date.isoformat()}.jpg"
     dest = THUMBS / thumb_name
     has_thumb = download_lead_image(stories, dest)
@@ -957,7 +1296,7 @@ def main() -> None:
             s["link"] = s["resolved_link"]
 
     headline = stories[0]["title"]
-    lead_deck = clean_summary(stories[0]["summary"])
+    lead_deck = stories[0].get("description") or clean_summary(stories[0]["summary"])
     deck = lead_deck[:300].rsplit(" ", 1)[0] + ("..." if len(lead_deck) > 300 else "")
     issue_path = DAILY / f"timps-postcards-{date.isoformat()}.html"
     html_out = build_issue_html(date, issue, publication_no, stories, signals, latest)
