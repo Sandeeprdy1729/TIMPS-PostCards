@@ -116,15 +116,19 @@ def parse_rss(xml_text: str, source: str) -> list[dict]:
     return items
 
 
-def fetch_google_news() -> list[dict]:
+def fetch_google_news() -> tuple[list[dict], list[dict]]:
     out = []
+    health = []
     for q in GOOGLE_NEWS_QUERIES:
         url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q) + "&hl=en-IN&gl=IN&ceid=IN:en"
         try:
-            out.extend(parse_rss(fetch(url), "Google News"))
+            items = parse_rss(fetch(url), "Google News")
+            out.extend(items)
+            health.append({"source": "Google News", "query": q, "url": url, "ok": True, "count": len(items), "status": "ok" if items else "empty"})
         except Exception as e:
             print(f"[warn] google news {q}: {e}")
-    return out
+            health.append({"source": "Google News", "query": q, "url": url, "ok": False, "count": 0, "status": "error", "error": str(e)[:200]})
+    return out, health
 
 
 def fetch_techmeme() -> tuple[list[dict], list[dict]]:
