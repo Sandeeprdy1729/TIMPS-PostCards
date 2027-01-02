@@ -14,32 +14,32 @@
 
 ### Issue 216 · 2027-01-02 · `daily/timps-postcards-2027-01-02.html`
 
-- **[01 · SAFETY]** New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours
-  - _AI-NEW YORK/:New York’s AI safety law takes effect, requiring developers to report critical incidents within 72_
-  - Source: [Full story · Google News](https://www.thehindu.com/sci-tech/technology/new-yorks-ai-safety-law-takes-effect-requiring-developers-to-report-critical-incidents-within-72-hours/article71882555.ece)
+- **[01 · SIGNAL]** Anthropic says it mistakenly shared Claude chat, project, and artifact titles with Sift from June 2024 to December 2026, plus mobile location data in some cases
+  - _Anthropic is also drawing fresh criticism for allegedly routing user data to third-party fraud-prevention service Sift via an undisclosed CNAME cloaking system._
+  - Source: [Full story · India Today](https://www.techmeme.com/270101/p10#a270101p10)
 
-- **[02 · SIGNAL]** China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks
-  - _The Guardian : China's draft AI bill includes measures to prevent extreme risks, including AI models escaping human control and launching autonomous cyber-attacks — Draft legislation would give Beijing powers to shut down AI systems,..._
-  - Source: [Full story · Techmeme](https://www.techmeme.com/270101/p15#a270101p15)
+- **[02 · CHIP]** Donald Trump won’t sign China AI chip Bill but will let it become law
+  - _President called the export-control legislation an unnecessary measure that would harm ties with China and reduce Chinese dependence on U.S. technology_
+  - Source: [Full story · The Hindu](https://www.thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece)
 
-- **[03 · CHIP]** A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York
-  - _The Verge : A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York — As of today, AI and social media users in many states are..._
-  - Source: [Full story · Techmeme](https://www.techmeme.com/270101/p12#a270101p12)
+- **[03 · SIGNAL]** The Indian government grants satellite communication licenses to SpaceX Starlink, Reliance Jio, and Eutelsat OneWeb, which are now awaiting spectrum allocation
+  - _The Indian government has granted satellite communication licences to Starlink, Reliance Jio and OneWeb, clearing a major regulatory hurdle for satellite broadband services._
+  - Source: [Full story · Mint](https://www.techmeme.com/270102/p1#a270102p1)
 
-- **[04 · SAFETY]** EU officials say they are seeking ways to adapt copyright laws to strengthen rights holders' bargaining power in negotiations with AI labs over training data
-  - _Barbara Moens / Financial Times : EU officials say they are seeking ways to adapt copyright laws to strengthen rights holders' bargaining power in negotiations with AI labs over training data — The European Commission is planning a..._
-  - Source: [Full story · Techmeme](https://www.techmeme.com/270102/p2#a270102p2)
+- **[04 · HACK]** AI could upend cybersecurity; online world will never be the same again: Vaishnaw
+  - _“Build Safer Models”: Ashwini Vaishnaw Challenges AI Developers as India Eyes New Online Safety Rules Pragativadi_
+  - Source: [Full story · Mint](https://www.livemint.com/technology/ai-could-upend-cybersecurity-online-world-will-never-be-the-same-again-vaishnaw-11798791853045.html)
 
-- **[05 · HACK]** Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security
-  - _Amid cyber threats, RBI starts hiring chiefs for AI, tech, information security_
-  - Source: [Full story · Mint](https://www.livemint.com/technology/amid-cyber-threats-rbi-starts-hiring-chiefs-for-ai-tech-information-security-11798814639399.html)
+- **[05 · HACK]** Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says
+  - _Google did not address whether the underlying model weights were copied_
+  - Source: [Full story · The Hindu](https://www.thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece)
 
   **Signals / briefs:**
-  - US approves plan to launch 88,000 satellites to power AI from space - The Morning
-  - PitchBook: US startups raised a record $618.5B in 2026, over 40% of it in Q1 and nearly double the 2025 total, with AI startups accounting for 80% of funding (Todd Bishop/GeekWire
-  - 10 Rising South Korean AI Companies to Watch in 2027: FuriosaAI, Rebellions, Upstage and the Robot Makers - International Business Times Australia
-  - AI-driven cyber threats, DPDP compliance deadline to accelerate Indias cybersecurity spending in 2027
-  - Do you own AI, or does it own you? Replit CEO raises a big question after Claude row
+  - Google reports cyber intrusion, says attacker copied code from two Gemini AI models
+  - Incoming House Speaker Hakeem Jeffries calls for a pause on advanced AI model development "until we can center the safety of the American people and humanity"
+  - Microsoft AI chief predicts major rogue AI incident, medical breakthroughs in 2027
+  - US-based Arcee releases open-weight base models, the 426B-parameter Neo-Flash, trained in ~19 days, and the 206B-parameter Neo-Lite, trained on 65T tokens (Arcee AI
+  - Former OpenAI, Anthropic researchers detail effort to lower safety standards, court documents show
 
 ### Issue 215 · 2027-01-01 · `daily/timps-postcards-2027-01-01.html`
 

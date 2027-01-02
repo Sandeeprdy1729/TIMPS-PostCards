@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "generated_at_utc": "2027-01-02T14:41:03.956026Z",
+  "generated_at_utc": "2027-01-02T15:27:19.994156Z",
   "status": "ok",
   "selected_story_count": 10,
   "feeds": [
@@ -51,7 +51,7 @@
       "query": "artificial intelligence OR AI models when:1d",
       "url": "https://news.google.com/rss/search?q=artificial%20intelligence%20OR%20AI%20models%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
       "ok": true,
-      "count": 70,
+      "count": 73,
       "status": "ok"
     },
     {
@@ -66,9 +66,10 @@
       "source": "Google News",
       "query": "AI chips OR Nvidia OR GPUs OR data centers when:1d",
       "url": "https://news.google.com/rss/search?q=AI%20chips%20OR%20Nvidia%20OR%20GPUs%20OR%20data%20centers%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
-      "ok": true,
-      "count": 100,
-      "status": "ok"
+      "ok": false,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "source": "Google News",
@@ -82,9 +83,10 @@
       "source": "Google News",
       "query": "AI research OR machine learning breakthrough when:1d",
       "url": "https://news.google.com/rss/search?q=AI%20research%20OR%20machine%20learning%20breakthrough%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
-      "ok": true,
-      "count": 4,
-      "status": "ok"
+      "ok": false,
+      "count": 0,
+      "status": "error",
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "source": "Google News",
@@ -99,7 +101,7 @@
       "query": "robotics OR quantum computing OR autonomous when:1d",
       "url": "https://news.google.com/rss/search?q=robotics%20OR%20quantum%20computing%20OR%20autonomous%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
       "ok": true,
-      "count": 74,
+      "count": 78,
       "status": "ok"
     },
     {
@@ -123,7 +125,7 @@
       "query": "site:livemint.com AI OR technology when:1d",
       "url": "https://news.google.com/rss/search?q=site%3Alivemint.com%20AI%20OR%20technology%20when%3A1d&hl=en-IN&gl=IN&ceid=IN:en",
       "ok": true,
-      "count": 100,
+      "count": 89,
       "status": "ok"
     },
     {
@@ -159,9 +161,9 @@
     }
   ],
   "summary": {
-    "ok": 20,
-    "failed": 0,
+    "ok": 18,
+    "failed": 2,
     "empty": 0,
-    "total_items": 1441
+    "total_items": 1333
   }
 }
